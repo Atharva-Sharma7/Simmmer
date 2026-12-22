@@ -132,3 +132,6 @@ h1,h2,h3{text-wrap:balance}
 @media(min-width:760px){#opening .sky__card--centre{height:52%}#opening .bubbles{margin:clamp(24px,3vw,44px) 0 6px}}
 .pg .boardctl .row{margin-top:20px}.pg details{margin-top:0}#evid .row+details{margin-top:28px}
 #stoveMsg{min-height:3.1em}
+.m-btn__icon,.m-btn-3__icon{flex:none}
+@media(min-width:760px) and (max-width:1240px){#opening .hero__badge{width:80px;height:80px;margin:-16px 0 0;background:#fff}#opening .hero__play{inset:25px}#opening .sky{margin-top:clamp(4px,1vw,14px)}#opening .sky__cta{padding:0 8px;gap:6px;font-size:14px;letter-spacing:-.02em}}
+@media(min-width:760px) and (max-width:900px){#opening .sky__cta{font-size:12.5px}#opening .sky__cta .m-btn__icon{display:none}}
