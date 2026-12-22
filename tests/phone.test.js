@@ -70,6 +70,14 @@ test('the hot day is the planner\'s real forecast for 9 May 2026, and it brings 
   assert.equal(P.planFor(f.hours, 8, 20).level, 2);
 });
 
+test('the demo chat gets a plan it can turn into a message in every language', () => {
+  const w = {}; for (const f of ['data/stations.js', 'data/bot-example.js']) new Function('window', app(f))(w);
+  const B = require('../app/bot.js')(H, require('../app/bot-words.js'), w.SIMMMER_BOT_EXAMPLE, w.SIMMMER_STATIONS);
+  const hours = P.HOT.t.map((t, h) => ({ h, w: H.wbgtIndoor(t, P.HOT.td[h], t, 0.3) }));
+  const plan = JSON.parse(JSON.stringify(P.handOver(P.planFor(hours, 8, 20), { kind: 'weather', lang: 'gu', place: P.HOT.spot, date: P.HOT.date, text: 'x' })));
+  for (const l of B.LANGS) for (const line of Object.values(B.lines(plan, l))) assert.ok(typeof line === 'string' && !/undefined|NaN/.test(line), l);
+});
+
 test('Bluetooth bytes', () => {
   const v = (...b) => new DataView(Uint8Array.from(b).buffer);
   assert.equal(P.essTemp(v(0x7a, 0x0d)), 34.5); assert.equal(P.essTemp(v(0x0c, 0xfe)), -5); assert.equal(P.essTemp(v(0x00, 0x80)), null);
@@ -83,5 +91,6 @@ test('the page keeps to the site\'s security rules and never shows a phone-made 
   const headers = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8')).headers[0].headers;
   assert.ok(headers.find(x => x.key === 'Content-Security-Policy').value.includes('https://previous-runs-api.open-meteo.com'));
   assert.ok(!headers.some(x => x.key === 'Permissions-Policy'), 'location, motion and Bluetooth must stay allowed');
+  for (const id of new Set([...app('phone.js').matchAll(/\$\('(\w+)'\)/g)].map(m => m[1]))) assert.ok(html.includes(`id="${id}"`), id);
   assert.ok(!/getBattery|AmbientLight/.test(app('phone.js')));
 });
