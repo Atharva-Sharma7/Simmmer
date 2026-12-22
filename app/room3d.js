@@ -3,7 +3,7 @@
  *
  *   const R = Room3D(canvas, { onDraw, onFail, drag: true });
  *   R.open(room)                 room: a function that gets the drawing tools and places things (see rooms.js)
- *   R.set({ hour, work, level, pose, fan, wipe, led, logger })
+ *   R.set({ hour, cloud, work, level, pose, fan, wipe, led, logger })
  *   R.look(place)                move the camera to a named place, or null for the whole room
  *   R.project(place)             where a named place is on the screen, in CSS pixels
  *   R.picture(room, w, h)        a still of a room, as ImageData
@@ -186,20 +186,20 @@ window.Room3D = function (canvas, opt = {}) {
   }
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const now = { hour: 12, work: .5, level: 0, pose: 0, fan: 0, wipe: 1, led: 1, logger: 1 }, eased = { work: .5, fan: 0, wipe: 1, night: 0, z: Array(12).fill(1) };
+  const now = { hour: 12, cloud: 0, work: .5, level: 0, pose: 0, fan: 0, wipe: 1, led: 1, logger: 1 }, eased = { cloud: 0, work: .5, fan: 0, wipe: 1, night: 0, z: Array(12).fill(1) };
   let R = null, age = 0, time = 0, spin = 0, last = 0, raf = 0, seen = true, ratio = 0, slow = 0;
   const cam = { yaw: .62, tilt: .44, x: 0, y: 1.05, z: 0, zoom: 1, wide: .97, high: .94 }, aim = { ...cam }; let V = null;
   const box = [[-3.47, -.27, -2.93], [3.47, -.27, -2.93], [3.47, -.27, 2.93], [-3.47, -.27, 2.93], [-3.47, 2.8, -2.93], [3.47, 2.8, -2.93], [-3.47, 2.8, 2.93]];
 
   // The sun moves with the hour. After seven in the evening the lamps take over.
-  function light(hour) {
+  function light(hour, cloud) {   // cloud, 0 to 1: a dimmer sun and more light from the whole sky
     const day = clamp((hour - 5.3) / 1.6, 0, 1) * clamp((19.3 - hour) / 1.5, 0, 1), k = clamp((hour - 6) / 12.6, 0, 1), a = lerp(-1.15, 1.0, k), up = .55 + .85 * sin(PI * k), low = 1 - sin(PI * clamp(k, .04, .96));
-    return { day, dir: norm([sin(a) * .95, up, .95]), sun: [1.12, lerp(1.0, .66, low), lerp(.84, .34, low)].map(x => x * day), up: [lerp(.20, .50, day), lerp(.25, .54, day), lerp(.40, .56, day)], down: [lerp(.24, .42, day), lerp(.17, .33, day), lerp(.18, .27, day)] };
+    return { day, dir: norm([sin(a) * .95, up, .95]), sun: [1.12, lerp(1.0, .66, low), lerp(.84, .34, low)].map(x => x * day * (1 - .72 * cloud)), up: [lerp(.20, .50, day), lerp(.25, .54, day), lerp(.40, .56, day)].map((x, i) => x + cloud * day * [.05, .10, .16][i]), down: [lerp(.24, .42, day), lerp(.17, .33, day), lerp(.18, .27, day)] };
   }
   const channels = s => [1, +(s.pose === 0), +(s.pose === 1), +(s.pose < 2), +(s.level === 0), +(s.level === 1), +(s.level === 2), s.logger, s.led, 1, 1, 1];   // the switches that shapes can hang on
 
   function draw(room, w, h, s, c, fb) {
-    const asp = w / h, l = light(s.hour); let d = 14;
+    const asp = w / h, l = light(s.hour, s.cloud); let d = 14;
     const eye = k => [c.x + sin(c.yaw) * cos(c.tilt) * k, c.y + sin(c.tilt) * k, c.z + cos(c.yaw) * cos(c.tilt) * k];
     let sx = 0, sy = 0; const P = k => { const l = lens(FOV, asp, max(.5, k - 7), k + 9); l[8] = sx; l[9] = sy; return mat(l, view(eye(k), [c.x, c.y, c.z])); };
     for (let i = 0; i < 7; i++) { const M = P(d); let a = 9, b = -9, e = 9, f = -9; for (const p of box) { const W = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15], X = (M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / W, Y = (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / W; a = min(a, X); b = max(b, X); e = min(e, Y); f = max(f, Y); } sx += (a + b) / 2; sy += (e + f) / 2; d *= max((b - a) / 2 / c.wide, (f - e) / 2 / c.high); }
@@ -221,14 +221,14 @@ window.Room3D = function (canvas, opt = {}) {
   function frame(t) {
     raf = 0; if (!R || !seen) return;
     const dt = min(.05, last ? (t - last) / 1000 : .016), still = calm.matches; last = t; age += still ? 9 : dt; time += still ? 0 : dt; const k = still ? 1 : 1 - Math.exp(-dt * 6);
-    for (const i of ['work', 'fan']) eased[i] += (now[i] - eased[i]) * k; eased.wipe = now.wipe; spin += dt * 9 * eased.fan;
+    for (const i of ['work', 'fan', 'cloud']) eased[i] += (now[i] - eased[i]) * k; eased.wipe = now.wipe; spin += dt * 9 * eased.fan;
     channels(now).forEach((x, i) => { eased.z[i] += (x - eased.z[i]) * (still ? 1 : 1 - Math.exp(-dt * 11)); if (abs(x - eased.z[i]) < .004) eased.z[i] = x; });
     for (const i in aim) cam[i] += (aim[i] - cam[i]) * (still ? 1 : 1 - Math.exp(-dt * 5));
     // sharp on good screens; softer only if this phone cannot keep up
     if (!still && dt > .034) slow++; else if (slow > 0) slow -= .5; if (slow > 25 && ratio > 1) { ratio = max(1, ratio * .75); slow = 0; }
     const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio); if (!w || !h) return next();
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    draw(R, w, h, { hour: now.hour, work: eased.work, wipe: eased.wipe, z: eased.z, age }, cam); opt.onDraw?.(); if (!still) next();
+    draw(R, w, h, { hour: now.hour, cloud: eased.cloud, work: eased.work, wipe: eased.wipe, z: eased.z, age }, cam); opt.onDraw?.(); if (!still) next();
   }
   const next = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const api = {
@@ -241,7 +241,7 @@ window.Room3D = function (canvas, opt = {}) {
       const r = load(room), fb = gl.createFramebuffer(), rb = gl.createRenderbuffer(), db = gl.createRenderbuffer(), fb2 = gl.createFramebuffer(), rb2 = gl.createRenderbuffer(), px = new Uint8ClampedArray(w * h * 4), keep = V;
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.RGBA8, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rb); gl.bindRenderbuffer(gl.RENDERBUFFER, db); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.DEPTH_COMPONENT16, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, db);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb2); gl.bindRenderbuffer(gl.RENDERBUFFER, rb2); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rb2);
-      const st = { ...now, hour: 11, work: .9, wipe: 1, logger: 0, pose: 0, level: 0, ...s }; draw(r, w, h, { ...st, z: channels(st), age: 99 }, { yaw: .62, tilt: .44, x: 0, y: 1.05, z: 0, zoom: 1, wide: .97, high: .94, ...c }, fb);
+      const st = { ...now, hour: 11, cloud: 0, work: .9, wipe: 1, logger: 0, pose: 0, level: 0, ...s }; draw(r, w, h, { ...st, z: channels(st), age: 99 }, { yaw: .62, tilt: .44, x: 0, y: 1.05, z: 0, zoom: 1, wide: .97, high: .94, ...c }, fb);
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb2); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, fb2); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); [fb, fb2].forEach(x => gl.deleteFramebuffer(x)); [rb, db, rb2].forEach(x => gl.deleteRenderbuffer(x)); r.drop(); V = keep;
       const out = new Uint8ClampedArray(px.length); for (let y = 0; y < h; y++) out.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); const o = new ImageData(out, w, h); o.triangles = r.count / 3; return o;

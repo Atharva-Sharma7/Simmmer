@@ -1,15 +1,15 @@
-/* The simulator lab: pick a workplace, then follow one logger through its five steps.
+/* The simulator lab: pick a workplace, then follow one logger through its steps.
  * The numbers come from lab-model.js, the rooms from rooms.js and the drawing from room3d.js. */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id), P = LAB_PLACES, M = LabModel, H = Heat, N = M.LEARN;
-const STEPS = [['Measure', 'See what it learns'], ['Learn', 'See tomorrow'], ['Forecast', 'See the plan'], ['Plan', 'Tell everyone'], ['Tell', 'Play tomorrow']];
+const STEPS = [['Measure', 'See what it learns'], ['Learn', 'See tomorrow'], ['Forecast', 'See the plan'], ['Plan', 'Tell everyone'], ['Tell', 'Play tomorrow'], ['All year', 'Next workplace']], YEAR = 5;
 const LEVEL = ['Normal', 'Caution', 'High heat'], RED = '#d4392b', BLUE = '#2b78bd', INK = '#1b1216';
 const HOT_DAY = 12;   // 30 April: warm, and inside the range measured in real places
 const MORE = { garment: 'All irons on', kitchen: 'All burners on', bakery: 'A double batch', laundry: 'More steam', textile: 'All motors on', autoparts: 'Furnace door open', diecast: 'A second pot', glass: 'All doors open', construction: 'No shade at all' };
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S = { p: P[0], step: 0, t: 0, day: HOT_DAY, hour: 0, play: false, auto: false, hold: false, wifi: true, x: {}, days: 0, lift: 0, moved: false, said: 0, lang: 'hi', heat: false, wipe: 1, near: false, out: false, blink: 0 };
-const cache = {}; let B, R = null, rows = [], words = null;
+let calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = { p: P[0], step: 0, t: 0, day: HOT_DAY, hour: 0, play: false, auto: false, hold: false, wifi: true, x: {}, days: 0, lift: 0, moved: false, said: 0, lang: 'hi', heat: false, wipe: 1, near: false, out: false, blink: 0, season: 'monsoon' };
+const cache = {}, days = {}; let B, Y, R = null, rows = [], words = null;
 
 /* ---------- words ---------- */
 const n12 = h => (h + 11) % 12 + 1, half = h => h % 24 < 12 ? 'AM' : 'PM';
@@ -17,6 +17,8 @@ const clock = h => { const m = Math.round(h * 6) * 10, a = Math.floor(m / 60) % 
 const join = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const when = spans => join(spans.map(([a, b]) => `${n12(a)}${half(a) === half(b) ? '' : ' ' + half(a)} to ${n12(b)} ${half(b)}`));
 const dateOf = d => new Date(Date.UTC(2026, 3, 18 + d)).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+// hours to write under a chart this wide: the first, the last, and as many between as have room
+const marks = (a, b, wide) => { const room = 3.9 * parseFloat(getComputedStyle(document.documentElement).fontSize) * (b - a) / wide, every = [1, 2, 3, 4, 6].find(n => n >= room) || b - a, t = [a]; for (let h = a + every; b - h >= room; h += every) t.push(h); return [...t, b]; };
 const shape = l => `<i class="sh l${l}"></i>`, level = w => H.momBand(w).level, f1 = x => x.toFixed(1);
 const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const put = (id, html) => { const e = $(id); if (e.dataset.now !== html) { e.dataset.now = html; e.innerHTML = html; } };
@@ -26,6 +28,7 @@ function now() {
   const p = S.p, open = S.hour >= p.open[0] && S.hour < p.open[1];
   if (S.step === 1) return { ...M.reading(p, Math.min(N - 1, Math.max(0, S.days - 1)), S.hour), open: true, busy: p.busy(S.hour) };
   if (S.step === 0) return { ...M.reading(p, S.day, S.hour, S.x), open: open || S.hour === p.open[1], busy: p.busy(S.hour) + (S.x.fire ? .5 : 0) };
+  if (S.step === YEAR) { const h = Math.min(p.open[1] - 1, Math.floor(S.hour)), x = Y.hours[h - p.open[0]]; return { ...x, open: true, busy: p.busy(h + .5) }; }
   if (S.step === 4 && !S.out) return { ...M.reading(p, M.TODAY, S.hour), open, busy: p.busy(S.hour) };
   const h = Math.min(p.open[1] - 1, Math.floor(S.hour)), x = B.hours[h - p.open[0]], heavy = (S.step === 3 && !S.moved ? usual() : B.plan.heavy).includes(h);
   if (S.step === 4) return { ...M.reading(p, M.TOMORROW, S.hour), open: true, busy: p.busy(S.hour) * (heavy ? 1 : .75), heavy, forecast: x };
@@ -34,28 +37,29 @@ function now() {
 const usual = () => { const [a, b] = S.p.usual; return Array.from({ length: b - a }, (_, i) => a + i); };
 
 function show() {
-  const p = S.p, r = now(), l = level(r.w), next = S.step === 2 || S.step === 3;
+  const p = S.p, r = now(), l = level(r.w), next = S.step === 2 || S.step === 3, year = S.step === YEAR, cold = year && S.season === 'winter', chill = cold ? r.now.find(a => a.kind === 'cold')?.level || 0 : 0;
   const late = S.step === 4 && S.out && r.forecast && H.momBand(r.forecast.w).rest && S.hour % 1 > .55;   // the rest break, drawn longer than it is
-  R?.set({ hour: S.step === 1 ? 9 + S.hour * .35 : S.hour, work: r.open ? Math.max(.22, r.busy) : p.id === 'glass' ? .4 : .08, level: S.step === 4 && !S.out ? 0 : r.forecast ? level(r.forecast.w) : l, pose: !r.open ? 2 : late ? 1 : 0, fan: S.x.fan ? 1 : 0, led: S.blink > 0 ? 1 : 0 });
-  put('date', S.step === 0 ? `${dateOf(HOT_DAY)}` : S.step === 1 ? `Day ${Math.max(1, S.days)} of ${N}` : S.step === 4 && !S.out ? `${dateOf(M.TODAY)}, the evening before` : `Tomorrow, ${dateOf(M.TOMORROW)}`);
-  const tag = $('tag'); tag.style.setProperty('--c', `var(--l${l})`); tag.hidden = S.near;
-  put('tag', `<b>${f1(r.w)}</b><span>${shape(l)}${next ? 'forecast' : LEVEL[l].toLowerCase()}</span>`);
-  put('when', `<b>${clock(S.hour)}</b><span>${S.step === 0 || (S.step === 4 && S.out) ? late ? 'rest break' : 'heat score' : S.step === 1 ? 'each day' : S.step === 4 ? 'the evening' : 'tomorrow'}</span>`);
+    const storm = year && r.code >= 95; if (year) weather(r);
+  R?.set({ hour: S.step === 1 ? 9 + S.hour * .35 : S.hour, cloud: !year ? 0 : S.season === 'monsoon' ? 1 : cold ? .45 : 0, work: r.open ? Math.max(.22, r.busy) : p.id === 'glass' ? .4 : .08, level: S.step === 4 && !S.out || cold ? 0 : r.forecast ? level(r.forecast.w) : l, pose: !r.open || storm && p.outdoor ? 2 : late ? 1 : 0, fan: S.x.fan ? 1 : 0, led: S.blink > 0 ? 1 : 0 });
+  put('date', year ? { summer: `${dateOf(M.TOMORROW)}`, monsoon: 'A made-up monsoon day', winter: 'A made-up cold winter day' }[S.season] : S.step === 0 ? `${dateOf(HOT_DAY)}` : S.step === 1 ? `Day ${Math.max(1, S.days)} of ${N}` : S.step === 4 && !S.out ? `${dateOf(M.TODAY)}, the evening before` : `Tomorrow, ${dateOf(M.TOMORROW)}`);
+  const tag = $('tag'); tag.style.setProperty('--c', cold ? `var(--k${chill})` : `var(--l${l})`); tag.hidden = S.near;
+  if (cold) put('tag', `<b>${f1(r.ta)}°</b><span>${chill ? 'cold' : 'air'}</span>`); else put('tag', `<b>${f1(r.w)}</b><span>${shape(l)}${next ? 'forecast' : LEVEL[l].toLowerCase()}</span>`);
+  put('when', `<b>${clock(S.hour)}</b><span>${S.step === 0 || (S.step === 4 && S.out) ? late ? 'rest break' : 'heat score' : S.step === 1 ? 'each day' : S.step === 4 ? 'the evening' : cold ? 'air, °C' : year ? 'heat score' : 'tomorrow'}</span>`);
   const [a, b] = p.open, k = (Math.min(b, Math.max(a, S.hour)) - a) / (b - a); const pin = $('now'); pin.style.left = k * 100 + '%'; pin.hidden = S.step === 4 && !S.out;
-  const range = $('hour'); range.value = Math.round(S.hour * 6); range.setAttribute('aria-valuetext', `${clock(S.hour)}, heat score ${f1(r.w)}, ${LEVEL[l]}`);
+  const range = $('hour'); range.value = Math.round(S.hour * 6); range.setAttribute('aria-valuetext', cold ? `${clock(S.hour)}, air ${f1(r.ta)} degrees${chill ? ', cold' : ''}` : `${clock(S.hour)}, heat score ${f1(r.w)}, ${LEVEL[l]}`);
   if (S.step === 0) { $('n-air').textContent = f1(r.ta); $('n-rh').textContent = Math.round(r.rh); $('n-ball').textContent = f1(r.tg); $('n-w').textContent = f1(r.w); put('n-l', `${shape(l)}${LEVEL[l]}`); $('sum').style.setProperty('--c', `var(--l${l})`); }
   if (S.near && r.ta != null) { put('c-ball', `<b>Black ball ${f1(r.tg)}°</b>feels the glowing heat`); put('c-shield', `<b>Air ${f1(r.ta)}°, damp ${Math.round(r.rh)}%</b>measured in the shade`); put('c-box', '<b>Box</b>saves one line an hour, then sends it'); }
-  if (S.step === 2) cursor();
+  if (S.step === 2 || year) cursor();
 }
 
 /* ---------- the day along the bottom ---------- */
 function strip() {
   const [a, b] = S.p.open, tall = w => Math.round(Math.min(100, Math.max(14, (w - 23) / 13 * 100)));
-  $('cols').innerHTML = Array.from({ length: b - a }, (_, i) => {
-    const h = a + i, w = S.step === 0 ? rows[i]?.w : S.step === 1 ? null : B.hours[i].w;
+  $('cols').innerHTML = S.step === YEAR && S.season === 'winter' ? Y.hours.map(x => `<i class="k${x.now.find(q => q.kind === 'cold')?.level || 0}" style="--v:${Math.round(Math.min(100, Math.max(14, x.ta / 26 * 100)))}%"></i>`).join('') : Array.from({ length: b - a }, (_, i) => {
+    const h = a + i, w = S.step === 0 ? rows[i]?.w : S.step === 1 ? null : (S.step === YEAR ? Y : B).hours[i].w;
     return `<i ${w == null ? '' : `class="l${level(w)}" `}style="--v:${w == null ? 14 : tall(w)}%"></i>`;
   }).join('');
-  const wide = $('strip').clientWidth, every = wide < 300 ? Math.ceil((b - a) / 3) : b - a > 13 ? 3 : 2; let t = ''; for (let h = a; h <= b; h += every) if (b - h >= every * .6 || h === b) t += `<span style="left:${(h - a) / (b - a) * 100}%;transform:translateX(${h === a ? 0 : h === b ? -100 : -50}%)">${clock(h)}</span>`;
+  let t = ''; for (const h of marks(a, b, $('strip').clientWidth)) t += `<span style="left:${(h - a) / (b - a) * 100}%;transform:translateX(${h === a ? 0 : h === b ? -100 : -50}%)">${clock(h)}</span>`;
   put('ticks', t); const r = $('hour'); r.min = a * 6; r.max = b * 6;
 }
 function paint(i) { const c = $('cols').children[i], w = rows[i]?.w; if (c && w != null) { c.className = 'l' + level(w); c.style.setProperty('--v', Math.min(100, Math.max(14, (w - 23) / 13 * 100)) + '%'); } }
@@ -84,11 +88,11 @@ function save() {
 
 /* ---------- charts ---------- */
 let G = null;   // the open chart: its scales, so that the cursor can follow the time
-function frame(id, lo, hi, step, tick) {
-  const e = $(id), w = e.clientWidth, h = e.clientHeight, big = w > 480, L = 34, X0 = L, X1 = w - 6, Y0 = 8, Y1 = h - 24, [a, b] = S.p.open;
+function frame(id, lo, hi, step, tick, right = 6) {
+  const e = $(id), w = e.clientWidth, h = e.clientHeight, big = w > 480, L = 34, X0 = L, X1 = w - right, Y0 = 8, Y1 = h - 24, [a, b] = S.p.open;
   const x = t => X0 + (t - a) / (b - a) * (X1 - X0), y = v => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0); let s = '';
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-6; v += step) s += `<path d="M${X0} ${y(v).toFixed(1)}H${X1}" stroke="#e4e0dc"/><text x="${X0 - 7}" y="${(y(v) + 4.5).toFixed(1)}" text-anchor="end">${tick(v)}</text>`;
-  const every = b - a > 13 ? 3 : 2; for (let t = a; t <= b; t += every) if (b - t >= every * .6 || t === b) s += `<text x="${x(t).toFixed(1)}" y="${h - 5}" text-anchor="${t === a ? 'start' : t === b ? 'end' : 'middle'}">${clock(t)}</text>`;
+  for (const t of marks(a, b, X1 - X0)) s += `<text x="${x(t).toFixed(1)}" y="${h - 5}" text-anchor="${t === a ? 'start' : t === b ? 'end' : 'middle'}">${clock(t)}</text>`;
   return { e, w, h, x, y, s, X0, X1, Y0, Y1, big };
 }
 const path = (pts, x, y) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('');
@@ -109,14 +113,14 @@ function forecast() {
   const hrs = B.hours, lo = Math.floor(Math.min(...hrs.map(q => Math.min(q.w, q.city)))) - .4, hi = Math.max(33.6, Math.ceil(Math.max(...hrs.map(q => q.w))) + 1), g = G = frame('next-day', lo, hi, 2, v => v), k = S.lift;
   const c = hrs.map(q => [q.h + .5, q.city]), w = hrs.map(q => [q.h + .5, q.city + (q.w - q.city) * k]), pk = B.plan.peak, ck = hrs.reduce((m, q) => q.city > m.city ? q : m), px = g.x(pk.h + .5), cx = g.x(ck.h + .5);
   const apart = Math.abs(g.y(pk.w) - g.y(ck.city)) > 30;
-  g.e.innerHTML = `<svg width="${g.w}" height="${g.h}" role="img" aria-label="Heat score for each hour of tomorrow: the city forecast and this place">${g.s}<path d="M${g.X0} ${g.y(32)}H${g.X1}" stroke="#5c5257" stroke-width="1.5" stroke-dasharray="6 4"/><text class="ink" x="${g.X0 + 4}" y="${g.y(32) - 6}">High heat from 32</text><path id="cur" stroke="${INK}" stroke-width="1.5"/>
+  g.e.innerHTML = `<svg width="${g.w}" height="${g.h}" role="img" aria-label="Heat score for each hour of tomorrow: the city forecast and this place">${g.s}<path d="M${g.X0} ${g.y(32)}H${g.X1}" stroke="#5c5257" stroke-width="1.5" stroke-dasharray="6 4"/><text class="ink" x="${g.X0 + 4}" y="${g.y(32) - 6}">High heat from 32</text><path class="cur" stroke="${INK}" stroke-width="1.5"/>
     <path d="${path(w, g.x, g.y)}${path([...c].reverse(), g.x, g.y).replace('M', 'L')}Z" fill="${RED}" opacity="${.12 * k}"/><path d="${path(c, g.x, g.y)}" fill="none" stroke="${BLUE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     ${k ? `<path d="${path(w, g.x, g.y)}" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
     ${k === 1 ? `<circle cx="${px}" cy="${g.y(pk.w)}" r="6.5" fill="${RED}" stroke="#fff" stroke-width="2"/><text class="big" x="${px}" y="${Math.max(16, g.y(pk.w) - 13)}" text-anchor="${about(px, g.X0, g.X1)}">${f1(pk.w)} at ${clock(pk.h)}</text>` : ''}
     ${k === 0 || apart ? `<circle cx="${cx}" cy="${g.y(ck.city)}" r="5" fill="${BLUE}" stroke="#fff" stroke-width="2"/><text class="big" x="${cx}" y="${g.y(ck.city) + (k ? 24 : -12)}" text-anchor="${about(cx, g.X0, g.X1)}">${f1(ck.city)}</text>` : ''}</svg>`;
   put('t2', k < 1 ? 'Start with tomorrow’s free city forecast. Then add what the logger learned.' : `The city forecast says ${f1(ck.city)} at most. This ${S.p.it} will reach <b>${f1(pk.w)}</b> around ${clock(pk.h)}. ${['That is normal.', 'That calls for caution.', 'That is high heat.'][pk.level ?? level(pk.w)]}`); cursor();
 }
-function cursor() { const c = $('cur'); if (c && G && S.lift === 1) { const h = Math.min(S.p.open[1] - 1, Math.floor(S.hour)) + .5; c.setAttribute('d', `M${G.x(h).toFixed(1)} ${G.Y0}V${G.Y1}`); } }
+function cursor() { const c = G?.e.querySelector('.cur'); if (c && (S.step === YEAR || S.lift === 1)) { const h = Math.min(S.p.open[1] - 1, Math.floor(S.hour)) + .5; c.setAttribute('d', `M${G.x(h).toFixed(1)} ${G.Y0}V${G.Y1}`); } }
 
 /* ---------- step 4: the plan ---------- */
 const KETTLE = '<svg width="17" height="19" viewBox="0 0 17 19" aria-hidden="true"><path d="M5 6.5 4 3.4A2 2 0 0 1 6 1h5a2 2 0 0 1 2 2.4l-1 3.1" fill="none" stroke="#fff" stroke-width="2"/><path d="M8.5 5a6.5 6.5 0 0 1 5.2 10.4L12.500 18h-8l-1.200-2.600A6.5 6.5 0 0 1 8.5 5z" fill="#fff"/></svg>';
@@ -154,12 +158,54 @@ function chat() {
 }
 function getWords() { if (words) return chat(); const s = document.createElement('script'); s.src = $('langs').dataset.words; s.onload = () => { words = window.SIMMMER_BOT_WORDS; if (S.step === 4) chat(); }; s.onerror = () => { $('chat').innerHTML = '<em>The message could not be loaded. Check the internet connection, then open this step again.</em>'; }; document.head.append(s); chat(); }
 
+/* ---------- step 6: the rest of the year (season.js) ---------- */
+const ICON = {
+  heat: ['', '<circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M19.400 4.600l-2.100 2.100M6.700 17.300l-2.100 2.100"/>'],
+  sticky: ['', '<circle cx="8" cy="8" r="4" fill="currentColor" stroke="none"/><path d="M8 .8v1M1 8h1M3 3l.8.8M13 3l-.8.8"/><path d="M16.500 9.500c2.700 3.600 4.300 5.900 4.300 8a4.300 4.300 0 0 1-8.600 0c0-2.100 1.600-4.400 4.300-8z"/>'],
+  cold: ['var(--k1)', '<path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9 3.500l3 3 3-3M9 20.500l3-3 3 3"/>'],
+  rain: ['var(--k1)', '<path d="M6 3L4 9M13 3l-2 6M20 3l-2 6M9 14l-2 6M16 14l-2 6"/>'],
+  thunder: ['var(--ink)', '<path d="M13.500 1.500L5 13.500h5.500L9 22.500l9.500-13H13z" fill="#f3c03e" stroke="none"/>'],
+  fog: ['var(--k0)', '<path d="M3 6h13M6 11h15M3 16h12M8 21h12"/>'],
+  none: ['var(--l0)', '<path d="M4 12.500l5 5L20 6.500"/>']
+};
+const icon = (k, l) => `<svg viewBox="0 0 24 24" aria-hidden="true" style="--c:${ICON[k][0] || `var(--l${l})`}" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round">${ICON[k][1]}</svg>`;
+let sky = '';
+function weather(x) {   // rain, fog and lightning around the room, or over an open site
+  const s = $('stage'), now = x ? x.code >= 95 ? 'storm' : x.rain ? 'rain' : x.code === 45 ? 'fog' : 'dry' : ''; if (now === sky) return;
+  const f = s.classList; f.toggle('rain', now === 'rain' || now === 'storm'); f.toggle('fog', now === 'fog'); f.toggle('open', !!S.p.outdoor); f.toggle('storm', now === 'storm');
+  const e = $(S.p.outdoor ? 'front' : 'far'); e.classList.remove('flash'); if (now === 'storm') { void e.offsetWidth; e.classList.add('flash'); } sky = now;
+}
+function yearly() {
+  const p = S.p, n = S.season, cold = n === 'winter', hrs = Y.hours, here = q => cold ? q.ta : q.w, city = q => cold ? q.out : q.city, limit = cold ? p.outdoor ? 10 : 16 : 32, same = cold && p.outdoor, name = p.it.length < 9 ? 'This ' + p.it : 'Here', vals = hrs.flatMap(q => [here(q), city(q)]);
+  const g = G = frame('year', cold ? Math.floor(Math.min(...vals)) - 5 : Math.floor(Math.min(...vals)) - .4, cold ? Math.max(limit + 3, Math.ceil(Math.max(...vals)) + 1) : Math.max(33.6, Math.ceil(Math.max(...vals)) + 1), cold ? 5 : 2, v => cold ? v + '°' : v, 8 + 6.5 * name.length * (innerWidth >= 1700 && innerHeight >= 850 ? 1.22 : 1));
+  const at = hrs.reduce((m, q) => (cold ? here(q) < here(m) : here(q) > here(m)) ? q : m), x = g.x(at.h + .5), y = g.y(here(at)), line = f => path(hrs.map(q => [q.h + .5, f(q)]), g.x, g.y), left = x > (g.X0 + g.X1) / 2, last = hrs[hrs.length - 1];
+  let ya = g.y(here(last)), yb = g.y(city(last)); const push = same ? 0 : (17 - Math.abs(ya - yb)) / 2; if (push > 0) { const up = ya <= yb ? 1 : -1; ya -= up * push; yb += up * push; }   // the two names at the line ends must not touch
+  const bands = p.outdoor ? hrs.filter(q => q.rain || q.code === 45).map(q => `<rect x="${g.x(q.h).toFixed(1)}" y="${g.Y0}" width="${(g.x(q.h + 1) - g.x(q.h)).toFixed(1)}" height="${g.Y1 - g.Y0}" fill="${q.code >= 95 ? '#1b1216' : q.rain ? '#8fc6f2' : '#c9d8e2'}" opacity="${q.code >= 95 ? .28 : .42}"/>`).join('') : '';
+  g.e.innerHTML = `<svg width="${g.w}" height="${g.h}" role="img" aria-label="${cold ? 'Air temperature' : 'Heat score'} for each hour of this day: the city and this place">${bands}${g.s}<path d="M${g.X0} ${g.y(limit)}H${g.X1}" stroke="#5c5257" stroke-width="1.5" stroke-dasharray="6 4"/><text class="ink" x="${left ? g.X0 + 4 : g.X1 - 4}" text-anchor="${left ? 'start' : 'end'}" y="${g.y(limit) - 6}">${cold ? `Cold below ${limit}°` : 'High heat from 32'}</text><path class="cur" stroke="${INK}" stroke-width="1.5"/>
+    ${same ? '' : `<path d="${line(city)}" fill="none" stroke="${BLUE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`}<path d="${line(here)}" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text class="ink" x="${g.x(last.h + .5) + 8}" y="${(ya + 4.5).toFixed(1)}">${name}</text>${same ? '' : `<text class="ink" x="${g.x(last.h + .5) + 8}" y="${(yb + 4.5).toFixed(1)}">City</text>`}
+    <circle cx="${x}" cy="${y}" r="6.5" fill="${RED}" stroke="#fff" stroke-width="2"/><text class="big" x="${x}" y="${cold ? y + 23 : Math.max(16, y - 13)}" text-anchor="${about(x, g.X0, g.X1)}">${f1(here(at))}${cold ? '°' : ''} at ${clock(at.h)}</text></svg>`;
+  const warm = Math.round(Math.max(...hrs.map(q => q.out))), l = level(at.w), low = Math.round(at.ta), rough = Y.alerts.some(a => a.kind === 'cold');
+  put('t5', n === 'summer' ? `The dry, hot day from the forecast step. The city stays under 32. This ${p.it} reaches <b>${f1(at.w)}</b>.`
+    : n === 'monsoon' ? p.outdoor ? `Rain cools the day to ${warm}°. Now wet ladders and thunder are the danger.` : `Rain cools the city to ${warm}°, but damp air stops sweat from drying. ${l ? `This ${p.it} still reaches <b>${f1(at.w)}</b>.` : `This ${p.it} reaches ${f1(at.w)}, which is normal.`}`
+    : rough ? `This ${p.it} starts the day at only <b>${low}°</b>. ${p.outdoor ? 'Fog hides the road too.' : 'The same logger notices that too.'}` : `Even on a cold day this ${p.it} stays at ${low}° or more, so nobody gets a false alarm.`);
+  const fresh = Y.alerts.some(a => a.isNew);
+  put('alerts', Y.alerts.map(a => `<li>${icon(a.kind, a.level)}<span><b>${a.title}, ${when(a.spans)}.</b> ${a.text}</span></li>`).join('') || `<li>${icon('none')}<span><b>No warning.</b> Work as usual, and drink water often.</span></li>`);
+  put('limits', `${fresh ? `<b>${Y.alerts.find(a => a.isNew).tag}.</b> ${p.outdoor && n === 'monsoon' ? 'It cannot detect lightning. ' : ''}` : ''}${n === 'summer' ? 'Heat is the part we have tested, on past weather.' : fresh ? '' : 'This day is made up.'} <a href="https://github.com/Atharva-Sharma7/simmmer/blob/claude/project-thread-x9banq/docs/seasons.md" target="_blank" rel="noopener">Limits and sources</a>`);
+  cursor();
+}
+function season(n, play = !calm) {
+  S.season = n; Y = days[S.p.id + n] ||= M.season(S.p, n); [...$('season').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.s === n));
+  $('stage').style.setProperty('--sky', { summer: S.p.sky, monsoon: '#a9bdc9', winter: '#d3e0e8' }[n]);
+  S.hour = play ? S.p.open[0] : Y.hours.reduce((m, q) => (n === 'winter' ? q.ta < m.ta : q.w > m.w) ? q : m).h; S.play = play; sky = 'new'; strip(); yearly(); show(); lamp(); history.replaceState(null, '', `#${S.p.id}-${n}`);
+}
+
 /* ---------- moving between steps and places ---------- */
 function go(step) {
   S.step = step; S.t = 0; S.out = false; S.play = false; const p = S.p, late = calm;
   document.querySelectorAll('.pane').forEach((e, i) => e.classList.toggle('on', i === step));
   [...$('steps').children].forEach((li, i) => { const b = li.firstChild; if (i === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('past', i < step); });
-  $('back').disabled = !step; $('next').textContent = STEPS[step][1];
+  if (step === YEAR && S.auto) S.season = 'monsoon'; $('back').disabled = !step; $('next').textContent = STEPS[step][1];
   if (step) { S.x = {}; document.querySelectorAll('#what button').forEach(b => b.setAttribute('aria-pressed', false)); if (S.near) near(false); } $('near').hidden = !!step;
   if (step === 0) { rows = []; $('rows').innerHTML = ''; S.day = HOT_DAY; S.hour = late ? B.plan.peak.h : p.open[0]; strip(); log(S.hour); S.play = !late; }
   if (step === 1) { S.days = 0; S.hour = p.open[0] + 3; strip(); learn(S.days = late ? N : 1); put('real', real()); }
@@ -167,7 +213,9 @@ function go(step) {
   if (step === 3) { S.hour = B.plan.peak.h; S.moved = false; strip(); plan(); if (late) move(true); }
   if (step === 4) { S.said = 0; S.hour = 19; strip(); put('t4', `The evening before, ${p.boss} gets one WhatsApp message. One tap sends it to the whole team in their own language.`); getWords(); }
   if (S.on && innerWidth <= 1000) scrollTo({ top: $('stage').getBoundingClientRect().top + scrollY - 8, behavior: calm ? 'auto' : 'smooth' });   // on a phone, room and words fit under each other
-  S.on = true; show(); lamp(); history.replaceState(null, '', `#${p.id}${step ? '-' + (step + 1) : ''}`);
+  S.on = true;
+  if (step === YEAR) return season(S.season);
+  weather(null); $('stage').style.setProperty('--sky', p.sky); show(); lamp(); history.replaceState(null, '', `#${p.id}${step ? '-' + (step + 1) : ''}`);
 }
 function real() {
   const r = S.p.real, by = `<a href="${r.url}" target="_blank" rel="noopener">${r.by}</a>`;
@@ -185,7 +233,7 @@ function near(on) { S.near = on; $('stage').classList.toggle('near', on); $('nea
 function heat(on) { S.heat = on; $('hot').setAttribute('aria-pressed', on); $('scale').hidden = !on; }
 function lamp() { $('day').classList.toggle('on', S.play); $('play').setAttribute('aria-label', S.play ? 'Pause the day' : 'Play the day'); $('run').classList.toggle('on', S.auto && !S.hold); $('runs').textContent = !S.auto ? 'Run the demo' : S.hold ? 'Continue' : 'Pause'; }
 function stop() { if (S.auto) { S.auto = S.hold = false; lamp(); } }
-function tomorrow() { S.out = true; S.hour = S.p.open[0]; S.play = true; lamp(); show(); }
+function tomorrow() { S.out = true; $('next').textContent = 'See other seasons'; S.hour = S.p.open[0]; S.play = true; lamp(); show(); }
 
 /* ---------- time ---------- */
 let last = 0, done = 0;
@@ -195,7 +243,7 @@ function tick(at) {
   if (S.blink > 0 && (S.blink -= dt) <= 0) R?.set({ led: 0 });
   if (S.hold || calm) return; S.t += dt;
   if (S.play) {
-    const end = S.p.open[1]; S.hour = Math.min(end, S.hour + dt / (S.step === 4 ? .85 : 1.05)); if (S.step === 0) log(S.hour, true);
+    const end = S.p.open[1]; S.hour = Math.min(end, S.hour + dt / (S.step === 4 ? .85 : S.step === YEAR ? .75 : 1.05)); if (S.step === 0) log(S.hour, true);
     if (S.auto && S.step === 0) { const k = (S.hour - S.p.open[0]) / (end - S.p.open[0]); if (k > .36 && k < .6 === S.wifi) wifi(!S.wifi); }
     if (S.hour >= end) { S.play = false; done = S.t; lamp(); } show();
   }
@@ -204,19 +252,23 @@ function tick(at) {
   if (S.step === 3 && !S.moved && !S.pinned && S.t > 1.9) move(true);
   if (S.auto) {   // the demo that runs by itself
     if (S.step === 0 && !S.play && S.t > done + 1) next(); else if (S.step === 1 && S.t > 10.5) next(); else if (S.step === 2 && S.t > 9) next(); else if (S.step === 3 && S.t > 10) next();
-    else if (S.step === 4) { if (!S.said && words && S.t > 4.5) { S.said = 1; chat(); } else if (S.said && !S.out && S.t > 10) tomorrow(); else if (S.out && !S.play) stop(); }
+    else if (S.step === 4) { if (!S.said && words && S.t > 4.5) { S.said = 1; chat(); } else if (S.said && !S.out && S.t > 10) tomorrow(); else if (S.out && !S.play) next(); }
+    else if (S.step === YEAR && !S.play && S.t > done + 1.5) { if (S.season === 'monsoon') season('winter'); else stop(); }
   }
 }
-function next() { S.pinned = false; if (S.step < 4) go(S.step + 1); else tomorrow(); }
+function next() {
+  S.pinned = false; if (S.step < 4 || S.step === 4 && S.out) go(S.step + 1); else if (S.step === 4) tomorrow(); else { S.step = 0; open(P[(P.indexOf(S.p) + 1) % P.length]); }
+}
 const step = i => { stop(); S.pinned = false; go(i); };
 
 /* ---------- controls ---------- */
 $('places').innerHTML = P.map(p => `<button style="--c:${p.sky}"><i></i>${p.short || p.name}</button>`).join('');
 $('steps').innerHTML = STEPS.map(([n], i) => `<li><button style="--h:${['#187a44', '#8aa531', '#f3c03e', '#ff7a2f', '#d4392b'][i]};--d:${[12, 14, 16, 18, 20][i]}">${n}</button></li>`).join('');
 [...$('places').children].forEach((b, i) => b.addEventListener('click', () => { stop(); open(P[i]); }));
+$('season').addEventListener('click', e => { if (!e.target.dataset.s) return; stop(); season(e.target.dataset.s); });
 [...$('steps').children].forEach((li, i) => li.firstChild.addEventListener('click', () => step(i)));
 $('back').addEventListener('click', () => step(S.step - 1)); $('next').addEventListener('click', () => { stop(); if (S.step === 4 && words && !S.said) { S.said = 1; chat(); } next(); });
-$('play').addEventListener('click', () => { stop(); if (S.play) S.play = false; else if (S.step === 0) { if (S.hour >= S.p.open[1]) return go(0); S.play = true; } else if (S.step === 4 && !S.out || S.hour >= S.p.open[1]) { if (S.step !== 4) go(4); return tomorrow(); } else if (S.step === 4) S.play = true; else { go(4); return tomorrow(); } lamp(); });
+$('play').addEventListener('click', () => { stop(); calm = false; if (S.play) S.play = false; else if (S.step === YEAR) { if (S.hour >= S.p.open[1]) S.hour = S.p.open[0]; S.play = true; } else if (S.step === 0) { if (S.hour >= S.p.open[1]) return go(0); S.play = true; } else if (S.step === 4 && !S.out || S.hour >= S.p.open[1]) { if (S.step !== 4) go(4); return tomorrow(); } else if (S.step === 4) S.play = true; else { go(4); return tomorrow(); } lamp(); });
 $('hour').addEventListener('input', e => { stop(); S.play = false; if (S.step === 1) go(0), S.play = false; if (S.step === 4) S.out = true; S.hour = e.target.value / 6; if (S.step === 0) log(S.hour); lamp(); show(); });
 $('what').addEventListener('click', e => { const k = e.target.dataset.x; if (!k) return; S.x[k] = !S.x[k]; e.target.setAttribute('aria-pressed', S.x[k]); const i = rows.length - 1; if (i >= 0 && !S.play) { const sent = rows[i].sent; rows[i] = M.reading(S.p, S.day, rows[i].h, S.x); rows[i].sent = sent; $('rows').lastElementChild.outerHTML = line(rows[i]); paint(i); } show(); });
 $('wifi').addEventListener('click', () => wifi(!S.wifi)); $('save').addEventListener('click', save);
@@ -224,20 +276,24 @@ $('which').addEventListener('click', e => { const i = [...$('which').children].i
 $('langs').innerHTML = LANGS.map(([l, n]) => `<button lang="${l}" data-l="${l}" aria-pressed="${l === S.lang}">${n}</button>`).join('');
 $('langs').addEventListener('click', e => { const l = e.target.dataset.l; if (!l) return; S.lang = l; for (const b of $('langs').children) b.setAttribute('aria-pressed', b === e.target); chat(); });
 $('hot').addEventListener('click', () => heat(!S.heat)); $('near').addEventListener('click', () => near(!S.near));
-const run = () => { if (S.auto) S.hold = !S.hold; else { S.auto = true; S.hold = false; S.pinned = false; wifi(true); go(0); } lamp(); };
+const run = () => { calm = false; if (S.auto) S.hold = !S.hold; else { S.auto = true; S.hold = false; S.pinned = false; wifi(true); go(0); } lamp(); };
 $('run').addEventListener('click', run);
 const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
 $('full').hidden = !document.documentElement.requestFullscreen; $('full').addEventListener('click', full); document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.type === 'range' && e.key.startsWith('Arrow')) return; const k = e.key.toLowerCase();
-  if (k >= '1' && k <= '9' && k.length === 1) { stop(); open(P[k - 1]); } else if (k === 'arrowright' && S.step < 4) step(S.step + 1); else if (k === 'arrowleft' && S.step) step(S.step - 1); else if (k === ' ' && !e.target.closest('button, summary, a')) { e.preventDefault(); run(); } else if (k === 'h') heat(!S.heat); else if (k === 'f') full();
+  if (k >= '1' && k <= '9' && k.length === 1) { stop(); open(P[k - 1]); } else if (k === 'arrowright' && S.step < YEAR) step(S.step + 1); else if (k === 'arrowleft' && S.step) step(S.step - 1); else if (k === ' ' && !e.target.closest('button, summary, a')) { e.preventDefault(); run(); } else if (k === 'h') heat(!S.heat); else if (k === 'f') full();
 });
 document.addEventListener('click', e => { const d = $('sample'); if (d.open && !d.contains(e.target)) d.open = false; });
-$('next-day').addEventListener('pointermove', e => { if (S.lift < 1 || !G || S.auto) return; const [a, b] = S.p.open, x = (e.clientX - G.e.getBoundingClientRect().left - G.X0) / (G.X1 - G.X0); if (x < 0 || x > 1) return; S.hour = Math.min(b - 1, a + Math.floor(x * (b - a))); show(); });
-new ResizeObserver(() => { if (S.step === 1) learn(S.days); if (S.step === 2) forecast(); if (S.step === 3) plan(); }).observe($('panel'));
+for (const id of ['next-day', 'year']) $(id).addEventListener('pointermove', e => { if (S.step === 2 && S.lift < 1 || !G || S.auto || S.play) return; const [a, b] = S.p.open, x = (e.clientX - G.e.getBoundingClientRect().left - G.X0) / (G.X1 - G.X0); if (x < 0 || x > 1) return; S.hour = Math.min(b - 1, a + Math.floor(x * (b - a))); show(); });
+new ResizeObserver(() => { if (S.step === 1) learn(S.days); if (S.step === 2) forecast(); if (S.step === 3) plan(); if (S.step === YEAR) yearly(); }).observe($('panel'));
 
 /* ---------- start ---------- */
-const [id, n] = location.hash.slice(1).split('-'), first = P.find(p => p.id === id) || P[0]; S.step = Math.min(4, Math.max(0, (n | 0) - 1)); open(first); requestAnimationFrame(tick);
+function start() {   // the address says what to open: #bakery, #bakery-3 for a step, #bakery-monsoon for a season
+  const [id, n] = location.hash.slice(1).split('-'); if (/^(summer|monsoon|winter)$/.test(n)) { S.season = n; S.step = YEAR; } else S.step = Math.min(YEAR, Math.max(0, (n | 0) - 1));
+  open(P.find(p => p.id === id) || P[0]);
+}
+start(); requestAnimationFrame(tick); addEventListener('hashchange', () => { stop(); start(); });
 // labels follow the logger as the room turns: [label, part of the logger, where the label sits, in its own widths and heights, and a gap in pixels]
 const PINS = [['tag', 'box', -1, -.3, -30], ['c-ball', 'ball', -1, -1, -26], ['c-shield', 'shield', 0, -1, 26], ['c-box', 'box', 0, 0, 62]];
 function pins() {

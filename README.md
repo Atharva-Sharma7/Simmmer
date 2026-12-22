@@ -15,7 +15,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 | Home | One guided path in seven steps: the need, case studies, the story of one business, before and after, try it, proof, what's next. The business, Kiran Garments, is made up (`app/data/shop.js`); its weather is a real forecast. Includes the logger at work in 3D, a chat answered by the real bot code, a cost estimate, and tomorrow's live weather advice |
 | Story (button on Home) | The whole project in 14 short animated scenes, in words a child can follow. Reads itself aloud, and opens without internet after the first visit |
 | Logger (`logger.html`) | How the logger works, part by part, acted out by a 3D model: the black ball, the shield, inside the box, one reading from wake-up to phone, the heat score, a Wi-Fi cut and the cost. Everything is simulated |
-| Simulator lab (`lab.html`) | Nine made-up workplaces in 3D, from a garment workshop to a glass works, each with a full day of sample data: measuring, learning, tomorrow's forecast, the work plan and the WhatsApp message. **Run the demo** plays it all in about a minute. `lab.html#bakery` opens a place, `lab.html#bakery-4` one of its steps |
+| Simulator lab (`lab.html`) | Nine made-up workplaces in 3D, from a garment workshop to a glass works, each with a full day of sample data: measuring, learning, tomorrow's forecast, the work plan, the WhatsApp message, and the same place in the monsoon and in winter. **Run the demo** plays it all in about a minute and a half. `lab.html#bakery` opens a place, `lab.html#bakery-4` one of its steps, `lab.html#bakery-monsoon` or `#bakery-winter` a season |
 | Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
 | Proof | Accuracy, what it does not prove yet, and a check of any station's 2026 season |
@@ -55,7 +55,7 @@ The site is built on [Spare Hour](https://github.com/8bsite/nonprofit-website-te
 | Site learning in this app | Tested with weather stations standing in for workplaces |
 | WBGT calculation | Matches the team's Python code on 144 cases. Not checked against a real meter |
 | Live forecast | Works. Checked on the live site against Open-Meteo on 22 December 2026, without a logger file |
-| Kitchen and sewing workshop in the examples, and every workplace in the lab | **Simulated.** Only the weather and forecasts are real. The lab links to studies that measured places like these. The money won back is an assumption the visitor can change |
+| Kitchen and sewing workshop in the examples, and every workplace in the lab | **Simulated.** Only the weather and forecasts are real, and the lab's monsoon and winter days are made up too. The lab links to studies that measured places like these. The money won back is an assumption the visitor can change |
 | Monsoon, cold, storm and fog advice (`app/season.js`) | **New and untested.** Uses published limits, listed in `docs/seasons.md`. The accuracy result does not cover it |
 | Logger hardware | Not built |
 | Phone page | Calculations tested. Location, movement and Bluetooth tested with simulated signals only, **not yet with a real phone or sensor**. The phone never measures the room itself |

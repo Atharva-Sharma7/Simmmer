@@ -1,7 +1,7 @@
 // The simulator lab (app/lab.html) must tell the same story as the rest of the site, and its made-up places must stay believable.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib');
 const file = f => path.join(__dirname, '..', 'app', f), read = f => fs.readFileSync(file(f), 'utf8'), html = read('lab.html');
-const H = require('../app/heat.js'), M = require('../app/lab-model.js'), P = require('../app/lab-places.js'), SHOP = require('../app/data/shop.js'), KITCHEN = require('../app/data/bot-example.js');
+const H = require('../app/heat.js'), M = require('../app/lab-model.js'), P = require('../app/lab-places.js'), SHOP = require('../app/data/shop.js'), Season = require('../app/season.js'), KITCHEN = require('../app/data/bot-example.js');
 const place = id => P.find(p => p.id === id), hottest = (hours, list) => Math.max(...hours.filter(x => list.includes(x.h)).map(x => x.w));
 
 test('Kiran Garments is the same business as on Home', () => {
@@ -27,10 +27,24 @@ test('every place has a room, a still picture and a believable day', () => {
   }
 });
 
+test('every place has a believable monsoon and winter day, and new advice says that it is new', () => {
+  for (const p of P) for (const name of ['summer', 'monsoon', 'winter']) {
+    const { hours, alerts } = M.season(p, name); assert.equal(hours.length, p.open[1] - p.open[0]);
+    for (const x of hours) { for (const k of ['ta', 'td', 'w', 'out', 'city']) assert.ok(Number.isFinite(x[k]), `${p.id} ${name} ${x.h} ${k}`); assert.ok(x.td <= x.ta && x.w > 5 && x.w < 38, `${p.id} ${name} ${x.h}: ${x.w}`); }
+    for (const a of alerts) { assert.equal(a.tag, a.isNew ? Season.TAG : ''); assert.ok(a.title && a.text); for (const [from, to] of a.spans) assert.ok(from >= p.open[0] && to <= p.open[1] && from < to, `${p.id} ${name} ${a.kind}`); }
+    if (!p.outdoor) assert.ok(!alerts.some(a => /rain|thunder|fog/.test(a.kind)), `${p.id} has a roof`);
+    if (name === 'summer') assert.deepEqual(hours.map(x => x.w), M.build(p).hours.map(x => x.w));
+  }
+  const kinds = (id, name) => M.season(place(id), name).alerts.map(a => a.kind);
+  assert.deepEqual(kinds('construction', 'monsoon'), ['thunder', 'rain']); assert.deepEqual(kinds('construction', 'winter'), ['cold', 'fog']);
+  assert.deepEqual(kinds('kitchen', 'monsoon'), ['sticky']); assert.deepEqual(kinds('kitchen', 'winter'), ['cold']); assert.deepEqual(kinds('glass', 'winter'), []);
+  assert.ok(read('lab.js').includes('Y.alerts.find(a => a.isNew).tag'));
+});
+
 test('the page stays small, says what is made up, and keeps to the site’s security rules', () => {
-  const files = ['lab.html', 'lab.js', 'lab-places.js', 'lab-model.js', 'rooms.js', 'room3d.js', 'heat.js', 'path.js', 'data/lab-weather.js', 'data/shop.js'];
+  const files = ['lab.html', 'lab.js', 'lab-places.js', 'lab-model.js', 'rooms.js', 'room3d.js', 'heat.js', 'path.js', 'data/lab-weather.js', 'data/shop.js', 'season.js', 'whatsapp-logo.svg'];
   const total = files.reduce((n, f) => n + zlib.brotliCompressSync(fs.readFileSync(file(f))).length, fs.statSync(file('story.woff2')).size);
-  assert.ok(total < 80 * 1024, `${total} bytes`); assert.ok(html.includes('The workplace, the people and the readings are made up'));
+  assert.ok(total < 80 * 1024, `${total} bytes`); assert.ok(html.includes('The workplace, the people and the readings are made up')); assert.ok(html.includes('the monsoon and the winter day are made up too'));
   assert.ok(!/<script(?![^>]*src=)/.test(html)); assert.ok(!/ on[a-z]+=/.test(html));
   assert.equal(html, require('./stamp.js')(html), 'Run: node tests/stamp.js');
 });

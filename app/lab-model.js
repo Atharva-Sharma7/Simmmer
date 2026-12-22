@@ -1,7 +1,7 @@
 /* The numbers behind the simulator lab: made-up workplaces in real weather. Works in the browser and in Node.
  * The learning, the forecast and the plan are the site's own (heat.js). Only the readings are invented, and
  * they are the same on every visit, so a demo can be repeated. */
-(function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(require('./heat.js'), require('./data/lab-weather.js'), require('./data/shop.js')); else root.LabModel = make(root.Heat, root.LAB_WEATHER, root.SIMMMER_SHOP); })(typeof self !== 'undefined' ? self : this, function (H, W, SHOP) {
+(function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(require('./heat.js'), require('./data/lab-weather.js'), require('./data/shop.js'), require('./season.js')); else root.LabModel = make(root.Heat, root.LAB_WEATHER, root.SIMMMER_SHOP, root.Season); })(typeof self !== 'undefined' ? self : this, function (H, W, SHOP, Season) {
   'use strict';
   const open = s => Array.from({ length: s.length / 2 }, (_, i) => parseInt(s.substr(i * 2, 2), 36) / 10 - 5), T = open(W.t), TD = open(W.td), FT = open(W.ft), FTD = open(W.ftd);
   const LEARN = 21, TODAY = 20, TOMORROW = 21, HEAVY = 3, SHIFTED = 17 * 24;   // the site's example kitchen counts its hours from 1 April
@@ -41,8 +41,27 @@
   function build(p) {
     const gaps = []; for (let d = 0; d < LEARN; d++) for (let h = 0; h < 24; h++) gaps.push({ day: d, ...gap(p, d, h) });
     const site = H.learnSite(gaps), v = wind(p), hours = [];
-    for (let h = p.open[0]; h < p.open[1]; h++) { const i = TOMORROW * 24 + h, ta = FT[i] + site.ta[h], td = Math.min(FTD[i] + site.td[h], ta); hours.push({ h, w: score(p, ta, td, ta + site.g[h], v), city: city(TOMORROW, h) }); }
+    for (let h = p.open[0]; h < p.open[1]; h++) { const i = TOMORROW * 24 + h, ta = FT[i] + site.ta[h], td = Math.min(FTD[i] + site.td[h], ta); hours.push({ h, ta, td, w: score(p, ta, td, ta + site.g[h], v), city: city(TOMORROW, h) }); }
     return { gaps, hours, plan: H.shiftPlan(hours, HEAVY) };
   }
-  return { reading, city, build, LEARN, TODAY, TOMORROW, HEAVY };
+
+  /* One shift in another season, with the warnings of season.js. The monsoon and the winter day are made up: they start from
+   * the examples there, with a little less damp, more showers, and cooler air after the storm. Each place adds its own heat.
+   * In winter the doors stay shut, so a building keeps half of its own warmth. Under cloud the sun counts less. */
+  const SHOWERS = { 8: [1, 61], 9: [2.5, 61], 16: [12, 95], 17: [5, 63], 18: [4, 63] }, SUN = { monsoon: .35, winter: .7 };
+  function season(p, name) {
+    const o = { indoor: !p.outdoor, work: p.id === 'garment' ? 'light' : 'moderate' }, v = wind(p), cold = name === 'winter'; let hours;
+    if (name === 'summer') hours = build(p).hours.map(x => ({ ...x, out: FT[TOMORROW * 24 + x.h], wind: 8, rain: 0, code: 1 }));
+    else hours = Season.EXAMPLES[name]().filter(x => x.h >= p.open[0] && x.h < p.open[1]).map(x => {
+      const [rain, code] = !cold && SHOWERS[x.h] || [0, x.code], out = cold ? x.ta : x.ta - (x.h > 15 ? 5 : 2), damp = Math.min(out, cold ? x.td : x.td - 4);
+      const t = x.h + .5, busy = p.sun ? p.sun(t) * SUN[name] : p.busy(t), s = SHOP.site, keep = cold ? 1.6 : 1, base = cold ? 16 : p.air ? p.air.base - 3 : 0, follow = p.outdoor ? 1 : cold ? .5 : p.shop ? 1 : p.air.follow;
+      const ta = follow * out + (1 - follow) * base + (p.shop ? s.ta[x.h] : p.air.up + p.air.work * busy * keep);
+      const td = Math.min(ta, damp + (p.shop ? s.td[x.h] : p.damp.up + p.damp.work * busy)), g = p.shop ? ta + s.g[x.h] : H.standardGlobe(ta + p.glow.up + p.glow.work * busy, ta, v);
+      return { ...x, rain, code, out, ta, td, w: score(p, ta, td, g, v), city: H.wbgtIndoor(out, damp, out, .3) };
+    });
+    // damp heat below and above 35 degrees is one warning here, or the advice would change every hour
+    const found = Season.check(hours, o).alerts, heat = found.filter(a => !a.isNew), one = heat.length > 1 ? [{ ...heat.find(a => a.kind === 'sticky'), level: Math.max(...heat.map(a => a.level)), spans: H.spans(hours.filter(x => H.momBand(x.w).level).map(x => x.h)) }] : heat;
+    return { hours: hours.map(x => ({ ...x, now: Season.hour(x, o) })), alerts: [...one, ...found.filter(a => a.isNew)].sort((a, b) => b.level - a.level).map(a => ({ ...a, ...Season.say(a, o) })) };
+  }
+  return { reading, city, build, season, LEARN, TODAY, TOMORROW, HEAVY };
 });
