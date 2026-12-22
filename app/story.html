@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>The Simmmer story</title>
+<meta name="claude:search" content="An animated, tap-through story that explains Simmmer in simple words: why a kitchen is hotter than the weather app says, how a small sensor with a black ball learns the difference, and how that becomes a work and rest plan. Includes a build-your-own hot kitchen simulation and the 46-station test.">
+<meta name="description" content="An animated story that explains Simmmer in simple words: why a kitchen is hotter than the weather app says, and how a small sensor turns that into a plan for the next day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170f2e">
+<style>
+@font-face{font-family:"Anek Latin";src:url(story.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--ink:#170f2e;--ink2:#3b2c72;--sky:#23b4c4;--gold:#ffc83d;--red:#e5402b;--leaf:#2fa35b;--night:0;--heat:.25;--hot:0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh;background:var(--ink);color:#fff;font:500 1.19rem/1.4 "Anek Latin","Nirmala UI",system-ui,sans-serif;overflow:hidden}
+a{color:var(--gold)}
+button,.btn{font:inherit;font-weight:700;line-height:1.1;color:inherit;background:none;border:2px solid #fff;border-radius:12px;min-height:46px;padding:9px 17px 7px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;touch-action:manipulation}
+.go{background:#ff7a30;border-color:#ff7a30;color:var(--ink)}
+[aria-pressed=true]{background:#fff;color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}.go:focus-visible,[aria-pressed=true]:focus-visible{outline-color:#fff;box-shadow:0 0 0 7px var(--ink)}
+
+/* the picture */
+#stage{position:relative;overflow:hidden;background:var(--sky);transition:background .9s}
+#w{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#w text{font-family:"Anek Latin",system-ui,sans-serif;font-weight:700}
+#bar{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:8px;padding:12px max(12px,2vw);align-items:center;pointer-events:none}
+#bar>*{pointer-events:auto}
+#bar .home{margin-right:auto;font-size:1.5rem;font-weight:700;line-height:1;color:#fff;text-decoration:none;background:var(--ink);border-radius:12px;padding:12px 15px 8px}
+#bar button{background:var(--ink);border-color:var(--ink);font-size:1rem;min-height:44px;padding-inline:14px}
+#bar button[aria-pressed=true]{background:#fff;border-color:#fff}
+#bar .seg{display:flex;background:var(--ink);border-radius:12px}
+
+#play .st,#play[aria-pressed=true] .pl{display:none}#play[aria-pressed=true] .st{display:inline}
+
+/* the words */
+#panel{padding:0 max(16px,calc((100vw - 1180px)/2),3vw) 16px;display:grid;grid-template:"t t" auto "s c" minmax(178px,auto) "s n" auto/minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(28px,5vw,84px);max-height:66vh;max-height:66dvh;overflow:auto}
+#prog{grid-area:t;position:relative;height:44px;margin:0 0 8px 26px;list-style:none;padding:0;display:flex}
+#prog::before{content:"";position:absolute;inset:13px 0 13px -12px;border:3px solid #fff;border-radius:0 12px 12px 0}
+#prog i{position:absolute;left:-30px;top:5px;width:34px;height:34px;border-radius:50%;background:var(--red);border:3px solid #fff}
+#prog u{position:absolute;left:-4px;top:18px;height:8px;width:calc(100% - 4px);border-radius:0 5px 5px 0;background:var(--red);transform-origin:0 0;transform:scaleX(var(--p,.02));transition:transform .8s}
+#prog li{flex:1;position:relative}
+#prog button{width:100%;height:44px;min-height:0;padding:0;border:0;border-radius:8px;position:relative}
+#prog button::after{content:"";position:absolute;right:0;top:16px;height:7px;width:2px;background:#ffffff8c}
+#prog li:last-child button::after{display:none}
+#says{grid-area:s}
+h1,h2{font-size:clamp(1.75rem,3.7vw,3rem);line-height:1.04;font-weight:700;margin:6px 0 .3em;text-wrap:balance}
+#says p{margin:0 0 .6em;max-width:44ch;text-wrap:pretty}
+#says .say{font-size:clamp(1.19rem,1.75vw,1.45rem);line-height:1.34}
+#says .deep{font-size:1.06rem;line-height:1.45;max-width:66ch;color:#e3e0ff}
+body:not(.deep) .deep{display:none}
+section{display:none}section.on{display:block}
+#ctl{grid-area:c;align-self:start;padding-top:12px}
+#ctl>div{display:none}#ctl>.on{display:block}
+#panel.solo #says{grid-column:1/-1}#panel.solo #says p{max-width:62ch}#panel.solo .deep{max-width:92ch!important}
+.pick{display:flex;flex-wrap:wrap;gap:9px}
+.out{margin:14px 0 0;min-height:3.9em;font-size:1.19rem;line-height:1.32;max-width:40ch}
+.tiny{font-size:.95rem;line-height:1.35;color:#cfcaf5;margin:8px 0 0}
+#nav{grid-area:n;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+#nav{position:sticky;bottom:-16px;padding-block:8px 16px;margin-bottom:-16px;background:var(--ink)}#nav .btn{min-width:104px}#nav .go{min-width:150px}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:700;line-height:1.2}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:0;background:none;cursor:pointer;touch-action:pan-y;display:block}
+input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--track,#6d5fae)}
+input::-moz-range-track{height:12px;border-radius:6px;background:var(--track,#6d5fae)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-15px;border:3px solid var(--ink);border-radius:50%;background:var(--gold)}
+input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);border-radius:50%;background:var(--gold)}
+#c-day input{--track:linear-gradient(90deg,var(--leaf) 0 35.3%,var(--red) 35.3% 47.1%,var(--leaf) 47.1%)}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px}.four .pick{flex-wrap:nowrap;gap:0;margin-top:4px}.four .pick button{flex:1;padding-inline:6px;min-height:42px;font-size:1rem;border-radius:0;margin-left:-2px}.four .pick button:first-child{border-radius:12px 0 0 12px;margin:0}.four .pick button:last-child{border-radius:0 12px 12px 0}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;max-width:640px}.lists h3{font-size:1.19rem;line-height:1.2;margin:0 0 4px;color:var(--gold)}.lists ul{margin:0;padding:0 0 0 1.1em;line-height:1.3}
+.sh{display:inline-block;width:.8em;height:.8em;margin-right:.35em;vertical-align:-.04em;background:var(--leaf);border-radius:50%}.sh.l1{background:var(--gold);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.sh.l2{background:var(--red);border-radius:2px}
+
+@media(max-width:760px){
+ body{font-size:1.09rem}
+ #panel{grid-template:"t" auto "s" auto "c" minmax(0,auto) "n" auto/minmax(0,1fr);min-height:368px;align-content:start;grid-template-rows:auto auto 1fr auto;padding-bottom:12px}
+ #prog{margin-bottom:2px}
+ #says p{margin-bottom:.35em}#says .say{font-size:1.15rem;line-height:1.3}
+ #ctl{padding-top:6px}.pick button{padding-inline:13px}.out{margin-top:9px;min-height:2.7em;font-size:1.12rem}
+ #nav{bottom:-12px;padding-block:10px 12px;margin-bottom:-12px}#nav .btn{flex:1;min-width:0}#nav .go{flex:2}
+ #bar .word{display:none}.four{gap:0 18px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.05fr);font-size:1rem}
+ #panel{max-height:none;height:100vh;height:100dvh;min-height:0;grid-template:"t" auto "s" auto "c" 1fr "n" auto/minmax(0,1fr);padding-inline:16px}
+ h1,h2{font-size:1.5rem}#says .say{font-size:1.05rem}
+}
+
+/* what moves in the picture */
+#sky,#bite,#pane{fill:var(--sky);transition:fill .9s}
+#nite{opacity:var(--night);transition:opacity .9s}#dim{opacity:calc(var(--night)*.5);transition:opacity .9s}
+#sun{transform:translate(var(--sx,1000px),var(--sy,330px)) scale(var(--ss,1));transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+#tint{opacity:var(--heat);transition:opacity .6s}
+[data-s=message] #phone,[data-s=message] #signal,[data-s=next-day] #phone,[data-s=next-day] #signal{opacity:0}
+.wipe{opacity:var(--hot)}.calm{opacity:calc(1 - var(--hot))}
+.s0{opacity:var(--s0,1)}.s1{opacity:var(--s1,0)}.s2{opacity:var(--s2,0)}
+#people>g,#fx>g,#chart,#board,#s-kitchen,#shops>.v{opacity:0;transition:opacity .45s;visibility:hidden}
+#fires g{opacity:0;transition:opacity .3s}
+[data-who=cook] #a-cook,[data-who=heavy] #a-heavy,[data-who=rest] #a-rest,[data-s=message] #ravi,[data-s=message] #msg,.b1 #board,.k0 #s-kitchen,
+[data-s=learning] #chart,[data-s=tomorrow] #chart,[data-s=kitchen-heat] #huh,[data-s=black-ball] #rays,[data-s=black-ball] #reads,[data-s=moving-on] #ride,
+.k1 #shops .k1,.k2 #shops .k2,.k3 #shops .k3,.p1 #shops .p1,.p2 #shops .p2,.p3 #shops .p3,.air #fx-air,.damp #fx-damp,.glow #fx-glow{opacity:1;visibility:visible}
+#fires.n1 .f1,#fires.n2 .f1,#fires.n2 .f2,#fires.n3 g{opacity:1}
+#rays path{opacity:0}#rays.n1 .r1,#rays.n2 .r1,#rays.n2 .r2,#rays.n3 path{opacity:1}
+#halo{transform-box:fill-box;transform-origin:center;transform:scale(calc(1 + var(--soak,0)*.42));opacity:calc(var(--soak,0)*.9);transition:transform .5s,opacity .5s}
+#sensor .part{transition:opacity .3s}.part{opacity:var(--o,1)}.part[data-p="0"]{opacity:var(--o0,1)}.part[data-p="1"]{opacity:var(--o1,1)}.part[data-p="2"]{opacity:var(--o2,1)}
+.sw{opacity:var(--sw,0)}
+.in{opacity:var(--in,0);transition:opacity .3s}
+#reply{opacity:0}.replied #reply{opacity:1}
+#ride{transform:translateX(var(--rx,1985px));transition:transform 1.5s cubic-bezier(.45,0,.3,1),opacity .4s}#load{opacity:var(--load,1);transition:opacity .3s}
+#chart text{paint-order:stroke;stroke:var(--sky);stroke-width:14px;stroke-linejoin:round}
+#stars g{opacity:0;transition:opacity .35s}#stars g.on{opacity:1}[data-s=tomorrow] #stars{opacity:.0;transition:opacity .6s}
+#hotline,#t-hot{opacity:var(--t,0)}
+[data-s=learning] #shimmer,[data-s=tomorrow] #shimmer{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #fires use{animation:flick .36s steps(3) infinite alternate}#fires .f2 use{animation-delay:-.13s}#fires .f3 use{animation-delay:-.25s}
+ @keyframes flick{to{transform:scale(.93,1.14)}}
+ #steam path{animation:rise 2.6s linear infinite}#steam path:nth-child(2){animation-delay:-1.3s}#steam path:nth-child(3){animation-delay:-.7s}
+ @keyframes rise{0%{opacity:0;transform:translateY(22px)}40%{opacity:.8}to{opacity:0;transform:translateY(-34px)}}
+ [data-who=cook] #stir{animation:stir 1.1s ease-in-out infinite alternate;transform-origin:74px -206px}
+ @keyframes stir{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+ [data-s=forecast] #cups{animation:spin 1.4s linear infinite alternate}
+ @keyframes spin{from{transform:translate(160px,598px) scaleX(1)}to{transform:translate(160px,598px) scaleX(-1)}}
+ [data-s=forecast] #signal,.glow #fx-glow,[data-s=black-ball] #rays{animation:dash .9s linear infinite}
+ @keyframes dash{to{stroke-dashoffset:-72}}
+ .fan #blades{animation:whirl .22s linear infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+ @keyframes whirl{to{transform:scaleX(.12)}}
+ #shimmer path{animation:rise 2.2s linear infinite}#fx-air path{animation:rise 2.4s linear infinite}#fx-air path:nth-child(2){animation-delay:-.8s}#fx-air path:nth-child(3){animation-delay:-1.6s}
+ .sw{animation:fall 1.8s ease-in infinite}
+ @keyframes fall{0%{opacity:0}25%{opacity:var(--sw,0)}to{opacity:0;transform:translateY(34px)}}
+ .damp #fx-damp use{animation:hang 2.2s ease-in-out infinite alternate}#fx-damp use:nth-child(2n){animation-delay:-1.1s}
+ @keyframes hang{to{transform:translateY(9px)}}
+ [data-s=moving-on] #spark{animation:blink .3s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
+}
+</style>
+</head>
+<body>
+<main id="stage">
+<svg id="w" viewBox="900 230 1140 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A street in the sun. Inside a tin-roofed kitchen, a cook works beside a burning stove.">
+<defs>
+<radialGradient id="g-heat" gradientUnits="userSpaceOnUse" cx="1760" cy="830" r="760"><stop offset="0" stop-color="#e5402b"/><stop offset=".45" stop-color="#f0642f" stop-opacity=".62"/><stop offset="1" stop-color="#f0642f" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-sun"><stop offset=".5" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+<clipPath id="room"><path d="M1060 1000V470l440-125 440 125v530z"/></clipPath>
+<clipPath id="above"><path d="M0-900h3000v650H0z"/></clipPath>
+<g id="flame"><path d="M0 0c-13-3-17-17-6-33 1 9 6 9 7 3C3-40-2-46 6-58c1 14 18 22 13 43C17-6 9 0 0 0z" fill="#f4581c"/><path d="M2-1c-7-2-9-9-3-18 1 5 4 5 4 1 1-5 0-8 3-13 2 8 9 11 7 21-1 6-6 9-11 9z" fill="#ffd23c"/></g>
+<g id="burn"><use href="#flame" transform="translate(-26 0) scale(.62)"/><use href="#flame" transform="translate(22 0) scale(.62)"/><use href="#flame" transform="translate(-6 0) scale(.86)"/></g>
+<path id="drop" d="M0-11C5-3 8 0 8 5A8 8 0 0 1-8 5C-8 0-5-3 0-11z"/>
+<g id="cloud" fill="#fff"><path d="M0 0c-24 0-26-34 2-36C6-70 58-74 68-44c30-10 50 12 40 28 16 2 14 16 0 16z"/></g>
+<!-- head: face centre at 0,0 -->
+<g id="hd">
+ <circle cx="-31" cy="-13" r="17" fill="#221a38"/><path d="M-45-24a19 19 0 0 0 5 28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 8.4"/>
+ <path d="M-29-6C-29-40 29-40 29-6 30 20 16 33 2 33S-28 22-29-6z" fill="#b06a3f"/>
+ <path d="M-31 8C-42-34-14-45 5-42 28-40 37-18 31 0 27-15 17-22 4-25-8-22-21-15-23 6-24 14-30 14-31 8z" fill="#221a38"/>
+ <circle cx="-25" cy="7" r="6.5" fill="#b06a3f"/><circle cx="-25" cy="17" r="4" fill="#ffc83d"/>
+ <circle cx="8" cy="-13" r="3" fill="#e5402b"/>
+ <g fill="none" stroke="#221a38" stroke-width="3" stroke-linecap="round"><path d="M-8-9q5-4 10-1M15-10q5-3 9 1"/>
+  <g style="opacity:calc(1 - var(--hot))"><path d="M-1 15q8 9 17 0"/></g>
+  <g style="opacity:var(--hot)"><path d="M2 20q6-6 13 0"/></g></g>
+ <g fill="#221a38"><circle cx="-2" cy="0" r="3.4"/><circle cx="19" cy="0" r="3.4"/></g>
+ <path d="M9 2q5 5-1 7" fill="none" stroke="#8c4c2b" stroke-width="2.6" stroke-linecap="round"/>
+ <g class="sw" fill="#1f8fd6"><path d="M-22-28c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13zM36-20c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13zM27-40c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z"/></g>
+ <g style="opacity:var(--hot)" fill="#e5402b"><circle cx="-9" cy="12" r="6.5" opacity=".5"/><circle cx="24" cy="12" r="5" opacity=".5"/></g>
+</g>
+<g id="bd">
+ <path d="M-15-100v88M17-100v88" stroke="#3b2c72" stroke-width="23"/>
+ <path d="M-29 0h27c2-10-6-15-14-15S-31-10-29 0zM4 0h29c2-9-9-15-17-15S3-10 4 0z" fill="#7a2e1d"/>
+ <path d="M-8-292h19v30H-8z" fill="#8c4c2b"/>
+ <path d="M-36-256Q0-276 36-256L41-182 60-80Q2-60-58-80L-41-182z" fill="#c22d6b"/><path d="M-36-256l15-7-6 84-14 104-17-5 17-102z" fill="#98205a"/>
+ <path d="M-21-236H25l4 52 14 88Q4-82-36-96l12-88z" fill="#fff"/><path d="M-21-236l5-27M25-236l-4-27" stroke="#fff" stroke-width="5"/><path d="M-15-164h38v24q-19 13-38 0z" fill="#dedaf6"/>
+ <use href="#hd" y="-312"/>
+</g>
+<!-- a small worker for the other shops; shirt = currentColor -->
+<g id="worker"><path d="M-12-90v82M12-90v82" stroke="#3b2c72" stroke-width="19"/><path d="M-30-206q30-14 60 0l8 122h-76z" fill="currentColor"/><path d="M-26-198q-20 34 2 62M26-198l34 34" stroke="currentColor" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="-23" cy="-134" r="8" fill="#a2603a"/><circle cx="62" cy="-162" r="8" fill="#a2603a"/><circle cy="-238" r="25" fill="#a2603a"/><path d="M-26-240c-4-34 56-34 52 0z" fill="#fff"/></g>
+<!-- the sensor: 0,0 is where the rod meets the bar -->
+<g id="sensor">
+ <path d="M-70 22V0H70v22" fill="none" stroke="#3b2c72" stroke-width="7" stroke-linejoin="round"/>
+ <g class="part" data-p="1"><path d="M-70 16v84" stroke="#3b2c72" stroke-width="7"/><g fill="#fff" stroke="#8d88c9" stroke-width="2.5" stroke-linejoin="round"><path d="M-86 20h32l6 12h-44zM-94 37h48l7 12h-62zM-94 54h48l7 12h-62zM-94 71h48l7 12h-62zM-94 88h48l7 12h-62z"/></g><path class="in" d="M-78 42h16v34h-16z" fill="#2fa35b" stroke="#fff" stroke-width="2"/></g>
+ <g class="part" data-p="2"><path d="M-54 60Q-44 92-26 60M54 40Q44 78 26 60" fill="none" stroke="#3b2c72" stroke-width="2.5" stroke-dasharray="3 4"/><rect x="-28" y="14" width="56" height="58" rx="7" fill="#fff" stroke="#3b2c72" stroke-width="4"/><circle cx="17" cy="25" r="4" fill="#2fa35b"/><g class="in"><path d="M-19 33h23v14h-23z" fill="#2fa35b"/><path d="M-15 38h9M-15 43h15" stroke="#fff" stroke-width="2"/><path d="M9 33h7l5 5v9H9z" fill="#ffc83d"/><path d="M-19 53h36v11h-36zM17 56h4v5h-4z" fill="#e5402b"/></g></g>
+ <g class="part" data-p="0"><circle id="halo" cx="70" cy="50" r="33" fill="#ffc83d"/><circle cx="70" cy="50" r="31" fill="#0d0820"/><path d="M50 40a24 24 0 0 1 17-14" fill="none" stroke="#6d5fae" stroke-width="6" stroke-linecap="round"/><g class="in"><path d="M70 20v30" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="70" cy="52" r="6" fill="#e5402b" stroke="#fff" stroke-width="2.5"/></g></g>
+</g>
+<g id="auto"><path d="M8 118 10 66q2-10 14-10h130q22 2 28 42l6 20z" fill="#2fa35b"/><path d="M12 58 20 14Q22 2 36 2h90q16 0 24 18l16 38z" fill="#ffc83d"/><path d="M34 58l6-38h52v38zM104 20h22q8 2 11 11l11 27h-44z" fill="#170f2e" opacity=".85"/><path d="M8 96h176" stroke="#ffc83d" stroke-width="7"/><circle cx="178" cy="84" r="7" fill="#fff"/><circle cx="44" cy="120" r="18" fill="#170f2e"/><circle cx="156" cy="120" r="18" fill="#170f2e"/><circle cx="44" cy="120" r="7" fill="#b9cbd6"/><circle cx="156" cy="120" r="7" fill="#b9cbd6"/></g>
+<path id="rod" d="M0 2V-190" stroke="#3b2c72" stroke-width="6"/>
+<!-- notice board: colour and shape change together -->
+<g id="sign"><rect x="-58" y="-88" width="116" height="176" rx="8" fill="#170f2e"/><rect x="-50" y="-80" width="100" height="104" fill="var(--c,#2fa35b)"/><circle class="s0" cy="-28" r="31" fill="#fff"/><path class="s1" d="M0-64 36 0h-72z" fill="#170f2e"/><path class="s2" d="M-29-57h58v58h-58z" fill="#fff"/><path d="M-50 30H50v50H-50z" fill="#fff"/><path d="M-34 38h20l-3 34h-14zM0 72V52h20v20M4 52V40h12" fill="none" stroke="#170f2e" stroke-width="4" stroke-linejoin="round"/></g>
+</defs>
+
+<rect id="sky" x="-4000" y="-4000" width="13000" height="5000"/>
+<g id="nite"><circle cx="905" cy="350" r="46" fill="#fff3c4"/><circle id="bite" cx="925" cy="338" r="42"/><path d="M420 300h0M560 210h0M700 330h0M330 480h0M820 180h0M250 250h0M980 270h0M1130 330h0M480 420h0M640 80h0M1240 200h0M130 380h0M2040 300h0M2180 180h0M2320 360h0M2480 240h0M60 160h0M900 40h0" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g id="sun"><circle r="120" fill="url(#g-sun)"/><path d="M0-88 14-60h-28zM0 88 14 60h-28zM88 0 60 14v-28zM-88 0-60 14v-28zM62-62 52-32 32-52zM-62-62-52-32-32-52zM62 62 52 32 32 52zM-62 62-52 32-32 52z" fill="#f4581c"/><circle r="54" fill="#ffc83d"/></g>
+<g id="clouds"><use href="#cloud" x="640" y="470"/><use href="#cloud" transform="translate(150 380) scale(.8)"/><use href="#cloud" transform="translate(2130 420) scale(1.1)"/><use href="#cloud" transform="translate(2760 330) scale(.8)"/><use href="#cloud" transform="translate(3480 440)"/><use href="#cloud" transform="translate(4980 380) scale(1.2)"/></g>
+
+<g id="chart" transform="translate(0 0)">
+ <path id="hotline" d="M600-250h1800" stroke="#ff7a5e" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+ <path id="gap" fill="#ffc83d"/>
+ <g id="stars" fill="#fff"></g>
+ <path id="base" fill="none" stroke="#7fe3ee" stroke-width="8" stroke-linecap="round"/>
+ <path id="kline" fill="none" stroke="#ffc83d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="kred" fill="#ff5a3d" stroke="#ff5a3d" stroke-width="13" clip-path="url(#above)"/>
+ <g id="hours" font-size="38" fill="#fff" text-anchor="middle"></g>
+ <text id="t-city" x="1500" y="112" font-size="38" fill="#7fe3ee" text-anchor="middle">City forecast</text>
+ <text id="t-kit" font-size="38" fill="#ffc83d" text-anchor="middle"></text>
+ <text id="t-hot" x="1950" y="-272" font-size="38" fill="#ff9a80" text-anchor="end">High heat from here up</text>
+</g>
+
+<g id="far" fill="#170f2e" opacity=".15"><path id="sk" d="M0 1000V772h92v-34h16v-24h42v24h16v34h24v92h58V704h28v-26h12v-66h6v66h12v26h72v148h44v-28h22c4-92 22-150 46-182v-24h6v24c24 32 42 90 46 182h22v64h36V742h20v-22h36v22h56v110h34V690h26v-22h30v22h72v154h44v-52h16c0-54 78-54 78 0h16v-96h8v-26h14v26h8v304z"/><use href="#sk" x="1160"/><use href="#sk" x="2320"/><use href="#sk" x="3480"/><use href="#sk" x="4640"/><use href="#sk" x="-1160"/><use href="#sk" x="-2320"/></g>
+<g id="near" fill="#170f2e" opacity=".2"><path id="sk2" d="M0 1000v-96h70v-40h90v-30h40v30h40v52h120v-70h60v-18h30v18h70v110h110v-64h140v-26h50v26h40v40h110v-90h90v-20h30v20h40v158z"/><use href="#sk2" x="1130"/><use href="#sk2" x="2260"/><use href="#sk2" x="3390"/><use href="#sk2" x="4520"/><use href="#sk2" x="-1130"/><use href="#sk2" x="-2260"/></g>
+
+<!-- weather station -->
+<g id="station"><path d="M242 850l-22 150M398 850l22 150M270 850v150M370 850v150" stroke="#dfe9ee" stroke-width="10"/><path d="M225 940h190" stroke="#dfe9ee" stroke-width="7"/>
+ <path d="M216 690h208l-26-34H242z" fill="#fff"/><path d="M228 690h184v164H228z" fill="#fff"/><path d="M246 712h148M246 732h148M246 752h148M246 772h148M246 792h148M246 812h148M246 832h148" stroke="#a9bccb" stroke-width="7"/><path d="M314 698h12v156h-12z" fill="#fff"/>
+ <path d="M160 1000V600" stroke="#dfe9ee" stroke-width="8"/><g id="cups" transform="translate(160 598)"><path d="M-46 0h92" stroke="#170f2e" stroke-width="6"/><path d="M-60-12a14 14 0 0 0 0 26zM60-12a14 14 0 0 1 0 26z" fill="#e5402b"/><circle r="8" fill="#170f2e"/></g>
+ <path d="M96 1000q4-30-10-44 22 10 20 44 4-26 20-34-8 16-8 34zM440 1000q0-26-14-36 22 6 22 36 6-34 26-44-12 20-10 44z" fill="#2fa35b"/></g>
+<g id="phone" transform="translate(590 720) rotate(5)"><rect x="-94" y="-176" width="188" height="352" rx="26" fill="#170f2e"/><rect x="-80" y="-154" width="160" height="308" rx="10" fill="#d5f4f7"/><circle cy="-88" r="32" fill="#ffc83d"/><path d="M0-134v10M0-52v10M46-88H36M-46-88h10M32-120l-7 7M-32-120l7 7M32-56l-7-7M-32-56l7-7" stroke="#ffc83d" stroke-width="7" stroke-linecap="round"/><text y="48" font-size="104" text-anchor="middle" fill="#170f2e">33°</text><text y="96" font-size="30" text-anchor="middle" fill="#170f2e">Your city</text></g>
+<path id="signal" d="M424 640q50-60 92-40" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 20"/>
+
+<!-- auto-rickshaw and tree -->
+<g id="tree"><path d="M842 1000q10-90-2-170l24 0q-6 90 8 170z" fill="#6b3f2a"/><path d="M852 860l34-40M850 880l-30-34" stroke="#6b3f2a" stroke-width="9" stroke-linecap="round"/><path d="M770 820c-44-10-40-74 6-80 2-52 74-66 98-30 46-14 82 40 50 74 20 38-30 66-62 44-30 22-76 18-92-8z" fill="#2fa35b"/><path d="M800 800c-20-8-16-40 6-42M872 742c18-8 38 6 34 24M850 804c14 8 30 4 36-8" stroke="#1f7d45" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<use id="parked" href="#auto" x="606" y="862"/>
+<path id="dim" d="M-4000-4000H9000V1000H-4000z" fill="#120b2b"/>
+<!-- the kitchen -->
+<g id="kitchen">
+ <path d="M1050 1000V470l450-130 450 130v530z" fill="#ffd05f"/>
+ <path d="M1050 850h900v150h-900z" fill="#f59a41"/><path d="M1050 846h900v8h-900z" fill="#fff" opacity=".7"/>
+ <!-- window -->
+ <g><path d="M1766 540h130v122h-130z" fill="#fff"/><path id="pane" d="M1776 550h110v102h-110z"/><path d="M1803 550v102M1831 550v102M1859 550v102" stroke="#fff" stroke-width="7"/></g>
+ <!-- shelf of steel tins, ladles under it -->
+ <path d="M1560 562h170v11h-170z" fill="#7a2e1d"/><g fill="#b9cbd6"><path d="M1574 506h44v56h-44zM1628 518h38v44h-38zM1676 500h42v62h-42z"/></g><g fill="#fff"><path d="M1570 498h52v11h-52zM1624 510h46v11h-46zM1672 492h50v11h-50z"/><path d="M1582 516h7v40h-7zM1635 528h6v28h-6zM1684 510h7v46h-7z" opacity=".7"/></g>
+ <path d="M1690 573v44M1714 573v36" stroke="#8fa6b5" stroke-width="5"/><path d="M1678 615h24q-2 16-12 16t-12-16zM1704 607h20l-3 20h-14z" fill="#8fa6b5"/>
+ <!-- ceiling fan -->
+ <g id="fan"><path d="M1690 392v56" stroke="#3b2c72" stroke-width="7"/><g id="blades"><path d="M1596 452q47-12 94 0 47-12 94 0-47 12-94 4-47 8-94-4z" fill="#3b2c72"/></g><path d="M1675 444h30v12q-15 10-30 0z" fill="#170f2e"/></g>
+ <!-- water pot and stool -->
+ <path d="M1092 1000l12-52h60l12 52" fill="none" stroke="#7a2e1d" stroke-width="9"/><path d="M1106 890q28-14 56 0 26 24 12 46-14 20-40 20t-40-20q-14-22 12-46z" fill="#c4552d"/><path d="M1104 882h60v12h-60z" fill="#a23f1f"/><path d="M1100 918q8-16 18-18" stroke="#e8845b" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M1206 912h88v14h-88z" fill="#7a2e1d"/><path d="M1218 926l-8 74M1282 926l8 74M1214 966h72" stroke="#7a2e1d" stroke-width="9"/>
+ <!-- stove -->
+ <path d="M1640 862h282v138h-282z" fill="#3b2c72"/><path d="M1656 878h112v106h-112z" fill="#170f2e"/><path d="M1626 846h310v20h-310z" fill="#b9cbd6"/><path d="M1626 846h310v6h-310z" fill="#fff"/>
+ <path d="M1846 1000v-78q0-16 14-18v-12h34v12q14 2 14 18v78z" fill="#e5402b"/><path d="M1846 940h62v14h-62z" fill="#fff" opacity=".85"/><path d="M1862 888v-10h30v10" fill="none" stroke="#e5402b" stroke-width="7"/>
+ <circle cx="1684" cy="894" r="7" fill="#ffc83d"/><circle cx="1712" cy="894" r="7" fill="#ffc83d"/><circle cx="1740" cy="894" r="7" fill="#ffc83d"/>
+ <rect id="tint" x="1050" y="330" width="900" height="670" fill="url(#g-heat)" clip-path="url(#room)"/>
+ <g id="fires"><g class="f1" transform="translate(1702 848)"><use href="#burn"/></g><g class="f2" transform="translate(1800 848)"><use href="#burn"/></g><g class="f3" transform="translate(1892 848)"><use href="#burn"/></g></g>
+ <!-- pots -->
+ <g><path d="M1642 786h116q-4 40-58 40t-58-40z" fill="#170f2e"/><path d="M1636 778h128v10h-128z" fill="#3b2c72"/><path d="M1760 780l20-8" stroke="#170f2e" stroke-width="9" stroke-linecap="round"/><path d="M1654 778q46-17 92 0z" fill="#ffc83d"/>
+ <path d="M1766 752h66q12 0 12 14v44q0 14-14 14h-62q-14 0-14-14v-44q0-14 12-14z" fill="#b9cbd6" transform="translate(4 0)"/><path d="M1768 762h9v50h-9z" fill="#fff"/><path d="M1756 744h94v11h-94zM1794 732h18v12h-18z" fill="#8fa6b5"/>
+ <path d="M1866 788h50l-5 36h-40z" fill="#8fa6b5"/><path d="M1862 782h58v9h-58z" fill="#fff"/></g>
+ <g id="steam" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M1680 752c-14-18 14-30 0-52s14-30 0-50"/><path d="M1718 756c-14-18 14-30 0-52s14-30 0-50"/><path d="M1804 716c-14-18 14-30 0-52s14-30 0-50"/></g>
+ <use id="board" class="late" href="#sign" x="1136" y="690"/>
+</g>
+
+<!-- shops the sensor visits next -->
+<g id="shops">
+ <g><path d="M2160 620h400v380h-400z" fill="#f59bbb"/><path d="M2160 880h400v120h-400z" fill="#e5719b"/>
+  <path d="M2176 700q190 34 368-4" fill="none" stroke="#fff" stroke-width="5"/><path d="M2392 716l22-6 10 10 12-10 22 4 8 26-16 5v42h-52v-42l-14-4z" fill="#23b4c4"/><path d="M2478 708l18-6 10 9 10-10 20 2 6 24-14 4v38h-46v-37l-12-4z" fill="#fff"/>
+  <path d="M2424 812h122v188h-122z" fill="#fff"/><path d="M2424 812h122v34h-122z" fill="#b9cbd6"/><circle cx="2485" cy="918" r="46" fill="#3b2c72"/><circle cx="2485" cy="918" r="33" fill="#7fe3ee"/><path d="M2455 922q15-14 30 0t30 0q-4 26-30 27-26-1-30-27z" fill="#fff"/><circle cx="2526" cy="829" r="7" fill="#e5402b"/>
+  <use href="#worker" x="2335" y="1000" color="#ffc83d"/></g>
+ <g><path d="M2760 620h400v380h-400z" fill="#ffe3b0"/><path d="M2760 880h400v120h-400z" fill="#f2bd77"/>
+  <path d="M3010 1000V870q0-92 72-92t72 92v130z" fill="#b8472a"/><path d="M3010 902h144M3010 950h144M3040 850v48M3110 846v52M3076 902v44M3126 902v44" stroke="#8f321a" stroke-width="5"/><path d="M3044 982v-52q0-40 38-40t38 40v52z" fill="#170f2e"/><use href="#burn" x="3084" y="982"/>
+  <path d="M2978 720h160v10h-160z" fill="#7a2e1d"/><path d="M2986 720q2-26 24-26t24 26zM3036 720q2-26 24-26t24 26zM3086 720q2-26 24-26t24 26z" fill="#d9802f"/>
+  <use href="#worker" x="2935" y="1000" color="#23b4c4"/></g>
+ <g><path d="M3360 620h400v380h-400z" fill="#c9c2f2"/><path d="M3360 880h400v120h-400z" fill="#a79de0"/>
+  <path d="M3620 896h128v16q-34 4-40 34l14 54h-76l14-54q-6-30-40-34z" fill="#170f2e"/><path d="M3640 880h70v16h-70z" fill="#f4581c"/><g id="spark" stroke="#ffc83d" stroke-width="6" stroke-linecap="round"><path d="M3676 866v-34M3654 868l-18-28M3698 868l20-26M3640 878l-28-12M3712 878l26-10"/></g>
+  <path d="M3690 690l8-14h16l8 14 16 2 6 16-10 13 4 16-13 10-14-7-14 7-13-10 4-16-10-13 6-16z" fill="#8d88c9"/><circle cx="3706" cy="714" r="10" fill="#c9c2f2"/>
+  <use href="#worker" x="3535" y="1000" color="#e5402b"/></g>
+ <g class="v k1" transform="translate(2232 752) scale(.8)"><use href="#rod"/><use href="#sensor"/></g><g class="v k2" transform="translate(2832 752) scale(.8)"><use href="#rod"/><use href="#sensor"/></g><g class="v k3" transform="translate(3432 752) scale(.8)"><use href="#rod"/><use href="#sensor"/></g>
+ <use class="v p1" href="#sign" transform="translate(2222 742) scale(.62)" style="--c:#ffc83d;--s0:0;--s1:1"/><use class="v p2" href="#sign" transform="translate(2822 742) scale(.62)" style="--c:#e5402b;--s0:0;--s2:1"/><use class="v p3" href="#sign" transform="translate(3422 742) scale(.62)"/>
+</g>
+
+<g id="s-kitchen" transform="translate(1390 540)"><use href="#rod"/><use href="#sensor"/></g>
+
+<g id="roofs">
+ <path d="M1034 480h26v520h-26zM1940 480h26v520h-26z" fill="#b8472a"/><path d="M1034 560h26M1034 640h26M1034 720h26M1034 800h26M1034 880h26M1940 560h26M1940 640h26M1940 720h26M1940 800h26M1940 880h26" stroke="#8f321a" stroke-width="4"/>
+ <path d="M990 496 1500 340l510 156" fill="none" stroke="#6f8796" stroke-width="40"/><path d="M990 490 1500 334l510 156" fill="none" stroke="#b9cbd6" stroke-width="30" stroke-dasharray="13 7"/>
+ <path d="M1486 320h28v26h-28z" fill="#6f8796"/>
+ <g id="shimmer" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M1230 372q-12-18 0-34t0-34M1330 342q-12-18 0-34t0-34M1670 342q-12-18 0-34t0-34M1770 372q-12-18 0-34t0-34"/></g>
+ <g transform="rotate(16.8 1680 402)"><path d="M1580 372h200v62h-200z" fill="#c22d6b"/><path d="M1586 378h188v50h-188z" fill="none" stroke="#ffc83d" stroke-width="3"/><text x="1680" y="420" font-size="46" fill="#fff" text-anchor="middle">Tiffin</text></g>
+ <g font-size="54" text-anchor="middle" fill="#fff"><path d="M2140 548h440v86h-440zM2740 548h440v86h-440zM3340 548h440v86h-440z" fill="#170f2e"/><text x="2360" y="611">Laundry</text><text x="2960" y="611">Bakery</text><text x="3560" y="611">Workshop</text></g>
+ <path d="M2140 640h440M2740 640h440M3340 640h440" stroke="#b9cbd6" stroke-width="16" stroke-dasharray="14 6"/>
+</g>
+
+<!-- people -->
+<g id="people">
+ <g id="a-cook" transform="translate(1530 988)"><use href="#bd"/><path d="M32-246 74-206" stroke="#c22d6b" stroke-width="26" stroke-linecap="round"/><g id="stir"><path d="M74-206 118-226" stroke="#b06a3f" stroke-width="16" stroke-linecap="round"/><path d="M112-252 152-196" stroke="#8fa6b5" stroke-width="7" stroke-linecap="round"/><circle cx="118" cy="-227" r="10" fill="#b06a3f"/></g>
+  <g class="calm"><path d="M-31-246-64-206" stroke="#98205a" stroke-width="26" stroke-linecap="round"/><path d="M-64-206-38-172" stroke="#b06a3f" stroke-width="16" stroke-linecap="round"/></g>
+  <g class="wipe"><path d="M-31-246-72-266" stroke="#98205a" stroke-width="26" stroke-linecap="round"/><path d="M-72-266-26-332" stroke="#b06a3f" stroke-width="16" stroke-linecap="round"/><circle cx="-22" cy="-336" r="10" fill="#b06a3f"/></g></g>
+ <g id="a-heavy" transform="translate(1530 988)"><use href="#bd"/><path d="M-62-226H66l-9 88Q2-112-53-138z" fill="#b9cbd6"/><path d="M-70-236H74v14H-70z" fill="#fff"/><path d="M-48-216h12l5 74-9-4z" fill="#fff"/><path d="M-56-238Q2-268 60-238z" fill="#ffc83d"/><path d="M-31-246-74-212M34-246 78-212" stroke="#c22d6b" stroke-width="26" stroke-linecap="round"/><path d="M-74-212-58-178M78-212 62-178" stroke="#b06a3f" stroke-width="16" stroke-linecap="round"/></g>
+ <g id="a-rest" transform="translate(1250 912)"><path d="M54-34v96" stroke="#3b2c72" stroke-width="22"/><path d="M40 78h36q0-14-20-16-16 0-16 16z" fill="#7a2e1d"/><path d="M-30-168q28-16 56 0l8 90h32q12 4 10 40l-104 6q-14-60-2-136z" fill="#c22d6b"/><path d="M-30-168l16-8-4 176-10 0q-14-60-2-168z" fill="#98205a"/><path d="M-8-206h19v36H-8z" fill="#8c4c2b"/><use href="#hd" y="-226"/><path d="M16-154 46-112" stroke="#b02560" stroke-width="25" stroke-linecap="round"/><path d="M46-112 62-164" stroke="#b06a3f" stroke-width="16" stroke-linecap="round"/><path d="M50-206h30l-4 40H54z" fill="#dfe9ee"/><path d="M52-194h26l-2 26H54z" fill="#23b4c4"/><circle cx="62" cy="-166" r="10" fill="#b06a3f"/></g>
+ <g id="ravi" transform="translate(940 996)"><path d="M-15-108v98M17-108v98" stroke="#5a549c" stroke-width="27"/><path d="M-32 2h30c2-12-6-17-14-17S-34-10-32 2zM4 2h32c2-10-9-17-18-17S3-10 4 2z" fill="#0d0820"/><path d="M-40-262q40-18 80 0l5 158h-90z" fill="#fff"/><path d="M-40-262l16-7-4 165h-17z" fill="#c9c2f2"/><path d="M-9-300h19v36H-9z" fill="#7d4527"/>
+  <path d="M-29-326C-29-362 29-362 29-326 30-300 16-287 0-287S-28-298-29-326z" fill="#a2603a"/><path d="M-31-320C-38-364 34-372 31-320 24-338 6-344-6-344-18-340-26-334-31-320z" fill="#221a38"/><path d="M-18-306q9-9 18-3 9-6 18 3-9 7-18 2-9 5-18-2z" fill="#221a38"/><circle cx="-11" cy="-322" r="3.4" fill="#221a38"/><circle cx="11" cy="-322" r="3.4" fill="#221a38"/>
+  <path d="M36-250 50-196" stroke="#c9c2f2" stroke-width="25" stroke-linecap="round"/><path d="M50-196 48-150" stroke="#a2603a" stroke-width="16" stroke-linecap="round"/><path d="M-34-250-58-206" stroke="#fff" stroke-width="25" stroke-linecap="round"/><path d="M-58-206-66-256" stroke="#a2603a" stroke-width="16" stroke-linecap="round"/><path d="M-92-300l32-6 9 54-32 6z" fill="#0d0820"/><path d="M-87-295l24-4 7 42-24 4z" fill="#7fe3ee"/><circle cx="-62" cy="-256" r="9" fill="#a2603a"/></g>
+</g>
+
+<!-- effects in front of people -->
+<g id="fx">
+ <g id="fx-air" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M1424 850q-22-30 0-60t0-60 0-60"/><path d="M1384 800q-22-30 0-60t0-60 0-60"/><path d="M1622 706q-18-26 0-50t0-50"/></g>
+ <g id="fx-damp" fill="#1f8fd6"><use href="#drop" x="1432" y="640"/><use href="#drop" x="1400" y="720"/><use href="#drop" x="1446" y="780"/><use href="#drop" x="1410" y="850"/><use href="#drop" x="1470" y="580"/><use href="#drop" x="1604" y="620"/><use href="#drop" x="1636" y="690"/><use href="#drop" x="1580" y="586"/><use href="#drop" x="1660" y="600"/></g>
+ <g id="fx-glow" fill="none" stroke="#f4581c" stroke-width="9" stroke-linecap="round" stroke-dasharray="16 16"><path d="M1672 834 1592 800M1672 822 1586 740M1684 812 1576 672M1672 846 1600 872"/></g>
+ <g id="rays" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 18"><g stroke="#e5402b"><path class="r1" d="M1684 806 1494 616"/><path class="r2" d="M1784 800 1500 600"/><path class="r3" d="M1700 826 1482 630"/></g><path class="r1" stroke="#fff" d="M1672 832 1366 650 1236 790"/></g>
+ <g id="reads" font-size="54" text-anchor="middle"><rect x="1264" y="428" width="112" height="92" rx="12" fill="#fff"/><text id="r-air" x="1323" y="482" fill="#170f2e">33°</text><text x="1320" y="509" font-size="25" fill="#170f2e">air</text><rect x="1404" y="428" width="112" height="92" rx="12" fill="#0d0820"/><text id="r-ball" x="1463" y="482" fill="#ffc83d">35°</text><text x="1460" y="509" font-size="25" fill="#fff">ball</text></g>
+ <g id="huh"><path d="M1206 560h236q16 0 16 16v72q0 16-16 16h-2l44 34-92-34h-186q-16 0-16-16v-72q0-16 16-16z" fill="#fff"/><text x="1324" y="630" font-size="44" text-anchor="middle" fill="#170f2e">33°? No way!</text></g>
+ <g id="msg"><path d="M500 456h352q18 0 18 18v216l24 22-24 6v68q0 18-18 18H500q-18 0-18-18V474q0-18 18-18z" fill="#fff"/><g font-size="29" fill="#170f2e"><text x="506" y="500">Tomorrow in the kitchen:</text><text x="506" y="536" fill="#c22a17">high heat 12 to 2 PM.</text><text x="506" y="580">Heaviest work 6 to 8 AM</text><text x="506" y="614">or after 10 PM.</text><text x="506" y="658">Rest 10 minutes every hour</text><text x="506" y="692">from 12 to 2 PM.</text><text x="506" y="736">Can you do this?</text><text x="506" y="770">Reply YES or NO</text></g><g id="reply"><rect x="700" y="822" width="150" height="66" rx="16" fill="#2fa35b"/><text id="yn" x="775" y="869" font-size="40" fill="#fff" text-anchor="middle">YES</text></g></g>
+ <g id="ride"><use href="#auto" y="862"/><g id="load"><path d="M54 862h84" stroke="#3b2c72" stroke-width="7" stroke-linecap="round"/><use href="#sensor" transform="translate(96 790) scale(.66)"/></g></g>
+</g>
+
+<!-- the 46-station board -->
+<g id="poster"><path d="M4180 880v120M4900 880v120M4180 1000l60-120M4900 1000l-60-120" stroke="#6f8796" stroke-width="16"/><path d="M3990 226h1100v664H3990z" fill="#b9cbd6"/><path d="M4004 240h1072v636H4004z" fill="#170f2e"/><g id="dots"></g><g id="score" fill="#fff"></g></g>
+
+<g id="ground"><path d="M-4000 1000H9000V4000H-4000z" fill="#170f2e"/><path d="M-4000 1006H9000" stroke="#fff" stroke-width="13"/><path d="M-4000 1006H9000" stroke="#170f2e" stroke-width="13" stroke-dasharray="44 44"/></g>
+</svg>
+<div id="bar"><a class="home" href="./">Simmmer</a><button id="play" aria-pressed="false"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path class="pl" d="M2 1l15 9-15 9z" fill="currentColor"/><path class="st" d="M2 2h14v16H2z" fill="currentColor"/></svg><span>Play<span class="word"> it for me</span></span></button><button id="more" aria-pressed="false">More detail</button></div>
+</main>
+<div id="panel">
+<ol id="prog" aria-label="Parts of the story"></ol>
+<div id="says" aria-live="polite">
+<section id="start" class="on"><h1>Why is Asha’s kitchen so hot?</h1>
+ <p class="say">A short story about Simmmer: a small sensor and a daily plan that help people who work in hot places.</p>
+ <p class="tiny">Asha, Ravi and the kitchen are made up. The weather and the test results are real.</p>
+ <p class="deep">Simmmer is a student project by team SunriseCollector for the Global Sustainability Challenge 2026–27. It corrects the free public weather forecast for one workplace, so whoever plans the shift knows the dangerous hours up to five days ahead.</p></section>
+<section id="forecast"><h2>The app says 33°</h2>
+ <p class="say">Weather apps look at the whole city. Stations like this one measure the air outside, in the open.</p>
+ <p class="deep">Simmmer starts from the same kind of free forecast: temperature and dampness for every hour, up to five days ahead. It comes from the German weather service’s ICON model, through Open-Meteo. In India, heat warnings are given for whole districts. None of this knows about one stove or one tin roof.</p></section>
+<section id="kitchen-heat"><h2>But Asha works in here</h2>
+ <p class="say">She’s a cook. There’s a stove beside her and a hot tin roof above her. It’s hotter than the app says, but nobody knows how much.</p>
+ <p class="deep">Bakeries, laundries and tin-roof workshops have the same problem. Too much heat makes people tired, dizzy and ill, and it can kill. The <a href="https://www.ilo.org/resource/news/climate-change-creates-cocktail-serious-health-hazards-70-cent-worlds">International Labour Organization</a> says more than 2.4 billion of the world’s 3.4 billion workers are likely to face too much heat at some point in their work (2020 figures).</p></section>
+<section id="three-heats"><h2>Heat gets to her in three ways</h2>
+ <p class="say">Simmmer joins all three into one number, the heat score.</p>
+ <p class="deep">The heat score is called WBGT, short for wet-bulb globe temperature. Indoors it is <a href="https://osha.gov/otm/section-3-health-hazards/chapter-4">70% natural wet-bulb temperature and 30% globe temperature</a>. The first covers air, damp and breeze. The second covers glowing heat. It reads lower than a weather app, so 32 is already high heat.</p></section>
+<section id="sensor-parts"><h2>Meet the sensor</h2>
+ <p class="say">It hangs near Asha and feels all three kinds of heat. It’s a design for now. We haven’t built it yet.</p>
+ <p class="deep">The design uses a 50 mm steel ball painted matt black with a temperature probe in the middle, an air and dampness sensor inside a stack of white plates, and a small ESP32 computer with a clock and a memory card. The parts for one cost about ₹2,800 before shipping. Before anyone relies on it, it must run beside a proper heat stress meter.</p></section>
+<section id="black-ball"><h2>Why a black ball?</h2>
+ <p class="say">Black soaks up glowing heat. White bounces it away. Turn up the fire and watch the two numbers.</p>
+ <p class="deep">No chemicals and no reaction. The ball takes in heat rays you can’t see, called infrared, and loses heat to the moving air until the two balance. From the ball, the air and the breeze, Simmmer works out how strong the glow is. For now it assumes the breeze and doesn’t measure it.</p></section>
+<section id="learning"><h2>Three weeks of watching</h2>
+ <p class="say">Each star is one reading. The higher the star, the hotter the kitchen was than the city forecast.</p>
+ <p class="deep">For each hour of the day, Simmmer averages the gap between sensor and forecast, separately for air, damp and glow. When there are only a few readings, it leans on the kitchen’s overall average, so one odd day can’t fool it. The weather here is real, from Ahmedabad in April and May 2026. The kitchen readings are made up.</p></section>
+<section id="tomorrow"><h2>Now it can see tomorrow</h2>
+ <p class="say">Take tomorrow’s free city forecast. Add what the sensor learned. That’s tomorrow in Asha’s kitchen.</p>
+ <p class="deep">On its own, the city forecast tops out at a heat score of 30.3 on this day, which looks normal. With the kitchen’s pattern added it reaches 32.7. This works up to five days ahead, and the sensor no longer has to be there. If the kitchen changes, say with a new stove, the sensor must come back.</p></section>
+<section id="message"><h2>One message, the evening before</h2>
+ <p class="say">Ravi plans the work. His phone tells him which hours will be too hot, while he can still change the plan.</p>
+ <p class="deep">The rest times are borrowed from <a href="https://www.mom.gov.sg/heat-stress-measures-for-outdoor-work">Singapore’s rule for heavy outdoor work</a>: at least 10 minutes every hour from a heat score of 32, and 15 minutes from 33. Rest should count as paid time. If a break costs people money, many can’t afford to take it.</p></section>
+<section id="next-day"><h2>The next day</h2>
+ <p class="say">Slide the sun across the day. The board on the wall tells everyone what to do.</p>
+ <p class="deep">The board works without reading. A circle means normal, a triangle means take care and a square means high heat. The app can print it, and can speak in Hindi and Gujarati. Native speakers still need to check that wording. <a href="./#board">See the board</a></p></section>
+<section id="moving-on"><h2>One sensor, many places</h2>
+ <p class="say">Simmmer knows Asha’s kitchen now, so the sensor can go and learn the next place. Her plan keeps coming.</p>
+ <p class="deep">Each stay is about three weeks, so one low-cost sensor can serve a whole street over time. We tested this idea with weather stations standing in for workplaces. It hasn’t been tried in a real workplace yet.</p></section>
+<section id="proof"><h2>Does it work?</h2>
+ <p class="say">We checked it at 46 weather stations across India, from March to June 2026.</p>
+ <p class="deep">It learned from 2024 and 2025 only, then forecast the 2026 hot season it had never seen. Its error in the day’s highest heat index was 14 to 15% smaller, 1 to 5 days ahead. The numbers here are for 2 days ahead. These are weather stations and not kitchens, so a real workplace test comes next. <a href="./#replay">Check any city yourself</a></p></section>
+<section id="your-turn"><h2>Your turn. Make a hot kitchen</h2>
+ <p class="say">Change the heat, the damp and the fan. Watch Asha, the board and the score.</p>
+ <p class="deep">Your browser works out this heat score with the same formulas as the real planner. The kitchen is invented.</p></section>
+<section id="today"><h2>What is real today?</h2>
+ <div class="lists"><div><h3>Working now</h3><ul><li>The forecast and planner</li><li>The picture board</li><li>The 46-station test</li></ul></div><div><h3>Still to do</h3><ul><li>Build the sensor</li><li>Try it in a real kitchen</li><li>Test the board with workers</li></ul></div></div>
+ <p class="deep">Claude, an AI assistant, drew this story and wrote most of the code. The team chose the problem, the idea and the design. Weather readings: NOAA. Forecasts: DWD ICON through Open-Meteo.</p></section>
+<noscript><p>This story needs JavaScript. <a href="./">Go to the main site</a></p></noscript>
+</div>
+<div id="ctl">
+ <div id="c-three-heats"><div class="pick" id="heats"><button>Hot air</button><button>Damp air</button><button>Glowing heat</button></div><p class="out" id="o-heats"></p></div>
+ <div id="c-sensor-parts"><div class="pick" id="parts"><button>Black ball</button><button>White plates</button><button>Little box</button></div><p class="out" id="o-parts"></p></div>
+ <div id="c-black-ball"><label for="i-ball">Fire <output id="v-ball"></output></label><input id="i-ball" type="range" min="0" max="3" value="0"><p class="out" id="o-ball"></p></div>
+ <div id="c-learning"><label for="i-days">Days of watching <output id="v-days"></output></label><input id="i-days" type="range" min="0" max="21" value="0"><p class="out" id="o-days"></p></div>
+ <div id="c-tomorrow"><div class="pick" id="add"><button>City forecast</button><button>Add the kitchen</button></div><p class="out" id="o-add"></p></div>
+ <div id="c-message"><div class="pick" id="yes"><button>Reply yes</button><button>Reply no</button></div><p class="out" id="o-yes"></p></div>
+ <div id="c-next-day"><label for="i-day">Time <output id="v-day"></output></label><input id="i-day" type="range" min="6" max="22" value="7"><p class="out" id="o-day"></p></div>
+ <div id="c-moving-on"><div class="pick"><button id="b-move">Move the sensor</button></div><p class="out" id="o-move"></p></div>
+ <div id="c-proof"><div class="pick" id="tests"><button>Closer</button><button>False alarms</button><button>Hot days</button></div><p class="out" id="o-tests"></p></div>
+ <div id="c-your-turn"><div class="four"><div><label for="i-city">City <output id="v-city"></output></label><input id="i-city" type="range" min="26" max="42" value="34"></div><div><label for="i-fire">Fires <output id="v-fire"></output></label><input id="i-fire" type="range" min="0" max="3" value="2"></div><div><label id="l-damp">Air</label><div class="pick" id="damp" role="group" aria-labelledby="l-damp"><button>Dry</button><button>Damp</button><button>Wet</button></div></div><div><label id="l-fan">Fan</label><div class="pick" id="fanb" role="group" aria-labelledby="l-fan"><button>Off</button><button>On</button></div></div></div><p class="out" id="o-turn"></p></div>
+ <div id="c-today"><div class="pick"><a class="btn go" href="./#plan">Try the real planner</a><a class="btn" href="./#replay">See the test</a></div></div>
+</div>
+<div id="nav"><button class="btn" id="back">Back</button><button class="btn go" id="next">Start</button></div>
+</div>
+<script src="heat.js" defer></script><script src="story.js" defer></script>
+</body></html>
