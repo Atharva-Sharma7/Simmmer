@@ -1,0 +1,48 @@
+/* The numbers behind the simulator lab: made-up workplaces in real weather. Works in the browser and in Node.
+ * The learning, the forecast and the plan are the site's own (heat.js). Only the readings are invented, and
+ * they are the same on every visit, so a demo can be repeated. */
+(function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(require('./heat.js'), require('./data/lab-weather.js'), require('./data/shop.js')); else root.LabModel = make(root.Heat, root.LAB_WEATHER, root.SIMMMER_SHOP); })(typeof self !== 'undefined' ? self : this, function (H, W, SHOP) {
+  'use strict';
+  const open = s => Array.from({ length: s.length / 2 }, (_, i) => parseInt(s.substr(i * 2, 2), 36) / 10 - 5), T = open(W.t), TD = open(W.td), FT = open(W.ft), FTD = open(W.ftd);
+  const LEARN = 21, TODAY = 20, TOMORROW = 21, HEAVY = 3, SHIFTED = 17 * 24;   // the site's example kitchen counts its hours from 1 April
+  const wobble = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+  const wind = (p, x = {}) => x.fan ? 1.5 : p.outdoor ? 1 : .3;
+
+  // Heat score (WBGT). Outdoors the sun counts too: 0.7 natural wet-bulb + 0.2 globe + 0.1 air (ISO 7243).
+  function score(p, ta, td, g, v) { return p.outdoor ? .7 * H.naturalWetBulb(ta, H.wetBulb(ta, H.relHumidity(ta, td)), g, v) + .2 * g + .1 * ta : H.wbgtIndoor(ta, td, g, v); }
+
+  /* Kiran Garments comes from data/shop.js, which Home uses too. Its readings are the real weather plus a step for
+   * each hour, chosen so that three weeks of learning find exactly what shop.js says the floor adds. */
+  const noise = (h, f, k) => { const i = h + SHIFTED + k, a = wobble(i); return .4 * (f ? a + (wobble(i + 1) - a) * f : a); };
+  const STEP = Object.fromEntries([['ta', T, FT, 0], ['td', TD, FTD, 5000], ['g', T, T, 9000]].map(([k, now, said, n]) => {
+    const add = SHOP.site[k], mean = add.reduce((a, b) => a + b) / 24;
+    return [k, add.map((x, h) => { let off = 0; for (let d = 0; d < LEARN; d++) { const i = d * 24 + h; off += now[i] - said[i] + noise(i, 0, n); } return mean + (x - mean) * (LEARN + 2) / LEARN - off / LEARN; })];   // the 2 is the pull in heat.js, learnSite
+  }));
+
+  /* One reading. day 0 is 18 April 2026, hour can have a fraction.
+   * x: what the presenter changed: { fire, fan, hot } */
+  function reading(p, day, hour, x = {}) {
+    const h = Math.floor(hour), f = hour - h, i = day * 24 + h, mix = a => a[i] + (f ? (a[Math.min(i + 1, a.length - 1)] - a[i]) * f : 0);
+    if (p.shop) {
+      const add = k => STEP[k][h % 24] + (STEP[k][(h + 1) % 24] - STEP[k][h % 24]) * f + (x.fire ? p.shop[k] : 0), v = wind(p, x);
+      const ta = mix(T) + (x.hot ? 3 : 0) + add('ta') + noise(i, f, 0), td = Math.min(ta, mix(TD) + add('td') + noise(i, f, 5000)), g = ta + (add('g') + noise(i, f, 9000)) * (x.fan ? .62 : 1);
+      return { h: hour, ta, td, rh: H.relHumidity(ta, td), tg: H.globeFromRadiant(H.radiantTemp(g, ta, v, .15), ta, v, H.LOGGER_GLOBE_M), g, w: score(p, ta, td, g, v) };
+    }
+    const busy = (p.sun || p.busy)(hour) + (x.fire ? .45 : 0), t = mix(T) + (x.hot ? 3 : 0), v = wind(p, x);
+    const ta = p.air.follow * t + (1 - p.air.follow) * p.air.base + p.air.up + p.air.work * busy + (x.fire && p.outdoor ? .6 : 0) + noise(i, f, 0);
+    const td = Math.min(ta, mix(TD) + p.damp.up + p.damp.work * busy + noise(i, f, 5000));
+    const tg = ta + (p.glow.up + p.glow.work * busy) * (x.fan ? .62 : 1) + noise(i, f, 9000), g = H.standardGlobe(tg, ta, v);
+    return { h: hour, ta, td, rh: H.relHumidity(ta, td), tg, g, w: score(p, ta, td, g, v) };
+  }
+  // How far one reading is from the city forecast for the same hour
+  const gap = (p, day, h) => { const r = reading(p, day, h), i = day * 24 + h; return { h, d: { ta: r.ta - FT[i], td: r.td - FTD[i], g: r.g - r.ta }, w: r.w - city(day, h) }; };
+  const city = (day, h) => { const i = day * 24 + h; return H.wbgtIndoor(FT[i], Math.min(FTD[i], FT[i]), FT[i], .3); };
+
+  function build(p) {
+    const gaps = []; for (let d = 0; d < LEARN; d++) for (let h = 0; h < 24; h++) gaps.push({ day: d, ...gap(p, d, h) });
+    const site = H.learnSite(gaps), v = wind(p), hours = [];
+    for (let h = p.open[0]; h < p.open[1]; h++) { const i = TOMORROW * 24 + h, ta = FT[i] + site.ta[h], td = Math.min(FTD[i] + site.td[h], ta); hours.push({ h, w: score(p, ta, td, ta + site.g[h], v), city: city(TOMORROW, h) }); }
+    return { gaps, hours, plan: H.shiftPlan(hours, HEAVY) };
+  }
+  return { reading, city, build, LEARN, TODAY, TOMORROW, HEAVY };
+});

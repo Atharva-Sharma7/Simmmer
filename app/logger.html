@@ -57,7 +57,7 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margi
 .beats button::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;align-self:center}.beats .past::before{background:currentColor}.beats [aria-current]{background:var(--ink)!important;color:#fff!important}.beats [aria-current]::before{background:var(--orange);border-color:var(--orange)}
 .beats small{grid-column:2;font-size:.95rem;line-height:1.35;font-weight:400;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s,margin .35s}.beats [aria-current] small{max-height:5em;opacity:1;margin-top:3px}
 #line{display:grid;grid-template-columns:repeat(6,auto);gap:0 6px;justify-content:space-between;margin-top:14px;max-width:32rem;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px 12px;font-variant-numeric:tabular-nums}#line span{font-size:.8rem;color:#cbbfc4;display:block;line-height:1.3}#line b{font-weight:600;display:block;min-height:1.4em;transition:color .4s}#line b:empty::before{content:"–";opacity:.4}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row .btn{white-space:normal;text-align:center}
 
 .sum{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;background:var(--c,var(--l0));border-radius:16px;padding:13px 20px 15px;transition:background .3s}.sum b{font-size:clamp(2.6rem,4.4vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1}.sum span{line-height:1.25}.sum strong{display:block;font-size:1.15rem;font-weight:600}
 .sh{display:inline-block;width:.72em;height:.72em;margin-right:.4em;vertical-align:-.03em;background:currentColor;border-radius:50%}.sh.l1{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.sh.l2{border-radius:2px}
@@ -76,7 +76,7 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margi
  section,#cost{min-height:56vh;min-height:56svh;padding:24px 18px 52px;justify-content:flex-start}#again{right:8px;bottom:30px;min-height:42px;min-width:84px}html{scroll-padding-top:calc(var(--top) + max(46svh,280px) + 6px)}
  .pin{font-size:.82rem;padding:6px 9px 7px;max-width:136px}.pin b{font-size:.92rem}.pin small.w{display:none}#note{font-size:.72rem;left:5px;bottom:4px}#line{padding-inline:12px}.fine{font-size:.94rem}
 }
-@media(max-height:520px) and (orientation:landscape){#tour{display:grid;padding:0 12px}#hold{padding:0}#stage{height:calc(100vh - var(--top) - var(--foot) - 8px);min-height:0}section,#cost{padding-inline:4px}html{scroll-padding-top:var(--top)}}
+@media(max-height:520px) and (orientation:landscape){.sum{padding:9px 13px 10px;gap:2px 12px}.sum b{font-size:2.1rem}.sum span{font-size:.95rem}.row .btn{padding:8px 16px}#tour{display:grid;padding:0 12px}#hold{padding:0}#stage{height:calc(100vh - var(--top) - var(--foot) - 8px);min-height:0}section,#cost{padding-inline:4px}html{scroll-padding-top:var(--top)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
 </style>
 </head>
@@ -110,7 +110,7 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margi
  <div class="versus"><div><span>One logger, parts<b>₹2,761</b></span><i style="--w:4.6%;--w-c:#187a44"></i></div><div><span>A ready-made meter that logs heat<b>₹59,849</b></span><i style="--w:100%;--w-c:#5c5257"></i></div></div>
  <p class="fine">Our price is for parts only. The other is one shop’s price for a finished Kestrel 5400. A simple handheld heat meter costs about ₹5,900, but someone has to stand there and write the numbers down.</p>
  <div class="open-list"><h3>Still to prove</h3><ul><li>The logger is a design. The team hasn’t built one yet.</li><li>Goals for the first test beside a proper meter: air within 1°, damp within 5%, heat score within 2°.</li><li>How long one battery charge lasts.</li></ul></div>
- <div class="row" style="margin-top:26px"><a class="btn go" href="story.html">Watch the whole story</a><a class="btn" href="whatsapp.html">See the WhatsApp message</a></div></section>
+ <div class="row" style="margin-top:26px"><a class="btn go" href="lab.html">Try it in nine workplaces</a><a class="btn" href="whatsapp.html">See the WhatsApp message</a></div></section>
 </div>
 </main>
 </body></html>
