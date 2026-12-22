@@ -12,7 +12,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 
 | Page | What it does |
 |---|---|
-| Home | What Simmmer does, who it is for, one example day, the black ball, the season plan, the 46 test places and questions with honest answers. The kitchen day is an example |
+| Home | A guided path in seven steps: the problem, the cost, the idea, try it, proof, business, what's next. Opens on a 3D logger with a sample log; has a flowchart, a cost estimate, a live result for 46 cities and five sourced case studies |
 | Story (button on Home) | The whole project in 14 short animated scenes, in words a child can follow. Reads itself aloud, and opens without internet after the first visit |
 | Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
@@ -24,6 +24,8 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 Live site: https://simmmer-nu.vercel.app/
 
 To plan for a real site, choose **My city, live** on the Try it page. A sensor file can be added under **Change the workplace or shift**; its first line is `time,air_c,rh_pct,globe_c`.
+
+`app/path.js` draws the guide bar at the bottom of every page. `app/logger3d.js` is the 3D logger, plain WebGL drawn from the Phase 1 sketch; devices without a graphics chip get `logger.webp` instead. The log on Home is made-up data and says so.
 
 ## Publishing
 

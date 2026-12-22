@@ -63,7 +63,7 @@ window.SimmmerHome = function ({ H, $, esc, model, boardHtml, planFor, ST, showC
 
   /* live result for one city, straight from the free forecast */
   $('cityGo').innerHTML = srt.map(s => `<option value="${s.id}"${s.name === 'Ahmedabad' ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
-  let room = 'out', data = null, when = null, ask = 0; const none = H.learnSite([]);
+  let which = 'live', room = 'out', data = null, when = null, ask = 0; const none = H.learnSite([]);
   async function load() {
     const me = ++ask, c = ST.find(x => x.id === $('cityGo').value); $('liveAt').textContent = 'Loading the forecast'; $('live').classList.add('busy');
     try {
@@ -73,25 +73,37 @@ window.SimmmerHome = function ({ H, $, esc, model, boardHtml, planFor, ST, showC
       const now = new Date(Date.now() + j.utc_offset_seconds * 1000).toISOString();
       const hrs = j.hourly.time.map((t, i) => ({ t, h: +t.slice(11, 13), ta: j.hourly.temperature_2m[i], td: j.hourly.dew_point_2m[i] })).filter(x => x.ta != null && x.td != null);
       data = { name: c.name, now: hrs.find(x => x.t.slice(0, 13) === now.slice(0, 13)), day: hrs.filter(x => x.t.slice(0, 10) > now.slice(0, 10) && x.h >= 6 && x.h < 23) }; when = new Date(); draw();
-    } catch { if (me === ask) { data = null; $('live').classList.remove('busy'); $('liveAt').textContent = 'No live forecast'; $('liveHead').textContent = 'The forecast did not load'; $('liveSay').textContent = 'Check the internet connection and pick the city again.'; $('liveBars').innerHTML = ''; } }
+    } catch { if (me === ask) { data = null; if (which === 'may') return; $('live').classList.remove('busy'); $('liveAt').textContent = 'No live forecast'; $('liveHead').textContent = 'The forecast did not load'; $('liveSay').textContent = 'Check the internet connection and pick the city again.'; $('liveBars').innerHTML = ''; } }
   }
   function draw() {
+    if (which === 'may') return may();
     if (!data || !data.day.length) return;
     $('live').classList.remove('busy');
     const site = room === 'kitchen' ? kitchen() : none;
     const hrs = data.day.map(x => ({ h: x.h, w: H.siteWbgt(x.ta, x.td, x.h, site, .3), pub: H.wbgtIndoor(x.ta, Math.min(x.td, x.ta), x.ta, .3) })), p = H.shiftPlan(hrs, 3);
-    const hs = p.level === 2 ? p.highSpans : p.level === 1 ? p.cautionSpans : [];
     $('liveAt').textContent = `Updated ${when.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}${data.now ? `. Air in ${data.name} this hour: ${Math.round(data.now.ta)} °C` : ''}`;
-    $('liveHead').textContent = p.level ? `${data.name} tomorrow: ${p.level === 2 ? 'high heat' : 'caution'} ${list(hs.map(span))}` : `${data.name} tomorrow: ${room === 'kitchen' ? 'normal heat, even beside the stove' : 'no heat warning outdoors'}`;
+    tell(data.name + ' tomorrow', hrs, p);
+    $('liveNote').textContent = room === 'kitchen' ? 'Real forecast plus the heat of our made-up example kitchen.' : 'Forecast from Open-Meteo, for outdoor shade.';
+  }
+  // A hot day from the example season: real Ahmedabad weather, made-up kitchen.
+  function may() {
+    const hrs = day.hrs.filter(x => x.h >= 6 && x.h < 23).map(x => ({ h: x.h, w: room === 'kitchen' ? x.w : x.pub, pub: x.pub }));
+    $('live').classList.remove('busy'); $('liveAt').textContent = 'Saved forecast for 9 May 2026'; tell('Ahmedabad, 9 May', hrs, H.shiftPlan(hrs, 3));
+    $('liveNote').textContent = room === 'kitchen' ? 'Real Ahmedabad weather plus the heat of our made-up example kitchen.' : 'Real Ahmedabad forecast, for outdoor shade.';
+  }
+  function tell(title, hrs, p) {
+    const hs = p.level === 2 ? p.highSpans : p.level === 1 ? p.cautionSpans : [];
+    $('liveHead').textContent = p.level ? `${title}: ${p.level === 2 ? 'high heat' : 'caution'} ${list(hs.map(span))}` : `${title}: ${room === 'kitchen' ? 'normal heat, even beside the stove' : 'no heat warning outdoors'}`;
     $('liveSay').textContent = p.level === 2 ? `Rest ${p.rest} minutes every hour then. Do the heaviest work ${list(p.heavySpans.map(span))}.` : p.level === 1 ? `Allow extra rest then. Do the heaviest work ${list(p.heavySpans.map(span))}.` : room === 'kitchen' ? `The score peaks at ${p.peak.w.toFixed(1)}, around ${clock(p.peak.h)}. Caution starts at 31.` : 'But a stove or a tin roof adds heat a forecast cannot see. Tap "Beside a stove".';
     const lo = Math.floor(Math.min(...hrs.map(x => Math.min(x.w, x.pub)))) - 2, hi = Math.max(34, Math.max(...hrs.map(x => x.w)) + .5), y = v => (v - lo) / (hi - lo) * 100;
     $('liveBars').innerHTML = hrs.map(x => `<div title="${clock(x.h)}: ${x.w.toFixed(1)}"><b><i class="l${H.momBand(x.w).level}" style="height:${y(x.w)}%"><em>${x.w.toFixed(1)}</em></i><u style="bottom:${y(x.pub)}%"></u></b><span>${clock(x.h)}</span></div>`).join('');
     $('liveBars').setAttribute('aria-label', 'Heat score by hour: ' + hrs.map(x => `${clock(x.h)} ${x.w.toFixed(1)}`).join(', '));
-    $('liveNote').textContent = room === 'kitchen' ? 'Real forecast plus the heat of our made-up example kitchen.' : 'Forecast from Open-Meteo, for outdoor shade.';
   }
-  $('cityGo').addEventListener('change', load);
-  $('live').addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (!b) return; room = b.dataset.room; document.querySelectorAll('[data-room]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
-  $('goCity').addEventListener('click', () => showCity($('cityGo').value));
+  $('cityGo').addEventListener('change', () => { pickDay('live'); load(); });
+  const pickDay = d => { which = d; document.querySelectorAll('[data-day]').forEach(x => x.setAttribute('aria-pressed', x.dataset.day === d)); };
+  $('live').addEventListener('click', e => { const t = e.target.closest('[data-day]'); if (t) { pickDay(t.dataset.day); if (which === 'may' || data) draw(); else load(); return; }
+    const b = e.target.closest('[data-room]'); if (!b) return; room = b.dataset.room; document.querySelectorAll('[data-room]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  $('goCity').addEventListener('click', () => { if (which === 'may') { document.querySelector('[data-src=demo]').click(); location.hash = '#plan'; } else showCity($('cityGo').value); });
   // Loads when the visitor gets near it, then again every 15 minutes while it is on screen.
   let shown = false; new IntersectionObserver(e => { shown = e.at(-1).isIntersecting; if (shown && !when && !ask) load(); }, { rootMargin: '900px' }).observe($('live'));
   setInterval(() => { if (shown && !document.hidden && when && Date.now() - when > 9e5) load(); }, 6e4);
