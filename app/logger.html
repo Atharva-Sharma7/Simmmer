@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>How the logger works | Simmmer</title>
+<meta name="claude:search" content="A step-by-step 3D simulation of the Simmmer heat logger: the black ball that feels glowing heat, the white shield, what is inside the box, one reading from wake-up to sending, how three readings become one heat score, what happens without Wi-Fi, and what it costs.">
+<meta name="description" content="Watch the Simmmer logger work, part by part: how it feels heat, saves a reading, sends it and turns three numbers into one heat score.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a6dcb4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='28' cy='7' r='6' fill='%23d4392b'/><circle cx='37' cy='19' r='5' fill='%23e97a2a'/><circle cx='29' cy='29' r='3.6' fill='%23e4b32a'/><circle cx='32' cy='47' r='16'/><circle cx='32' cy='47' r='3' fill='%23fff'/></svg>">
+<script src="heat.js?v=1004d750" defer></script><script src="logger3d.js?v=66505c5a" defer></script><script src="logger.js?v=65a056db" defer></script><script src="path.js" defer fetchpriority="low" data-step="3" data-next="./#learn" data-next-label="What it learns"></script>
+<style>
+@font-face{font-family:"Host Grotesk";src:url("story.woff2?v=e1d50416") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1b1216;--yellow:#f3c03e;--orange:#ff7a2f;--red:#d4392b;--mint:#a6dcb4;--blue:#2b78bd;--soft:#5c5257;--line:#e4e0dc;--edge:clamp(16px,3.6vw,52px);--sky:#a6dcb4;--l0:#a6dcb4;--l1:#f3c03e;--l2:#ff7a2f;--top:66px;--foot:56px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:var(--top)}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.06rem/1.45 "Host Grotesk","Nirmala UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+button,.btn{font:inherit;font-weight:500;line-height:1.1;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:46px;padding:0 20px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;touch-action:manipulation;transition:background-color .2s,color .2s}
+.go,[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(hover:hover){button:hover:not([aria-pressed=true]),.btn:hover{background:var(--yellow);color:var(--ink)}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}svg{display:block;flex:none}
+
+#bar{position:sticky;top:0;z-index:20;height:var(--top);display:flex;align-items:center;gap:8px;padding:0 var(--edge);background:#fff}
+.home{display:flex;align-items:flex-end;gap:9px;border-radius:6px}.pot{height:42px}.word{height:19px;margin-bottom:3px}
+#jump{margin-left:auto;display:flex;gap:2px}#jump a{text-decoration:none;padding:9px 13px;border-radius:99px;font-size:.97rem;line-height:1.1;white-space:nowrap;color:var(--soft)}#jump a:hover{background:#f4efe9;color:var(--ink)}#jump .on{background:var(--ink)!important;color:#fff!important}
+
+/* the picture stays, the words move */
+#tour{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:0 clamp(26px,4.4vw,84px);padding:0 var(--edge)}
+#hold{position:sticky;top:var(--top);z-index:5;align-self:start;background:#fff}
+#stage{position:relative;height:calc(100vh - var(--top) - var(--foot) - 14px);height:calc(100dvh - var(--top) - var(--foot) - 14px);min-height:430px;background:var(--sky);border-radius:18px;overflow:hidden;transition:background .8s;isolation:isolate}
+@supports(clip-path:shape(from 0 0,line to 100% 0)){#stage{--r:18px;--at:62%;border-radius:0;clip-path:shape(from 0 var(--r),arc to var(--r) 0 of var(--r) cw,hline to calc(var(--at) - var(--r)),curve to calc(var(--at) + var(--r)) 14px with var(--at) 0 / var(--at) 14px,hline to calc(100% - var(--r)),arc to 100% calc(14px + var(--r)) of var(--r) cw,vline to calc(100% - var(--r)),arc to calc(100% - var(--r)) 100% of var(--r) cw,hline to var(--r),arc to 0 calc(100% - var(--r)) of var(--r) cw,close)}}
+#model,#over,#still{position:absolute;inset:0;width:100%;height:100%;display:block}#still{object-fit:contain;padding:8%}#over{pointer-events:none}
+#note{position:absolute;left:10px;bottom:9px;font-size:.86rem;line-height:1.25;padding:3px 9px 4px;border-radius:8px;background:var(--sky);transition:background .8s,color .5s;pointer-events:none}.night #note{color:#fff}
+#again{position:absolute;right:12px;bottom:12px;background:#fff;border-color:#fff;min-width:96px}
+.pin{position:absolute;background:#fff;border-radius:12px;padding:8px 13px 9px;line-height:1.18;font-size:.92rem;max-width:212px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s,background .3s}.pin.on{opacity:1;visibility:visible}.pin b{display:block;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}.pin.num b{font-size:clamp(1.5rem,2.3vw,2.4rem);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.pin.hot{background:var(--orange)}.pin.lit{background:var(--ink);color:#fff}
+#phone{position:absolute;right:7%;top:36%;width:clamp(84px,17%,170px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}#phone.on{opacity:1;visibility:visible}#phone svg{width:100%;height:auto}#phone p{text-align:center;font-weight:600;font-size:.95rem;line-height:1.15;margin-top:7px}
+
+section{min-height:calc(100vh - var(--top) - var(--foot));display:flex;flex-direction:column;justify-content:center;padding:34px 0}
+#cost{min-height:0;padding:12vh 0 9vh}
+h1{font-size:clamp(2.1rem,4.4vw,4.1rem);line-height:.98;font-weight:700;letter-spacing:-.045em;margin-bottom:.34em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.1vw,2.95rem);line-height:1.02;font-weight:700;letter-spacing:-.04em;margin-bottom:.36em;text-wrap:balance}
+section p{max-width:47ch;text-wrap:pretty}section p+p{margin-top:.6em}.say{font-size:clamp(1.12rem,1.45vw,1.34rem);line-height:1.42;letter-spacing:-.008em}
+.fine{font-size:.97rem;color:var(--soft);line-height:1.45;margin-top:1em!important}
+.play{margin-top:24px;display:grid;gap:16px;max-width:31rem}
+.tight{gap:8px;margin-top:18px}.tight input[type=range]{height:38px}
+label{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:600;line-height:1.2}label output{font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;grid-column:1/-1;width:100%;height:42px;margin:0;background:none;cursor:pointer;touch-action:pan-y;display:block}
+input::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:var(--track,var(--line))}input::-moz-range-track{height:7px;border-radius:4px;background:var(--track,var(--line))}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13.5px;border:0;border-radius:50%;background:radial-gradient(#fff 0 17%,var(--ink) 21%)}input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:radial-gradient(#fff 0 17%,var(--ink) 21%)}
+.fire{--track:linear-gradient(90deg,#f3c03e,#ff7a2f 55%,#d4392b)}.wind{--track:linear-gradient(90deg,#dfeaf2,#3a96e0)}
+.two{display:flex;width:max-content;max-width:100%;border:1.5px solid var(--ink);border-radius:99px;padding:2px}.two button{border:0;min-height:40px;padding:0 18px}
+.out{font-size:1.12rem;line-height:1.4;min-height:2.8em}.out b{font-weight:700}
+
+.beats{display:grid;gap:3px;margin-top:20px;max-width:32rem}.beats button{width:100%;border:0;border-radius:13px;min-height:44px;padding:9px 14px;display:grid;grid-template-columns:22px 1fr;gap:0 11px;text-align:left;white-space:normal;justify-content:stretch;align-items:baseline;font-weight:500;color:var(--soft)}
+.beats button::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;align-self:center}.beats .past::before{background:currentColor}.beats [aria-current]{background:var(--ink)!important;color:#fff!important}.beats [aria-current]::before{background:var(--orange);border-color:var(--orange)}
+.beats small{grid-column:2;font-size:.95rem;line-height:1.35;font-weight:400;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s,margin .35s}.beats [aria-current] small{max-height:5em;opacity:1;margin-top:3px}
+#line{display:grid;grid-template-columns:repeat(6,auto);gap:0 6px;justify-content:space-between;margin-top:14px;max-width:32rem;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px 12px;font-variant-numeric:tabular-nums}#line span{font-size:.8rem;color:#cbbfc4;display:block;line-height:1.3}#line b{font-weight:600;display:block;min-height:1.4em;transition:color .4s}#line b:empty::before{content:"–";opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.sum{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;background:var(--c,var(--l0));border-radius:16px;padding:13px 20px 15px;transition:background .3s}.sum b{font-size:clamp(2.6rem,4.4vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1}.sum span{line-height:1.25}.sum strong{display:block;font-size:1.15rem;font-weight:600}
+.sh{display:inline-block;width:.72em;height:.72em;margin-right:.4em;vertical-align:-.03em;background:currentColor;border-radius:50%}.sh.l1{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.sh.l2{border-radius:2px}
+.mix{display:flex;gap:3px;height:52px}.mix div{border-radius:9px;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 13px;line-height:1.15;font-size:.9rem;white-space:nowrap;overflow:hidden}.mix b{font-size:1.1rem;font-weight:600}
+.count{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;max-width:26rem}.count b{display:block;font-size:clamp(2rem,3.4vw,3.1rem);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.count span{font-size:.95rem;color:var(--soft)}
+.parts{margin-top:20px;max-width:33rem;display:grid;gap:7px}.parts li{display:grid;grid-template-columns:minmax(0,11.5em) 1fr 4em;gap:10px;align-items:center;line-height:1.2;font-size:1rem}.parts i{height:12px;border-radius:0 4px 4px 0;background:var(--ink);width:var(--w)}.parts em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.versus{display:grid;gap:10px;margin:26px 0 0;max-width:33rem}.versus div{display:grid;gap:4px}.versus span{display:flex;justify-content:space-between;gap:12px}.versus i{height:22px;border-radius:0 5px 5px 0;background:var(--w-c);width:var(--w)}
+.open-list{margin-top:26px;padding:16px 20px 18px;border:1.5px solid var(--ink);border-radius:16px;max-width:33rem}.open-list h3{font-size:1.12rem;font-weight:600;margin-bottom:.35em}.open-list li{padding-left:1.25em;position:relative}.open-list li+li{margin-top:.25em}.open-list li::before{content:"";position:absolute;left:0;top:.45em;width:.6em;height:.6em;border:1.5px solid;border-radius:50%}
+
+@media(min-width:901px) and (max-height:760px){.beats{gap:0;margin-top:14px}.beats button{min-height:37px;padding-block:6px}section{padding:18px 0}.sum{padding-block:9px 11px}.mix{height:46px}}
+@media(min-width:1700px) and (min-height:850px){html{font-size:122%}:root{--top:80px;--foot:60px}}
+@media(max-width:1120px){#jump a{padding:9px 9px;font-size:.92rem}}
+@media(max-width:900px){
+ :root{--top:56px}#bar{gap:14px}.pot{height:36px}.word{display:none}#jump{overflow-x:auto;scrollbar-width:none;margin-left:0}#jump a{padding:9px 11px;flex:none}
+ #tour{display:block;padding:0}#hold{padding:0 10px 6px}#stage{height:46vh;height:46svh;min-height:280px}
+ section,#cost{min-height:56vh;min-height:56svh;padding:24px 18px 52px;justify-content:flex-start}#again{right:8px;bottom:30px;min-height:42px;min-width:84px}html{scroll-padding-top:calc(var(--top) + max(46svh,280px) + 6px)}
+ .pin{font-size:.82rem;padding:6px 9px 7px;max-width:136px}.pin b{font-size:.92rem}.pin small.w{display:none}#note{font-size:.72rem;left:5px;bottom:4px}#line{padding-inline:12px}.fine{font-size:.94rem}
+}
+@media(max-height:520px) and (orientation:landscape){#tour{display:grid;padding:0 12px}#hold{padding:0}#stage{height:calc(100vh - var(--top) - var(--foot) - 8px);min-height:0}section,#cost{padding-inline:4px}html{scroll-padding-top:var(--top)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="bar"><a class="home" href="./" aria-label="Simmmer, home"><svg class="pot" viewBox="0 0 202 483" aria-hidden="true"><circle cx="89.5" cy="26" r="26" fill="#8e1b1b"/><circle cx="123.5" cy="105" r="22.5" fill="#d4392b"/><circle cx="89.5" cy="172.5" r="19" fill="#e97a2a"/><circle cx="120" cy="228.5" r="15" fill="#e4b32a"/><circle cx="93.5" cy="277.5" r="11" fill="#3e9149"/><circle fill="#1b1216" cx="101" cy="382" r="75"/><circle fill="#fff" cx="101" cy="382" r="13"/><path stroke="#1b1216" d="M2.5 480h196" stroke-width="5" stroke-linecap="round"/></svg><svg class="word" viewBox="5 -3 492 80" aria-hidden="true"><path fill="#1b1216" d="M5.8 55.8H18Q18.4 60.3 21.6 63.2Q24.7 66.1 30.4 66.1Q36.3 66.1 39.6 63.2Q42.9 60.4 42.9 55.9Q42.9 52.4 40.9 50.2Q38.8 48 35.8 46.8Q32.7 45.6 27.3 44.2Q20.5 42.4 16.2 40.5Q12 38.7 9 34.8Q6 30.9 6 24.4Q6 18.4 9 13.9Q12 9.4 17.4 7Q22.8 4.6 29.9 4.6Q40 4.6 46.5 9.6Q52.9 14.7 53.6 23.5H41Q40.7 19.7 37.4 17Q34.1 14.3 28.7 14.3Q23.8 14.3 20.7 16.8Q17.6 19.3 17.6 24Q17.6 27.2 19.6 29.2Q21.5 31.3 24.5 32.5Q27.5 33.7 32.7 35.1Q39.6 37 44 38.9Q48.3 40.8 51.4 44.8Q54.4 48.7 54.4 55.3Q54.4 60.6 51.6 65.3Q48.7 70 43.2 72.8Q37.8 75.7 30.4 75.7Q23.4 75.7 17.8 73.2Q12.2 70.8 9 66.3Q5.8 61.8 5.8 55.8ZM66.4 5.3Q66.4 2.2 68.5 0.1Q70.6 -2 73.7 -2Q76.7 -2 78.8 0.1Q80.9 2.2 80.9 5.3Q80.9 8.4 78.8 10.5Q76.7 12.6 73.7 12.6Q70.6 12.6 68.5 10.5Q66.4 8.4 66.4 5.3ZM79.3 19.9V75H67.9V19.9ZM456.1 51.7H414Q414.5 58.3 418.9 62.3Q423.3 66.3 429.7 66.3Q438.9 66.3 442.7 58.6H455Q452.5 66.2 445.9 71.1Q439.4 75.9 429.7 75.9Q421.8 75.9 415.6 72.3Q409.3 68.8 405.8 62.3Q402.2 55.9 402.2 47.4Q402.2 38.9 405.6 32.5Q409.1 26 415.4 22.5Q421.6 19 429.7 19Q437.5 19 443.6 22.4Q449.7 25.8 453.1 31.9Q456.5 38.1 456.5 46.1Q456.5 49.2 456.1 51.7ZM444.6 42.5Q444.5 36.2 440.1 32.4Q435.7 28.6 429.2 28.6Q423.3 28.6 419.1 32.3Q414.9 36.1 414.1 42.5ZM495.6 19V30.8H492.7Q486 30.8 482.6 34.2Q479.1 37.6 479.1 46V75H467.7V19.9H479.1V27.9Q481.6 23.7 485.8 21.3Q489.9 19 495.6 19Z"/><defs><path id="em" d="M287.6 42.5V75H276.3V44.2Q276.3 36.8 272.6 32.8Q268.9 28.9 262.5 28.9Q256.1 28.9 252.4 32.8Q248.6 36.8 248.6 44.2V75H237.3V44.2Q237.3 36.8 233.6 32.8Q229.9 28.9 223.5 28.9Q217.1 28.9 213.4 32.8Q209.6 36.8 209.6 44.2V75H198.2V19.9H209.6V26.2Q212.4 22.8 216.7 20.9Q221 19 225.9 19Q232.5 19 237.7 21.8Q242.9 24.6 245.7 29.9Q248.2 24.9 253.5 21.9Q258.8 19 264.9 19Q271.4 19 276.6 21.7Q281.7 24.4 284.7 29.7Q287.6 35 287.6 42.5Z"/></defs><use href="#em" fill="#e97a2a"/><use href="#em" fill="#1b1216" x="-103.9"/><use href="#em" fill="#1b1216" x="103.9"/></svg></a><nav id="jump" aria-label="Parts of this page"><a href="#ball">Black ball</a><a href="#shield">Shield</a><a href="#box">Box</a><a href="#reading">One reading</a><a href="#score">Heat score</a><a href="#wifi">No Wi-Fi</a><a href="#cost">Cost</a></nav></header>
+<main id="tour">
+<div id="hold"><div id="stage"><canvas id="model" role="img" aria-label="A 3D model of the logger: a black ball and a white shield on a bar, above a box on a stand"></canvas><canvas id="over" aria-hidden="true"></canvas><img id="still" alt="The logger: a black ball and a white shield on a bar, above a box on a stand" hidden>
+ <div id="pins"></div>
+ <div id="phone" aria-hidden="true"><svg viewBox="0 0 90 150"><rect x="2" y="2" width="86" height="146" rx="15" fill="#1b1216"/><rect x="8" y="9" width="74" height="132" rx="9" fill="#fff"/><g id="got"></g></svg><p id="link">Phone</p></div>
+ <button id="again" hidden>Pause</button>
+ <p id="note">Design, not built yet. Not to scale. Simulated numbers.</p></div></div>
+<div id="words">
+<section id="meet"><h1>Watch the logger work</h1><p class="say">A weather app knows the heat of the city. This small logger learns the heat of one room, right where people work.</p><p class="say">Scroll to see each part do its job. Drag the model to turn it.</p><div class="row"><a class="btn go" href="#ball">Start with the black ball</a><a class="btn" href="#reading">Jump to one reading</a></div></section>
+<section id="ball"><h2>The black ball feels the fire</h2><p class="say">Hot things glow with heat you can’t see. Your skin feels it, but a normal thermometer mostly misses it. The black ball soaks it up, and a thermometer in the middle reads it.</p>
+ <div class="play"><label>Fire<output id="o-fire"></output><input class="fire" id="fire" type="range" min="0" max="100" value="55"></label><label>Moving air<output id="o-wind"></output><input class="wind" id="wind" type="range" min="0" max="100" value="20"></label><p class="out" id="ball-out" aria-live="polite"></p></div>
+ <p class="fine" id="ball-fine"></p></section>
+<section id="shield"><h2>The white shield keeps the air sensor honest</h2><p class="say">The air sensor must feel only the air. Six white plates block the glow, and the gaps let the air blow through.</p>
+ <div class="play"><div class="two" id="plates"><button aria-pressed="true">Shield on</button><button aria-pressed="false">Shield off</button></div><p class="out" id="shield-out" aria-live="polite"></p></div>
+ <p class="fine">The sensor is an SHT31. It reads air temperature and damp together. The reading without a shield is our estimate for a sensor 5 mm wide, worked out the same way as for the ball.</p></section>
+<section id="box"><h2>Inside the box</h2><p class="say">A closed box keeps dust and splashes out. Inside are five small parts you can buy in any electronics shop.</p>
+ <ul class="beats" id="inside"></ul></section>
+<section id="reading"><h2>One reading, slowed down</h2><p class="say">Once an hour, the logger wakes up and does this.</p>
+ <ol class="beats" id="beats"></ol><div id="line" aria-label="The line it writes"></div></section>
+<section id="score"><h2>Three readings, one heat score</h2><p class="say">Damp air stops sweat from drying, and glowing heat warms the skin. Simmmer joins it all into one number.</p>
+ <div class="play tight"><div class="sum" id="sum" aria-live="polite"></div><label>Air<output id="o-air"></output><input class="fire" id="s-air" type="range" min="26" max="42" step=".5" value="38"></label><label>Damp<output id="o-damp"></output><input class="wind" id="s-damp" type="range" min="15" max="70" value="40"></label><label>Black ball above the air<output id="o-glow"></output><input class="fire" id="s-glow" type="range" min="0" max="16" step=".5" value="4"></label>
+ <div class="mix" id="mix"></div></div>
+ <p class="fine">The heat score is WBGT, the measure used in heat safety rules around the world: 0.7 × wet-bulb + 0.3 × ball when there is no direct sun. The wet-bulb part is worked out from air and damp, so it is an estimate.</p></section>
+<section id="wifi"><h2>No Wi-Fi? Nothing is lost</h2><p class="say">Every line goes on the memory card first. If the Wi-Fi drops, lines wait there and leave when it comes back.</p>
+ <div class="play"><div class="two" id="net"><button aria-pressed="true">Wi-Fi on</button><button aria-pressed="false">Wi-Fi off</button></div><div class="count"><div><b id="n-card">0</b><span>on the card</span></div><div><b id="n-wait">0</b><span>waiting</span></div><div><b id="n-phone">0</b><span>arrived</span></div></div></div></section>
+<section id="cost"><h2>Parts for ₹2,761</h2><p class="say">Every part has a price from an Indian seller, seen on 24 November 2026. Shipping and the stand are extra.</p><ul class="parts" id="parts"></ul>
+ <div class="versus"><div><span>One logger, parts<b>₹2,761</b></span><i style="--w:4.6%;--w-c:#187a44"></i></div><div><span>A ready-made meter that logs heat<b>₹59,849</b></span><i style="--w:100%;--w-c:#5c5257"></i></div></div>
+ <p class="fine">Our price is for parts only. The other is one shop’s price for a finished Kestrel 5400. A simple handheld heat meter costs about ₹5,900, but someone has to stand there and write the numbers down.</p>
+ <div class="open-list"><h3>Still to prove</h3><ul><li>The logger is a design. The team hasn’t built one yet.</li><li>Goals for the first test beside a proper meter: air within 1°, damp within 5%, heat score within 2°.</li><li>How long one battery charge lasts.</li></ul></div>
+ <div class="row" style="margin-top:26px"><a class="btn go" href="story.html">Watch the whole story</a><a class="btn" href="whatsapp.html">See the WhatsApp message</a></div></section>
+</div>
+</main>
+</body></html>

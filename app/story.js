@@ -232,5 +232,5 @@ stage.classList.add('ready'); go(find(), true);
 // The lettering comes last, so a slow connection shows a working story first.
 new FontFace('Host Grotesk', `url(${document.body.dataset.font})`, { weight: '400 700' }).load().then(f => document.fonts.add(f)).catch(() => {});
 // After this visit the story opens from this device, even with no internet.
-addEventListener('load', () => navigator.serviceWorker?.register('story-sw.js', { scope: 'story.html' }).catch(() => {}));
+addEventListener('load', () => navigator.serviceWorker?.register('offline.js', { scope: 'story.html' }).catch(() => {}));
 }
