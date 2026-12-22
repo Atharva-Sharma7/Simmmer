@@ -1,6 +1,6 @@
 /* The demo page: two pretend phones that talk to the real bot code (bot.js). */
 {
-const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wght@400..700&family=Anek+Gujarati:wght@400..700&display=swap'; document.head.append(fl);
+const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Anek+Devanagari:wght@400..700&family=Anek+Gujarati:wght@400..700&display=swap'; document.head.append(fl);
 const B = window.SimmmerBot, $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -8,7 +8,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 function rich(node, text) { for (const s of text.split(/(\*[^*\n]+\*|_[^_\n]+_)/)) node.append(/^\*.+\*$/.test(s) ? el('b', '', s.slice(1, -1)) : /^_.+_$/.test(s) ? el('i', '', s.slice(1, -1)) : s); return node; }
 
 function phone(box, title) {
-  box.innerHTML = '<header><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff7a30"/><circle cx="20" cy="25" r="8" fill="#170f2e"/><path d="M14 13q-3-3 0-6M20 13q-3-3 0-6M26 13q-3-3 0-6" fill="none" stroke="#170f2e" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Simmmer</b><small></small></div></header><div class="log" role="log" aria-live="polite" tabindex="0"></div><form class="say"><input maxlength="200" autocomplete="off" placeholder="Message" aria-label="Message to Simmmer"><button aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 20l19-8L3 4v6l12 2-12 2z"/></svg></button></form>';
+  box.innerHTML = '<header><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff7a30"/><circle cx="20" cy="25" r="8" fill="#1b1216"/><path d="M14 13q-3-3 0-6M20 13q-3-3 0-6M26 13q-3-3 0-6" fill="none" stroke="#170f2e" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Simmmer</b><small></small></div></header><div class="log" role="log" aria-live="polite" tabindex="0"></div><form class="say"><input maxlength="200" autocomplete="off" placeholder="Message" aria-label="Message to Simmmer"><button aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 20l19-8L3 4v6l12 2-12 2z"/></svg></button></form>';
   box.querySelector('small').textContent = title;
   const log = box.querySelector('.log'), form = box.querySelector('form'), input = box.querySelector('input');
   const p = { me: {}, run: 0, box };

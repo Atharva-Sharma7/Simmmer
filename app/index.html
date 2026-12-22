@@ -1,152 +1,402 @@
 <!DOCTYPE html>
+<!--
+  Layout, type and motion: "Spare Hour", free website template by 8B: https://8b.com/templates/spare-hour/
+  Source: https://github.com/8bsite/nonprofit-website-template
+  Copyright (c) 2026 8B (https://8b.com/). MIT License: free for any use; the only condition is to keep this notice.
+  Photos: Unsplash License, photographers named on photos.html. Fonts: Google Fonts (OFL).
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Simmmer: know tomorrow's heat where you work</title>
-<meta name="description" content="Simmmer measures the heat inside a workplace, learns how it differs from the city forecast, and says the evening before which hours to slow down.">
-<meta name="claude:search" content="Simmmer explained in plain words, with a working prototype: why a kitchen or tin shed is hotter than the city forecast, what the black ball sensor does, tomorrow's work and rest plan, a picture board for workers, and proof from 46 Indian weather stations.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#170f2e">
+<title>Simmmer: catch the heat before it boils over</title>
+<meta name="description" content="Simmmer learns how hot one workplace really gets, then warns the evening before which hours to slow down. For kitchens, bakeries, laundries and workshops.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="8B Templates">
+<meta name="theme-color" content="#f3c03e">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Simmmer: the weather app can't feel this kitchen">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simmmer: catch the heat before it boils over">
 <meta property="og:description" content="Simmmer learns how hot one workplace really gets, then warns the evening before which hours to slow down.">
 <meta property="og:image" content="https://simmmer-nu.vercel.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="band top">
-  <a class="mark" href="#home" aria-label="Simmmer, home">
-    <svg viewBox="0 0 40 64" width="30" height="48" aria-hidden="true"><circle cx="20" cy="6" r="4.5" fill="#c22d6b"/><circle cx="25" cy="18" r="4" fill="#ef4b3f"/><circle cx="17" cy="28" r="3.4" fill="#f07a28"/><circle cx="23" cy="36" r="2.6" fill="#f5b62e"/><circle cx="20" cy="51" r="11" fill="#fff"/><circle cx="20" cy="51" r="2.4" fill="#170f2e"/></svg>
-    <span>Sim<b>m</b>mer</span></a>
-  <nav aria-label="Sections"><a href="#home">Home</a><a href="#plan">Try it</a><a href="#board">Worker board</a><a href="#evidence">Proof</a></nav>
-</header>
+<body class="m-text">
+<header id="site-nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="120px">
+  <div class="wrap nav__bar">
+    <a class="nav__brand" href="#home" aria-label="Simmmer, home"><svg class="pot" viewBox="0 0 202 483" aria-hidden="true"><circle cx="89.5" cy="26" r="26" fill="#8e1b1b"/><circle cx="123.5" cy="105" r="22.5" fill="#d4392b"/><circle cx="89.5" cy="172.5" r="19" fill="#e97a2a"/><circle cx="120" cy="228.5" r="15" fill="#e4b32a"/><circle cx="93.5" cy="277.5" r="11" fill="#3e9149"/><circle class="p" cx="101" cy="382" r="75"/><circle class="q" cx="101" cy="382" r="13"/><path class="l" d="M2.5 480h196" stroke-width="5" stroke-linecap="round"/></svg><svg class="word " viewBox="5 -3 492 80" aria-hidden="true"><path d="M5.8 55.8H18Q18.4 60.3 21.6 63.2Q24.7 66.1 30.4 66.1Q36.3 66.1 39.6 63.2Q42.9 60.4 42.9 55.9Q42.9 52.4 40.9 50.2Q38.8 48 35.8 46.8Q32.7 45.6 27.3 44.2Q20.5 42.4 16.2 40.5Q12 38.7 9 34.8Q6 30.9 6 24.4Q6 18.4 9 13.9Q12 9.4 17.4 7Q22.8 4.6 29.9 4.6Q40 4.6 46.5 9.6Q52.9 14.7 53.6 23.5H41Q40.7 19.7 37.4 17Q34.1 14.3 28.7 14.3Q23.8 14.3 20.7 16.8Q17.6 19.3 17.6 24Q17.6 27.2 19.6 29.2Q21.5 31.3 24.5 32.5Q27.5 33.7 32.7 35.1Q39.6 37 44 38.9Q48.3 40.8 51.4 44.8Q54.4 48.7 54.4 55.3Q54.4 60.6 51.6 65.3Q48.7 70 43.2 72.8Q37.8 75.7 30.4 75.7Q23.4 75.7 17.8 73.2Q12.2 70.8 9 66.3Q5.8 61.8 5.8 55.8ZM66.4 5.3Q66.4 2.2 68.5 0.1Q70.6 -2 73.7 -2Q76.7 -2 78.8 0.1Q80.9 2.2 80.9 5.3Q80.9 8.4 78.8 10.5Q76.7 12.6 73.7 12.6Q70.6 12.6 68.5 10.5Q66.4 8.4 66.4 5.3ZM79.3 19.9V75H67.9V19.9ZM183.7 42.5V75H172.4V44.2Q172.4 36.8 168.7 32.8Q165 28.9 158.6 28.9Q152.2 28.9 148.5 32.8Q144.7 36.8 144.7 44.2V75H133.4V44.2Q133.4 36.8 129.7 32.8Q126 28.9 119.6 28.9Q113.2 28.9 109.5 32.8Q105.7 36.8 105.7 44.2V75H94.3V19.9H105.7V26.2Q108.5 22.8 112.8 20.9Q117.1 19 122 19Q128.6 19 133.8 21.8Q139 24.6 141.8 29.9Q144.3 24.9 149.6 21.9Q154.9 19 161 19Q167.5 19 172.7 21.7Q177.8 24.4 180.8 29.7Q183.7 35 183.7 42.5ZM391.5 42.5V75H380.2V44.2Q380.2 36.8 376.5 32.8Q372.8 28.9 366.4 28.9Q360 28.9 356.2 32.8Q352.5 36.8 352.5 44.2V75H341.2V44.2Q341.2 36.8 337.5 32.8Q333.8 28.9 327.4 28.9Q321 28.9 317.2 32.8Q313.5 36.8 313.5 44.2V75H302.1V19.9H313.5V26.2Q316.3 22.8 320.6 20.9Q324.9 19 329.8 19Q336.4 19 341.6 21.8Q346.8 24.6 349.6 29.9Q352.1 24.9 357.4 21.9Q362.7 19 368.8 19Q375.3 19 380.5 21.7Q385.6 24.4 388.6 29.7Q391.5 35 391.5 42.5ZM456.1 51.7H414Q414.5 58.3 418.9 62.3Q423.3 66.3 429.7 66.3Q438.9 66.3 442.7 58.6H455Q452.5 66.2 445.9 71.1Q439.4 75.9 429.7 75.9Q421.8 75.9 415.6 72.3Q409.3 68.8 405.8 62.3Q402.2 55.9 402.2 47.4Q402.2 38.9 405.6 32.5Q409.1 26 415.4 22.5Q421.6 19 429.7 19Q437.5 19 443.6 22.4Q449.7 25.8 453.1 31.9Q456.5 38.1 456.5 46.1Q456.5 49.2 456.1 51.7ZM444.6 42.5Q444.5 36.2 440.1 32.4Q435.7 28.6 429.2 28.6Q423.3 28.6 419.1 32.3Q414.9 36.1 414.1 42.5ZM495.6 19V30.8H492.7Q486 30.8 482.6 34.2Q479.1 37.6 479.1 46V75H467.7V19.9H479.1V27.9Q481.6 23.7 485.8 21.3Q489.9 19 495.6 19Z"/><path class="o" d="M287.6 42.5V75H276.3V44.2Q276.3 36.8 272.6 32.8Q268.9 28.9 262.5 28.9Q256.1 28.9 252.4 32.8Q248.6 36.8 248.6 44.2V75H237.3V44.2Q237.3 36.8 233.6 32.8Q229.9 28.9 223.5 28.9Q217.1 28.9 213.4 32.8Q209.6 36.8 209.6 44.2V75H198.2V19.9H209.6V26.2Q212.4 22.8 216.7 20.9Q221 19 225.9 19Q232.5 19 237.7 21.8Q242.9 24.6 245.7 29.9Q248.2 24.9 253.5 21.9Q258.8 19 264.9 19Q271.4 19 276.6 21.7Q281.7 24.4 284.7 29.7Q287.6 35 287.6 42.5Z"/></svg></a>
+    <nav aria-label="Main"><ul class="nav__links" data-8b-items><li><a class="m-link-2" href="#how">How it works</a></li><li><a class="m-link-2" href="#plan">Try it</a></li><li><a class="m-link-2" href="#board">Worker board</a></li><li><a class="m-link-2" href="#evidence">Proof</a></li><li><a class="m-link-2" href="story.html">Story</a></li></ul></nav>
+    <div class="nav__tools">
+      <a class="m-btn-2" href="#contact"><span class="m-btn-2__label">Check my city</span></a>
+      <button class="m-icon nav__menu" type="button" aria-label="Open the menu" popovertarget="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" popover>
+    <div class="menu__top">
+      <a class="nav__brand" href="#home" aria-label="Simmmer, home"><svg class="pot" viewBox="0 0 202 483" aria-hidden="true"><circle cx="89.5" cy="26" r="26" fill="#8e1b1b"/><circle cx="123.5" cy="105" r="22.5" fill="#d4392b"/><circle cx="89.5" cy="172.5" r="19" fill="#e97a2a"/><circle cx="120" cy="228.5" r="15" fill="#e4b32a"/><circle cx="93.5" cy="277.5" r="11" fill="#3e9149"/><circle class="p" cx="101" cy="382" r="75"/><circle class="q" cx="101" cy="382" r="13"/><path class="l" d="M2.5 480h196" stroke-width="5" stroke-linecap="round"/></svg><svg class="word " viewBox="5 -3 492 80" aria-hidden="true"><path d="M5.8 55.8H18Q18.4 60.3 21.6 63.2Q24.7 66.1 30.4 66.1Q36.3 66.1 39.6 63.2Q42.9 60.4 42.9 55.9Q42.9 52.4 40.9 50.2Q38.8 48 35.8 46.8Q32.7 45.6 27.3 44.2Q20.5 42.4 16.2 40.5Q12 38.7 9 34.8Q6 30.9 6 24.4Q6 18.4 9 13.9Q12 9.4 17.4 7Q22.8 4.6 29.9 4.6Q40 4.6 46.5 9.6Q52.9 14.7 53.6 23.5H41Q40.7 19.7 37.4 17Q34.1 14.3 28.7 14.3Q23.8 14.3 20.7 16.8Q17.6 19.3 17.6 24Q17.6 27.2 19.6 29.2Q21.5 31.3 24.5 32.5Q27.5 33.7 32.7 35.1Q39.6 37 44 38.9Q48.3 40.8 51.4 44.8Q54.4 48.7 54.4 55.3Q54.4 60.6 51.6 65.3Q48.7 70 43.2 72.8Q37.8 75.7 30.4 75.7Q23.4 75.7 17.8 73.2Q12.2 70.8 9 66.3Q5.8 61.8 5.8 55.8ZM66.4 5.3Q66.4 2.2 68.5 0.1Q70.6 -2 73.7 -2Q76.7 -2 78.8 0.1Q80.9 2.2 80.9 5.3Q80.9 8.4 78.8 10.5Q76.7 12.6 73.7 12.6Q70.6 12.6 68.5 10.5Q66.4 8.4 66.4 5.3ZM79.3 19.9V75H67.9V19.9ZM183.7 42.5V75H172.4V44.2Q172.4 36.8 168.7 32.8Q165 28.9 158.6 28.9Q152.2 28.9 148.5 32.8Q144.7 36.8 144.7 44.2V75H133.4V44.2Q133.4 36.8 129.7 32.8Q126 28.9 119.6 28.9Q113.2 28.9 109.5 32.8Q105.7 36.8 105.7 44.2V75H94.3V19.9H105.7V26.2Q108.5 22.8 112.8 20.9Q117.1 19 122 19Q128.6 19 133.8 21.8Q139 24.6 141.8 29.9Q144.3 24.9 149.6 21.9Q154.9 19 161 19Q167.5 19 172.7 21.7Q177.8 24.4 180.8 29.7Q183.7 35 183.7 42.5ZM391.5 42.5V75H380.2V44.2Q380.2 36.8 376.5 32.8Q372.8 28.9 366.4 28.9Q360 28.9 356.2 32.8Q352.5 36.8 352.5 44.2V75H341.2V44.2Q341.2 36.8 337.5 32.8Q333.8 28.9 327.4 28.9Q321 28.9 317.2 32.8Q313.5 36.8 313.5 44.2V75H302.1V19.9H313.5V26.2Q316.3 22.8 320.6 20.9Q324.9 19 329.8 19Q336.4 19 341.6 21.8Q346.8 24.6 349.6 29.9Q352.1 24.9 357.4 21.9Q362.7 19 368.8 19Q375.3 19 380.5 21.7Q385.6 24.4 388.6 29.7Q391.5 35 391.5 42.5ZM456.1 51.7H414Q414.5 58.3 418.9 62.3Q423.3 66.3 429.7 66.3Q438.9 66.3 442.7 58.6H455Q452.5 66.2 445.9 71.1Q439.4 75.9 429.7 75.9Q421.8 75.9 415.6 72.3Q409.3 68.8 405.8 62.3Q402.2 55.9 402.2 47.4Q402.2 38.9 405.6 32.5Q409.1 26 415.4 22.5Q421.6 19 429.7 19Q437.5 19 443.6 22.4Q449.7 25.8 453.1 31.9Q456.5 38.1 456.5 46.1Q456.5 49.2 456.1 51.7ZM444.6 42.5Q444.5 36.2 440.1 32.4Q435.7 28.6 429.2 28.6Q423.3 28.6 419.1 32.3Q414.9 36.1 414.1 42.5ZM495.6 19V30.8H492.7Q486 30.8 482.6 34.2Q479.1 37.6 479.1 46V75H467.7V19.9H479.1V27.9Q481.6 23.7 485.8 21.3Q489.9 19 495.6 19Z"/><path class="o" d="M287.6 42.5V75H276.3V44.2Q276.3 36.8 272.6 32.8Q268.9 28.9 262.5 28.9Q256.1 28.9 252.4 32.8Q248.6 36.8 248.6 44.2V75H237.3V44.2Q237.3 36.8 233.6 32.8Q229.9 28.9 223.5 28.9Q217.1 28.9 213.4 32.8Q209.6 36.8 209.6 44.2V75H198.2V19.9H209.6V26.2Q212.4 22.8 216.7 20.9Q221 19 225.9 19Q232.5 19 237.7 21.8Q242.9 24.6 245.7 29.9Q248.2 24.9 253.5 21.9Q258.8 19 264.9 19Q271.4 19 276.6 21.7Q281.7 24.4 284.7 29.7Q287.6 35 287.6 42.5Z"/></svg></a>
+      <button class="m-icon menu__close" type="button" aria-label="Close the menu" popovertarget="menu" popovertargetaction="hide" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <ul class="menu__links" data-8b-items><li><a href="#how">How it works</a></li><li><a href="#plan">Try it</a></li><li><a href="#board">Worker board</a></li><li><a href="#evidence">Proof</a></li><li><a href="story.html">Story</a></li><li><a href="#contact">Check my city</a></li></ul>
+  </div>
+<span class="mark site-nav-mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 24px" aria-hidden="true" hidden></span></header>
 
-<main>
+<main id="main">
 <section id="v-home">
-  <div class="hero" id="hero">
-    <svg id="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs>
-        <g id="kit">
-          <path d="M0 0h1440v800H0z" fill="var(--wall)"/>
-          <path d="M0 700h1440v100H0z" fill="var(--floor)"/>
-          <path d="M0 0h1440v74L0 122z" fill="var(--roof)"/>
-          <g stroke="var(--rib)" stroke-width="5"><path d="M60 0v118M150 0v115M240 0v112M330 0v109M420 0v106M510 0v103M600 0v100M690 0v97M780 0v94M870 0v91M960 0v88M1050 0v85M1140 0v82M1230 0v79M1320 0v76M1410 0v73"/></g>
-          <path d="M1170 262h270v12h-270z" fill="var(--wood)"/>
-          <path d="M1196 214h58v48h-58zM1272 196h44v66h-44zM1334 222h76v40h-76z" fill="var(--jar)"/><path d="M1192 206h66v10h-66zM1268 188h52v10h-52zM1328 214h88v9h-88z" fill="var(--lid)"/>
-          <path d="M1030 540h410v160h-410z" fill="var(--stove)"/><path d="M1012 522h428v22h-428z" fill="var(--top)"/>
-          <circle cx="1086" cy="600" r="15" fill="var(--knob)"/><circle cx="1138" cy="600" r="15" fill="var(--knob)"/>
-          <path d="M1160 520c-14-20 4-34 6-54 14 12 10 26 20 30 8-16 4-30 16-42 4 22 18 28 14 46 10-4 12-14 14-24 14 16 10 34 0 44z" fill="var(--fire)"/><path d="M1240 520c-14-20 4-34 6-54 14 12 10 26 20 30 8-16 4-30 16-42 4 22 18 28 14 46 10-4 12-14 14-24 14 16 10 34 0 44z" fill="var(--fire)"/>
-          <path d="M1108 398h256c-6 60-46 92-128 92s-122-32-128-92z" fill="var(--pot)"/><path d="M1096 388h280v16h-280z" fill="var(--rim)"/>
-          <path d="M884 500h34v204h-34zM942 500h34v204h-34z" fill="var(--trouser)"/><path d="M872 694h48v14h-48zM938 694h52v14h-52z" fill="var(--shoe)"/>
-          <path d="M860 392c22-34 118-34 140 0l8 196H850z" fill="var(--shirt)"/><path d="M898 420h74l22 184h-108z" fill="var(--apron)"/>
-          <path d="M912 340h36v40h-36z" fill="var(--skin)"/><path d="M890 296c0-34 18-54 44-54s46 20 46 50l10 18-11 5c0 26-14 44-40 44-30 0-49-26-49-63z" fill="var(--skin)"/>
-          <path d="M886 300c-12-52 16-76 50-76 32 0 50 18 48 44l-70 10-8 26z" fill="var(--cap)"/>
-          <path d="M884 408l58 88 74-20" fill="none" stroke="var(--shirt)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M1010 478l84-36" stroke="var(--skin)" stroke-width="28" stroke-linecap="round"/>
-          <path d="M1092 452l66-88" stroke="var(--rim)" stroke-width="9" stroke-linecap="round"/><circle cx="1096" cy="442" r="18" fill="var(--skin)"/>
-          <path d="M1066 80v106" stroke="var(--cord)" stroke-width="4"/><path d="M1046 144h40v30h-40z" fill="var(--box)"/><circle cx="1066" cy="214" r="30" fill="var(--ball)"/><text x="1066" y="272" text-anchor="middle" fill="#fff" font-size="21" font-weight="600">Sensor</text>
-        </g>
-        <radialGradient id="g1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".22" stop-color="#ffb52e"/><stop offset=".5" stop-color="#f0532d" stop-opacity=".75"/><stop offset=".78" stop-color="#b5266f" stop-opacity=".4"/><stop offset="1" stop-color="#b5266f" stop-opacity="0"/></radialGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a30" stop-opacity=".85"/><stop offset=".35" stop-color="#c22d6b" stop-opacity=".55"/><stop offset="1" stop-color="#5a1c82" stop-opacity="0"/></linearGradient>
-        <clipPath id="wipe"><rect id="wipeR" x="960" y="0" width="480" height="800"/></clipPath>
-      </defs>
-      <use href="#kit" class="see"/>
-      <g class="steam" fill="none" stroke="#dff0ec" stroke-width="7" stroke-linecap="round" opacity=".5"><path d="M1180 366c-16-20 16-34 0-58M1236 366c-16-20 16-34 0-58M1292 366c-16-20 16-34 0-58"/></g>
-      <g clip-path="url(#wipe)"><use href="#kit" class="feel"/><path d="M0 0h1440v300H0z" fill="url(#g2)" style="mix-blend-mode:screen"/><circle cx="1236" cy="470" r="430" fill="url(#g1)" opacity=".8" style="mix-blend-mode:screen"/>
-        <g fill="none" stroke="#ffe28a" stroke-width="4" stroke-linecap="round" opacity=".65"><path d="M1072 330q-34 70 0 140M1040 306q-46 96 0 190M1006 284q-58 116 0 236"/></g></g>
-      <g id="wipeL" transform="translate(960)"><path d="M0 0v800" stroke="#fff" stroke-width="5"/><circle cy="566" r="34" fill="#fff"/><path d="M-9 552l-14 14 14 14M9 552l14 14-14 14" fill="none" stroke="#170f2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-    </svg>
-    <div class="herotext">
-      <h1>The weather app can't feel this kitchen</h1>
-      <p>Simmmer is made to. It learns how hot one workplace really gets, then warns the evening before which hours to slow down.</p>
-      <div class="row"><a class="btn main" href="#plan">See tomorrow's plan</a><a class="btn" href="story.html">Watch the story</a><a class="btn" href="#how" data-jump="how">How it works</a></div>
+<!-- opening -->
+<section id="opening" data-8b-section="opening">
+  <div class="wrap opening__first">
+    <div class="hero__head">
+      <a class="hero__badge" href="story.html" aria-label="Watch the animated story">
+        <svg class="hero__ring" viewBox="0 0 92 92" aria-hidden="true"><defs><path id="ring" d="M46 46m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs><text><textPath href="#ring" textLength="226">Watch the story • Watch the story • </textPath></text></svg>
+        <span class="hero__play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span>
+      </a>
+      <h1 class="m-text-2 hero__title"><span class="hero__line">Catch the heat</span><span class="hero__line">before it boils over</span></h1>
     </div>
-    <div class="wipectl"><span aria-hidden="true">What you see</span><input id="wipeI" type="range" min="0" max="100" value="40" aria-label="Slide between what you see and the heat you feel"><span aria-hidden="true">Heat you feel</span></div>
-  </div>
-  <p class="band thin">Drag the line to see the heat coming off the stove and the tin roof. It is a drawing, not a camera image. Simmmer is a working prototype, and its sensor is designed but not built yet.</p>
-
-  <div class="band dark gap">
-    <div class="gaptop"><h2 class="big" id="gapH">At 1 PM the city forecast says normal. Simmmer says high heat.</h2>
-      <dl id="gapN"></dl></div>
-    <div class="gapplot"><svg id="gapC" role="img" aria-label="Heat score by hour in the example kitchen: the city forecast, and Simmmer's forecast from the evening before"></svg>
-      <input id="gapI" type="range" min="6" max="22" value="13" aria-label="Hour of the day"></div>
-    <p class="note">Slide through the day. The Ahmedabad weather and the forecast are real, from May 2026. The kitchen is made up, inside the range measured in Indian hotels, so this shows the idea and is not a result.</p>
-  </div>
-
-  <div class="band problem">
-    <div><h2 class="big">Heat plans forget the people indoors</h2>
-      <p>Researchers read 37 heat action plans from across India. Only 3 of them clearly said that indoor workers are at risk too.</p>
-      <p class="note">Plans published 2016 to 2022. Newer plans may say more. <a href="https://cprindia.org/wp-content/uploads/2023/03/Heat-Report_Final_27March-23.pdf">Centre for Policy Research, 2023</a></p></div>
-    <div id="plans" class="plans" role="img" aria-label="37 marks, 3 of them lit"></div>
-    <p class="fact"><b>About 15 working days</b>lost to heat each year by an indoor informal worker, in a survey-based estimate from three Indian cities</p>
-    <p class="fact"><b>64 in 100</b>indoor workers there said they never change their hours in the heat. The employer mostly sets the hours, so Simmmer writes to the employer. <a href="https://www.iied.org/sites/default/files/pdfs/2026-07/22750iied.pdf">IIED, 2026</a></p>
-  </div>
-
-  <div class="band" id="how" tabindex="-1">
-    <h2 class="big">Measure once, then warn every evening</h2>
-    <ol class="how">
-      <li><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M20 16h180" class="ln"/><path d="M84 16v44M140 16v30" class="ln thin2"/><circle cx="84" cy="84" r="25" class="blk"/><path d="M122 46h36l5 10h-46zM118 62h44l5 10h-54zM114 78h52l5 10h-62z" class="hotf"/></svg><b>Measure</b>A small sensor hangs where people work for a few weeks. It feels the air, the damp, and the heat from stoves and roofs.</li>
-      <li><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M14 104c50-8 60-36 96-36s50 28 96 32" class="ln"/><path d="M14 88c46-8 58-66 96-66s46 50 96 58" class="ln hot"/><path d="M110 30v30M70 52v26M150 50v26" class="ln thin2"/></svg><b>Learn</b>Simmmer compares the sensor with the city forecast. It learns how much hotter this spot gets at each hour.</li>
-      <li><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M30 20h136a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H76l-28 22v-22H30a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" class="ln"/><path d="M44 78V60M66 78V52M88 78V38M110 78V34M132 78V48M154 78V58" class="ln bars3"/></svg><b>Warn</b>Now the free city forecast is enough to plan this spot. The sensor moves on to the next workplace.</li>
-    </ol>
-  </div>
-
-  <div class="band ballband">
-    <div>
-      <h2 class="big">Why the sensor is a black ball</h2>
-      <p>Stand near a stove and your face burns, even when the air is not that hot. That heat travels straight from the flame to your skin. An ordinary thermometer mostly misses it.</p>
-      <p>Black soaks up that heat. So a thermometer sits inside a small black metal ball. The extra it shows is heat from the stove, the roof or the sun.</p>
+    <div class="sky">
+      <div class="sky__col sky__col--1"><div class="sky__in"><div class="sky__bob">
+        <figure class="m-tab sky__card sky__card--tall"><img src="https://images.unsplash.com/photo-1619695750337-57020ad80efa?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A metalworker pulling glowing iron from a small forge" style="object-position:20% 50%"></figure>
+        <figure class="m-tab-2 sky__card sky__card--short"><img src="https://images.unsplash.com/photo-1703607873351-1406161a2c66?auto=format&amp;fit=crop&amp;w=360&amp;q=55" alt="A baker taking loaves out of an oven" style="object-position:45% 50%"></figure>
+      </div></div></div>
+      <div class="sky__col sky__col--2"><div class="sky__in"><div class="sky__bob">
+        <figure class="m-tab-2 sky__card sky__card--full"><img loading="lazy" src="https://images.unsplash.com/photo-1765015981416-22180f61400a?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A young man ironing a tall stack of white linen in Mumbai" style="object-position:60% 50%"></figure>
+      </div></div></div>
+      <div class="sky__col sky__col--3"><div class="sky__bob">
+        <svg class="bubbles" viewBox="40 0 120 290" aria-hidden="true"><circle cx="89.5" cy="26" r="26" fill="#8e1b1b"/><circle cx="123.5" cy="105" r="22.5" fill="#d4392b"/><circle cx="89.5" cy="172.5" r="19" fill="#e97a2a"/><circle cx="120" cy="228.5" r="15" fill="#e4b32a"/><circle cx="93.5" cy="277.5" r="11" fill="#3e9149"/></svg>
+        <figure class="m-tab-3 sky__card sky__card--centre"><img src="https://images.unsplash.com/photo-1793680128414-e5a055f4eb93?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A pot of tea coming to the boil on a gas stove" style="object-position:50% 40%"></figure>
+        <a class="m-btn sky__cta" href="#plan" id="heroCta"><span class="m-btn__label">See tomorrow's heat</span><svg class="m-btn__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      </div></div>
+      <div class="sky__col sky__col--4"><div class="sky__in"><div class="sky__bob">
+        <figure class="m-tab sky__card sky__card--full"><img loading="lazy" src="https://images.unsplash.com/photo-1771694583810-db9568dc9b8d?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A cook in Bengaluru tossing noodles over a high flame" style="object-position:42% 50%"></figure>
+      </div></div></div>
+      <div class="sky__col sky__col--5"><div class="sky__in"><div class="sky__bob">
+        <figure class="m-tab-2 sky__card sky__card--tall"><img src="https://images.unsplash.com/photo-1621334721541-370a13974de8?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A street cook frying jalebi in a wide pan of oil" style="object-position:60% 50%"></figure>
+        <figure class="m-tab sky__card sky__card--short"><img src="https://images.unsplash.com/photo-1521401415461-83e7162b8e64?auto=format&amp;fit=crop&amp;w=360&amp;q=55" alt="An elderly tailor at a sewing machine" style="object-position:50% 30%"></figure>
+      </div></div></div>
     </div>
-    <div class="ball" id="ball">
-      <div class="gauges"><div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M50 18a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z" fill="#fff" stroke="#8d7fa8" stroke-width="4"/><path d="M60 34v52" stroke="#d3342f" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="87" r="12" fill="#d3342f"/></svg><b id="airT">33 °C</b>Ordinary thermometer</div>
-      <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="halo" cx="60" cy="62" r="56"/><circle cx="60" cy="62" r="40" fill="#0d0818"/><circle cx="47" cy="48" r="9" fill="#4c4163"/></svg><b id="ballT">35 °C</b>Inside the black ball</div></div>
-      <button id="stove" class="main" aria-pressed="false">Turn the stove on</button>
-      <p id="stoveMsg" role="status">Stove off. The two are close.</p>
-      <p class="note">Example numbers, not measurements.</p>
+    <div class="hero__strip">
+      <p class="m-text-7 hero__say">Simmmer learns how hot one workplace really gets. Then, every evening, it warns which hours to slow down tomorrow.</p>
+      <a class="hero__next" href="#how"><span class="m-text-5 hero__num">1</span><span class="m-text-4 hero__next-label">sensor, a few weeks in each place</span><span class="m-text-3 hero__next-title">See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 
-  <div class="band dark out">
-    <h2 class="big">One message for the boss, one picture for the team</h2>
-    <div class="outs">
-      <div><div class="phone"><p class="bubble">Tomorrow in the kitchen: high heat 12 to 2 PM.<br>Do the heaviest work 6 to 8 AM or after 10 PM.<br>Rest 10 minutes every hour from 12 to 2 PM.<br>Can you do this? Reply YES or NO</p></div>
-        <p>The person who sets the shift gets this the evening before. They can move the hard work without cutting anyone's pay.</p>
-        <a class="btn" href="whatsapp.html">Try the WhatsApp chat (demo)</a></div>
-      <div><div id="hboard" class="board"></div>
-        <div class="seg" role="group" aria-label="Board language"><button data-hl="gu">ગુજરાતી</button><button data-hl="hi">हिन्दी</button><button data-hl="en">English</button></div>
-        <p>The team sees this on the wall. It works without reading, and it can be read aloud. The translations still need a native check.</p></div>
+  <div class="opening__second" id="how">
+    <div class="wrap how__grid">
+      <div class="how__head">
+        <h2 class="m-text-2 how__title">Measure once. Warn every evening.</h2>
+        <p class="m-text-7 how__lead">A weather app knows how hot the city will be. It can't feel your stove, your oven or your tin roof. Simmmer is made to.</p>
+        <a class="m-btn-3" href="#plan"><span class="m-btn-3__label">Try it</span><svg class="m-btn-3__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      </div>
+      <ol class="how__steps" data-8b-items>
+        <li class="m-tab how__step"><span class="m-text-5">1</span><h3 class="m-text-3">Measure</h3><p class="m-text">A small sensor hangs where people work for a few weeks. It feels the air, the damp, and the heat from stoves and roofs.</p></li>
+        <li class="m-tab-2 how__step"><span class="m-text-5">2</span><h3 class="m-text-3">Learn</h3><p class="m-text">Simmmer compares it with the city forecast and learns how much hotter this spot gets at each hour.</p></li>
+        <li class="m-tab how__step"><span class="m-text-5">3</span><h3 class="m-text-3">Warn</h3><p class="m-text">Now the free forecast is enough to plan this spot. The sensor moves on to the next workplace.</p></li>
+      </ol>
     </div>
-  </div>
-
-  <div class="band mapband">
-    <div><h2 class="big">Checked against real heat in 46 places</h2>
-      <p>We hid the 2026 hot season from the model, then compared its forecasts with what weather stations measured. Ours came closer at 29 of the 46, and gave fewer false alarms.</p>
-      <label for="mapS">Find a place</label><select id="mapS"></select>
-      <p id="mapT" class="mapT" role="status"></p>
-      <p class="note">These are weather stations, not kitchens. A real workplace is the next test. <a href="#evidence">See all the proof</a></p></div>
-    <div><svg id="map" role="img" aria-label="Map of the 46 weather stations across India. Use the list to pick one."></svg>
-      <div class="key ink"><span><i class="dot on"></i>Ours was closer</span><span><i class="dot"></i>Public forecast was as good or closer</span></div></div>
-  </div>
-
-  <div class="band reach">
-    <h2 class="big">One sensor could serve four workplaces in one hot season</h2>
-    <svg class="route" viewBox="0 0 830 172" aria-hidden="true"><path d="M60 54Q175-20 290 54Q405-20 520 54Q635-20 750 54" class="ln hot" stroke-dasharray="4 14"/><g id="houses"></g></svg>
-    <p>If it stays four weeks at each, from March to June. The parts cost about ₹2,760, so that is around ₹690 for each workplace. After that, only the free forecast is needed.</p>
-    <p class="note">Our estimate from shop prices. It leaves out labour, travel and testing, and nothing has been built yet.</p>
-  </div>
-
-  <div class="band now">
-    <h2 class="big">What works, and what comes next</h2>
-    <div class="who">
-      <div><h3>Working today</h3><ul><li>Live forecast and shift plan for 46 Indian cities</li><li>Picture board and voice note in three languages</li><li>A demo of the WhatsApp chat in eight languages</li><li>The forecast method, tested on one full hot season</li></ul></div>
-      <div><h3>Next, before February 2027</h3><ul><li>Build the first sensor and check it beside a proper meter</li><li>Hang it in one real kitchen, bakery or workshop</li><li>Watch workers and supervisors use the board, and change what confuses them</li></ul></div>
-    </div>
-    <div class="row"><a class="btn main" href="#plan">Try it for your city</a></div>
   </div>
 </section>
 
-<section id="v-plan" hidden>
+<!-- causes -->
+<section id="causes" data-8b-section="causes">
+  <div class="wrap">
+    <div class="causes__head">
+      <h2 class="m-text-2">Made for work next to heat</h2>
+      <p class="m-text-7">Small places, a handful of people, and a fire, a machine or a hot roof close by.</p>
+    </div>
+    <ul class="causes__row" data-8b-items data-8b-motion="skyline" data-8b-enter="86%">
+      <li class="m-tab cause cause--food">
+        <div class="cause__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1765735049473-7cb6466e5b3f?auto=format&amp;fit=crop&amp;w=460&amp;q=55" alt="A cook at a steaming pot in a commercial kitchen in Rourkela" style="object-position:42% 50%"></div>
+        <div class="cause__text"><h3 class="m-text-3">Kitchens</h3><p class="m-text-4">Stoves on through lunch and dinner.</p></div>
+      </li>
+      <li class="m-tab-2 cause cause--gardens">
+        <div class="cause__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1789152952858-2b2270419149?auto=format&amp;fit=crop&amp;w=460&amp;q=55" alt="A baker sliding pastries into a stone oven" style="object-position:60% 50%"></div>
+        <div class="cause__text"><h3 class="m-text-3">Bakeries</h3><p class="m-text-4">Ovens that never quite cool down.</p></div>
+      </li>
+      <li class="m-tab-3 cause cause--reading">
+        <div class="cause__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1542663210-8581a465ddd1?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A man in a turban ironing white cloth on a table" style="object-position:50% 40%"></div>
+        <div class="cause__text"><h3 class="m-text-3">Laundries</h3><p class="m-text-4">Steam, irons and wet air.</p></div>
+      </li>
+      <li class="m-tab-3 cause cause--company">
+        <div class="cause__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1601997973052-1e6f025ef04f?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A tailor bent over an old sewing machine in Mumbai" style="object-position:60% 50%"></div>
+        <div class="cause__text"><h3 class="m-text-3">Tailors</h3><p class="m-text-4">Small rooms, many machines, little wind.</p></div>
+      </li>
+      <li class="m-tab cause cause--repairs">
+        <div class="cause__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1597744733748-9804ab9d0470?auto=format&amp;fit=crop&amp;w=460&amp;q=55" alt="A welder with sparks flying off a steel bar" style="object-position:22% 50%"></div>
+        <div class="cause__text"><h3 class="m-text-3">Metal shops</h3><p class="m-text-4">Sparks and hot steel at arm's length.</p></div>
+      </li>
+      <li class="m-tab-2 cause cause--river">
+        <div class="cause__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1795336830368-108b9fe950c8?auto=format&amp;fit=crop&amp;w=460&amp;q=55" alt="An elderly man pouring milk into a pot at a street stall" style="object-position:40% 50%"></div>
+        <div class="cause__text"><h3 class="m-text-3">Food stalls</h3><p class="m-text-4">A fire in front, the sun behind.</p></div>
+      </li>
+    </ul>
+    <p class="m-text-4 fine">Stock photos. We have not measured any of these places.</p>
+  </div>
+</section>
+
+<!-- groups -->
+<section id="groups" data-8b-section="for-groups">
+  <div class="wrap groups__grid">
+    <figure class="m-tab-2 groups__photo" data-8b-motion="rise" data-8b-enter="86%"><img loading="lazy" src="https://images.unsplash.com/photo-1795336203759-084447a57bb6?auto=format&amp;fit=crop&amp;w=760&amp;q=55" alt="A man standing by a cooking area under a tin roof" style="object-position:78% 50%"></figure>
+    <div class="groups__text">
+      <h2 class="m-text-2">Heat plans forget <span class="m-mark" data-8b-motion="highlight" data-8b-enter="86%">the people indoors</span></h2>
+      <p class="m-text-7">Researchers read 37 heat action plans from across India. Only 3 clearly said that indoor workers are at risk too.</p>
+      <ul class="groups__points" data-8b-items>
+        <li><h3 class="m-text-3">3 of 37 plans</h3><p class="m-text">name indoor workers. The plans are from 2016 to 2022, and newer ones may say more. <a class="m-link" href="https://cprindia.org/wp-content/uploads/2023/03/Heat-Report_Final_27March-23.pdf">Centre for Policy Research, 2023</a></p></li>
+        <li><h3 class="m-text-3">About 15 workdays</h3><p class="m-text">lost to heat each year by an indoor informal worker, in a survey-based estimate from three Indian cities. <a class="m-link" href="https://www.iied.org/sites/default/files/pdfs/2026-07/22750iied.pdf">IIED, 2026</a></p></li>
+        <li><h3 class="m-text-3">64 in 100 workers</h3><p class="m-text">in that survey never change their hours in the heat. The employer mostly sets the hours, so Simmmer writes to the employer.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- hours -->
+<section id="hours" data-8b-section="open-hours">
+  <div class="wrap hours__grid">
+    <div class="hours__intro">
+      <h2 class="m-text-2">One day in one hot kitchen</h2>
+      <p class="m-text-7">This is what Simmmer said the evening before 9 May 2026. High heat starts at 32 on its heat score. The city forecast never reached it. The kitchen did.</p>
+      <a class="m-btn" href="#plan"><span class="m-btn__label">Open the full plan</span><svg class="m-btn__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      <p class="m-text-4 fine">The Ahmedabad weather and forecast are real. The kitchen is made up, so this shows the idea and is not a result.</p>
+    </div>
+    <div class="hours__track">
+      <ul class="hours__drawer" data-8b-items>
+        <li class="m-tab-4 folder folder--company">
+          <span class="m-text-4 folder__tab">6 AM</span>
+          <span class="m-badge"><i class="shape s0"></i>Normal</span>
+          <h3 class="m-text-3 folder__title">Do the heavy lifting now, while it is cool</h3>
+          <dl class="folder__facts" data-h="6">
+            <div><dt class="m-text-4">City forecast</dt><dd>24.3 °C</dd></div>
+            <div><dt class="m-text-4">Simmmer, the evening before</dt><dd>26.2 °C</dd></div>
+          </dl>
+        </li>
+        <li class="m-tab-4 folder folder--gardens">
+          <span class="m-text-4 folder__tab">10 AM</span>
+          <span class="m-badge"><i class="shape s0"></i>Normal</span>
+          <h3 class="m-text-3 folder__title">Still fine. Finish the prep before noon</h3>
+          <dl class="folder__facts" data-h="10">
+            <div><dt class="m-text-4">City forecast</dt><dd>28.4 °C</dd></div>
+            <div><dt class="m-text-4">Simmmer, the evening before</dt><dd>28.7 °C</dd></div>
+          </dl>
+        </li>
+        <li class="m-tab-4 folder folder--food">
+          <span class="m-text-4 folder__tab">1 PM</span>
+          <span class="m-badge"><i class="shape s2"></i>High heat</span>
+          <h3 class="m-text-3 folder__title">Rest 10 minutes every hour, from 12 to 2</h3>
+          <dl class="folder__facts" data-h="13">
+            <div><dt class="m-text-4">City forecast</dt><dd>30.3 °C</dd></div>
+            <div><dt class="m-text-4">Simmmer, the evening before</dt><dd>32.7 °C</dd></div>
+          </dl>
+        </li>
+        <li class="m-tab-4 folder folder--reading">
+          <span class="m-text-4 folder__tab">4 PM</span>
+          <span class="m-badge"><i class="shape s0"></i>Normal</span>
+          <h3 class="m-text-3 folder__title">A quiet spell between lunch and dinner</h3>
+          <dl class="folder__facts" data-h="16">
+            <div><dt class="m-text-4">City forecast</dt><dd>29.8 °C</dd></div>
+            <div><dt class="m-text-4">Simmmer, the evening before</dt><dd>29.3 °C</dd></div>
+          </dl>
+        </li>
+        <li class="m-tab-4 folder folder--repairs">
+          <span class="m-text-4 folder__tab">8 PM</span>
+          <span class="m-badge"><i class="shape s0"></i>Normal</span>
+          <h3 class="m-text-3 folder__title">The city has cooled down. The kitchen has not</h3>
+          <dl class="folder__facts" data-h="20">
+            <div><dt class="m-text-4">City forecast</dt><dd>26.4 °C</dd></div>
+            <div><dt class="m-text-4">Simmmer, the evening before</dt><dd>30.2 °C</dd></div>
+          </dl>
+        </li>
+        <li class="m-tab-4 folder folder--river">
+          <span class="m-text-4 folder__tab">10 PM</span>
+          <span class="m-badge"><i class="shape s0"></i>Normal</span>
+          <h3 class="m-text-3 folder__title">Save the deep cleaning for this hour</h3>
+          <dl class="folder__facts" data-h="22">
+            <div><dt class="m-text-4">City forecast</dt><dd>25.2 °C</dd></div>
+            <div><dt class="m-text-4">Simmmer, the evening before</dt><dd>26.6 °C</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- voices -->
+<section id="voices" data-8b-section="voices">
+  <div class="wrap voices__grid">
+    <h2 class="m-text-2 voices__title">One message for the boss. One picture for the team.</h2>
+    <figure class="voice voice--main">
+      <div class="m-tab voice__photo" data-8b-motion="rise" data-8b-enter="86%"><img loading="lazy" src="https://images.unsplash.com/photo-1616734755909-bb016ce64930?auto=format&amp;fit=crop&amp;w=520&amp;q=55" alt="A chef in a white uniform working at a hot counter" style="object-position:52% 50%"></div>
+      <div>
+        <div class="msg-b"><p>Tomorrow in the kitchen: <b>high heat 12 to 2 PM.</b></p><p>Do the heaviest work 6 to 8 AM or after 10 PM.</p><p>Rest 10 minutes every hour from 12 to 2 PM.</p><p>Can you do this? Reply YES or NO</p></div>
+        <figcaption><span class="m-text">The person who sets the shift gets this the evening before. They can move the hard work without cutting anyone's pay.</span></figcaption>
+        <p class="wa-link"><a class="m-btn-2" href="whatsapp.html"><span class="m-btn-2__label">Try the WhatsApp chat</span></a></p>
+        <p class="m-text-4 fine">A demo in your browser. No real WhatsApp messages are sent yet.</p>
+      </div>
+    </figure>
+    <div class="voices__board">
+      <div id="hboard" class="board"></div>
+      <div class="chips" role="group" aria-label="Board language"><button class="chip" data-hl="gu">ગુજરાતી</button><button class="chip" data-hl="hi">हिन्दी</button><button class="chip" data-hl="en">English</button></div>
+      <p class="m-text">The team sees this on the wall. It works without reading, and it can be read aloud.</p>
+      <p class="m-text-4 fine">The translations still need a check by native readers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- give -->
+<section id="give" data-8b-section="give">
+  <div class="wrap give__grid">
+    <div class="give__text">
+      <h2 class="m-text-2">Why the sensor is a black ball</h2>
+      <p class="m-text-7">Stand near a stove and your face burns, even when the air is not that hot. That heat jumps straight from the flame to your skin. A normal thermometer mostly misses it. Black soaks it up, so we put a thermometer inside a small black ball.</p>
+      <fieldset class="give__amounts">
+        <legend class="m-text-4">Try it yourself</legend>
+        <label class="m-choice"><input class="m-choice__input" type="radio" name="stove" value="off" checked><span class="m-choice__label">Stove off</span></label>
+        <label class="m-choice"><input class="m-choice__input" type="radio" name="stove" value="on"><span class="m-choice__label">Stove on</span></label>
+      </fieldset>
+      <p class="m-text" id="stoveMsg" role="status">Stove off. The two are close.</p>
+      <p class="m-text-4">Example numbers, not measurements.</p>
+    </div>
+    <ul class="give__cards" id="ball" data-8b-items data-8b-fixed="3">
+      <li class="m-tab-3 gift"><div class="gift__photo g1"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M82 40a18 18 0 0 1 36 0v96a36 36 0 1 1-36 0z" fill="#fff" stroke="#121212" stroke-width="6"/><path class="mer" d="M100 172V86" stroke="#ff6a21" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="168" r="21" fill="#ff6a21"/></svg></div>
+        <p class="gift__text"><b class="m-text-5" id="airT">33 °C</b><span class="m-text-3">Normal thermometer</span></p></li>
+      <li class="m-tab-3 gift"><div class="gift__photo g2"><svg viewBox="0 0 200 240" aria-hidden="true"><circle class="halo" cx="100" cy="126" r="92"/><path d="M100 0v62" stroke="#121212" stroke-width="5"/><circle cx="100" cy="126" r="66" fill="#121212"/><circle cx="78" cy="102" r="13" fill="#4a4a4a"/></svg></div>
+        <p class="gift__text"><b class="m-text-5" id="ballT">35 °C</b><span class="m-text-3">Inside the black ball</span></p></li>
+      <li class="m-tab-3 gift"><div class="gift__photo g3"><svg viewBox="0 0 200 240" aria-hidden="true"><g class="flame"><path d="M100 40c10 36 52 54 52 106a52 52 0 0 1-104 0c0-30 18-44 24-66 12 8 16 20 18 32 8-22 10-46 10-72z" fill="#ff6a21"/><path d="M102 112c6 20 24 30 24 52a26 26 0 0 1-52 0c0-20 20-28 28-52z" fill="#f3c03e"/></g></svg></div>
+        <p class="gift__text"><b class="m-text-5" id="gapT">+2 °C</b><span class="m-text-3">Extra heat your skin feels</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- saturday -->
+<section id="saturday" data-8b-section="saturday">
+  <div class="saturday__track">
+    <div class="saturday__stage">
+      <div class="wrap saturday__row" data-8b-box="saturday-row@section">
+        <div class="saturday__head">
+          <h2 class="m-text-2">One sensor, four workplaces, one hot season</h2>
+          <p class="m-text-7">The parts cost about ₹2,760. Shared by four places, that is around ₹690 each. This is our plan. It has not happened yet.</p>
+        </div>
+        <ol class="saturday__strip" data-8b-items>
+          <li class="frame">
+            <figure class="m-tab-2 frame__photo"><svg viewBox="0 0 300 250" class="art" aria-hidden="true"><path d="M20 26h260" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M110 26v78M205 26v38" stroke="#fff" stroke-width="4"/><circle cx="110" cy="146" r="44" fill="#121212"/><circle cx="96" cy="130" r="9" fill="#555"/><path d="M176 64h58l8 16h-74zM170 88h70l8 16h-86zM164 112h82l8 16h-98z" fill="#fff"/></svg></figure>
+            <p class="m-text-4 frame__time">Before March</p>
+            <h3 class="m-text-3">Build it and check it</h3>
+            <p class="m-text frame__text">The first sensor hangs beside a proper heat meter until we trust its numbers.</p>
+          </li>
+          <li class="frame">
+            <figure class="m-tab-2 frame__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1596450514659-4ff64fdde903?auto=format&amp;fit=crop&amp;w=520&amp;q=55" alt="A woman frying puris in a hot pan"></figure>
+            <p class="m-text-4 frame__time">March</p>
+            <h3 class="m-text-3">Four weeks in a kitchen</h3>
+            <p class="m-text frame__text">It learns the lunch rush, the dinner rush and the quiet hours between.</p>
+          </li>
+          <li class="frame">
+            <figure class="m-tab-2 frame__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1604551969716-5d6d8f77b241?auto=format&amp;fit=crop&amp;w=520&amp;q=55" alt="A baker carrying a tray of fresh rolls"></figure>
+            <p class="m-text-4 frame__time">April</p>
+            <h3 class="m-text-3">Four weeks in a bakery</h3>
+            <p class="m-text frame__text">The kitchen no longer needs it. Its plan now runs on the free forecast.</p>
+          </li>
+          <li class="frame">
+            <figure class="m-tab-2 frame__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1791751893478-16eaea33b391?auto=format&amp;fit=crop&amp;w=520&amp;q=55" alt="A worker carrying a sack of laundry between lines of white shirts"></figure>
+            <p class="m-text-4 frame__time">May</p>
+            <h3 class="m-text-3">Four weeks in a laundry</h3>
+            <p class="m-text frame__text">Here the damp air matters more than the flame.</p>
+          </li>
+          <li class="frame">
+            <figure class="m-tab-2 frame__photo"><img loading="lazy" src="https://images.unsplash.com/photo-1739010186343-8c92cdb3a863?auto=format&amp;fit=crop&amp;w=520&amp;q=55" alt="A hand holding steel while sparks fly"></figure>
+            <p class="m-text-4 frame__time">June</p>
+            <h3 class="m-text-3">Four weeks in a metal shop</h3>
+            <p class="m-text frame__text">The last stop before the rains.</p>
+          </li>
+          <li class="frame">
+            <figure class="m-tab-2 frame__photo"><svg viewBox="0 0 300 250" class="art" aria-hidden="true"><path d="M46 40h190a22 22 0 0 1 22 22v92a22 22 0 0 1-22 22H122l-46 36v-36H46a22 22 0 0 1-22-22V62a22 22 0 0 1 22-22z" fill="#fff"/><g fill="#187a44"><rect x="52" y="116" width="22" height="34" rx="4"/><rect x="84" y="104" width="22" height="46" rx="4"/><rect x="180" y="110" width="22" height="40" rx="4"/><rect x="212" y="120" width="22" height="30" rx="4"/></g><g fill="#ff6a21"><rect x="116" y="70" width="22" height="80" rx="4"/><rect x="148" y="64" width="22" height="86" rx="4"/></g></svg></figure>
+            <p class="m-text-4 frame__time">Every evening after that</p>
+            <h3 class="m-text-3">All four get tomorrow's plan</h3>
+            <p class="m-text frame__text">No sensor left behind. Only the free forecast is needed.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- streets -->
+<section id="streets" data-8b-section="neighbourhoods">
+  <div class="wrap">
+    <div class="streets__head">
+      <h2 class="m-text-2">Tested against real heat in 46 places</h2>
+      <p class="m-text-7">We hid the 2026 hot season from the model, then compared its forecasts with weather stations. Ours came closer at 29 of the 46. Tap a place to see its heat tomorrow.</p>
+    </div>
+    <p class="m-text-4 streets__key"><span><i class="k1"></i>Ours was closer, and by how much</span><span><i class="k0"></i>The public forecast was as good or better</span></p>
+    <ul class="streets__names" id="cities" data-8b-items></ul>
+    <p class="m-text streets__foot">These are weather stations, not kitchens. A real workplace is the next test. <a class="m-link" href="#evidence">See all the proof</a></p>
+  </div>
+</section>
+
+<!-- faq -->
+<section id="faq" data-8b-section="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <h2 class="m-text-2">Fair questions</h2>
+      <p class="m-text-7">The ones we would ask if we were judging this.</p>
+    </div>
+    <div class="faq__list" data-8b-items>
+      <details class="faq__item">
+        <summary><h3 class="m-text-3">Is it real yet?</h3><span class="faq__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></summary>
+        <p class="m-text faq__answer">The forecast, the shift plan, the worker board and the chat demo work today. The sensor is designed but not built, and no workplace has been measured yet. That comes next.</p>
+      </details>
+      <details class="faq__item">
+        <summary><h3 class="m-text-3">Why not just use a weather app?</h3><span class="faq__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></summary>
+        <p class="m-text faq__answer">A weather app gives the heat for a whole city, outdoors in the shade. It knows nothing about a stove or a tin roof. In our example kitchen the city forecast is more than 2 °C too low at 1 PM, just when it matters.</p>
+      </details>
+      <details class="faq__item">
+        <summary><h3 class="m-text-3">How good is the forecast?</h3><span class="faq__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></summary>
+        <p class="m-text faq__answer">At 46 Indian weather stations it was 14 to 15% closer than the public forecast. It caught the same share of danger days, 70%, with fewer false alarms: 21% against 30%. It does not win everywhere, and the proof page shows where it loses.</p>
+      </details>
+      <details class="faq__item">
+        <summary><h3 class="m-text-3">What does it cost?</h3><span class="faq__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></summary>
+        <p class="m-text faq__answer">About ₹2,760 in parts for one sensor, from shop prices. If it spends four weeks in each of four places, that is around ₹690 a place. Labour, travel and testing are extra, and we have not built one yet.</p>
+      </details>
+      <details class="faq__item">
+        <summary><h3 class="m-text-3">Could a phone do the job?</h3><span class="faq__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></summary>
+        <p class="m-text faq__answer">Half of it. Most phones cannot measure air temperature, damp or heat from a stove, and they warm themselves up. But a phone is the best way to get the plan, hear it read aloud and answer it.</p>
+      </details>
+      <details class="faq__item">
+        <summary><h3 class="m-text-3">What if resting costs workers their pay?</h3><span class="faq__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></summary>
+        <p class="m-text faq__answer">The plan first moves heavy work to cooler hours, so the same work still gets done. It also asks the employer to count the rest breaks as paid time. We will ask workers about this in our first tests.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- contact -->
+<section id="contact" data-8b-section="contact">
+  <div class="wrap">
+    <h2 class="m-text-2 contact__title">How hot is tomorrow?</h2>
+    <p class="m-text-7 contact__lead">Pick a city and see its real forecast as a work plan, hour by hour.</p>
+    <div class="contact__sky" data-8b-items data-8b-fixed="5">
+      <figure class="m-tab contact__card"><img loading="lazy" src="https://images.unsplash.com/photo-1521401415461-83e7162b8e64?auto=format&amp;fit=crop&amp;w=360&amp;q=55" alt="An elderly tailor at a sewing machine" style="object-position:50% 30%"></figure>
+      <figure class="m-tab-2 contact__card"><img loading="lazy" src="https://images.unsplash.com/photo-1765015981416-22180f61400a?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A young man ironing white linen" style="object-position:60% 50%"></figure>
+      <figure class="m-tab-3 contact__card"><img loading="lazy" src="https://images.unsplash.com/photo-1763952180307-f018f9c41453?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A cook pressing flatbread on a wide griddle" style="object-position:50% 45%"></figure>
+      <figure class="m-tab contact__card"><img loading="lazy" src="https://images.unsplash.com/photo-1771694583810-db9568dc9b8d?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A cook tossing noodles over a high flame" style="object-position:42% 50%"></figure>
+      <figure class="m-tab-2 contact__card"><img loading="lazy" src="https://images.unsplash.com/photo-1621334721541-370a13974de8?auto=format&amp;fit=crop&amp;w=420&amp;q=55" alt="A street cook frying jalebi" style="object-position:60% 50%"></figure>
+    </div>
+    <div class="contact__grid">
+      <div class="contact__form">
+        <label class="m-field contact__wide"><span class="m-field__label">City</span><select class="m-field__input" id="cityGo"></select></label>
+        <button class="m-btn contact__wide" type="button" id="goCity"><span class="m-btn__label">Show tomorrow's heat</span><svg class="m-btn__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></button>
+        <p class="m-text-4 contact__wide fine">Live forecast from Open-Meteo, for outdoor shade. A sensor has to visit before Simmmer can speak for a kitchen.</p>
+      </div>
+      <dl class="contact__details">
+        <div><dt class="m-text-4">Working today</dt><dd class="m-text">Live plan for 46 cities, worker board and voice note, WhatsApp chat demo, and a forecast tested on one full hot season.</dd></div>
+        <div><dt class="m-text-4">Next, before February 2027</dt><dd class="m-text">Build the first sensor. Hang it in one real workplace. Watch workers and supervisors use the board, and fix what confuses them.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</section>
+
+<section class="pg" id="v-plan" hidden>
   <div class="band stage">
     <div class="pick"><div class="seg" role="group" aria-label="What to show"><button data-src="demo">Example kitchen</button><button data-src="live">My city, live</button></div>
       <div id="cityBox" hidden><label for="city">City</label><select id="city"></select></div><p id="liveMsg" class="msg" role="status"></p></div>
@@ -155,8 +405,8 @@
       <p class="tag" id="srcTag"></p>
     </div>
     <div id="days" class="days" role="group" aria-label="Day to plan"></div>
-    <div id="bars" class="bars" role="img"></div>
-    <div class="key"><span><i class="s0"></i>Normal, under 31</span><span><i class="s1"></i>Caution, 31 to 32</span><span><i class="s2"></i>High heat, 32 or more</span><span><i class="pub"></i>City forecast alone</span><span>Numbers are the heat score in °C</span></div>
+    <div class="barcard"><div id="bars" class="bars" role="img"></div>
+    <div class="key"><span><i class="s0"></i>Normal, under 31</span><span><i class="s1"></i>Caution, 31 to 32</span><span><i class="s2"></i>High heat, 32 or more</span><span><i class="pub"></i>City forecast alone</span><span>Numbers are the heat score in °C</span></div></div>
   </div>
   <div class="band cols">
     <div>
@@ -195,7 +445,7 @@
   </div>
 </section>
 
-<section id="v-board" hidden>
+<section class="pg" id="v-board" hidden>
   <div class="band boardwrap">
     <div class="boardctl"><h1>Board for the workplace</h1>
       <p>Hang it where the work happens. It works without reading.</p>
@@ -208,10 +458,10 @@
   </div>
 </section>
 
-<section id="v-replay" hidden>
+<section class="pg" id="v-replay" hidden>
   <div class="band">
     <p><a href="#evidence">Back to the proof</a></p><h1>Check any city yourself</h1>
-    <p class="lead">Pick a city and compare what each forecast said with the heat that was measured. The closer to the grey line, the better.</p>
+    <p class="lead">Pick a city and compare what each forecast said with the heat that was measured. The closer to the black line, the better.</p>
     <div class="row filt"><div><label for="stn">Weather station</label><select id="stn"></select></div><div><label for="lead">Forecast made</label><select id="lead"><option value="1">1 day ahead</option><option value="2" selected>2 days ahead</option><option value="3">3 days ahead</option><option value="4">4 days ahead</option><option value="5">5 days ahead</option></select></div></div>
     <div id="rstats" class="stats"></div>
     <div class="key ink"><span><i class="ln" style="background:var(--obs)"></i>Measured</span><span><i class="ln" style="background:var(--blue)"></i>Public forecast</span><span><i class="ln" style="background:var(--or)"></i>Corrected</span><span><i class="ln dash"></i>Danger line, 41 °C</span></div>
@@ -220,9 +470,9 @@
   </div>
 </section>
 
-<section id="v-evidence" hidden><div class="band" id="evid"></div></section>
+<section class="pg" id="v-evidence" hidden><div class="band" id="evid"></div></section>
 
-<section id="v-testing" hidden>
+<section class="pg" id="v-testing" hidden>
   <div class="band cols">
     <form id="tform" class="panel">
       <h1>Record a user test</h1>
@@ -245,6 +495,21 @@
   </div>
 </section>
 </main>
-<footer class="band foot"><p><a href="#testing">For the team: record a user test</a></p><p>Prototype by team SunriseCollector for the Global Sustainability Challenge 2026–27, built with significant AI assistance. The sensor is not built and no workplace has been measured yet. The heat score is an estimate for planning, not medical or legal advice.</p></footer>
-<script src="heat.js"></script><script src="data/demo.js"></script><script src="data/evidence.js"></script><script src="data/stations.js"></script><script src="words.js"></script><script src="home.js"></script><script src="app.js"></script>
+
+<footer id="footer" data-8b-section="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__pitch-wrap"><p class="m-text-7 footer__pitch">Simmmer is made for people who work next to heat, and for the person who sets their hours.</p></div>
+      <div class="footer__col"><h2 class="m-text-4">Try it</h2><ul data-8b-items><li><a class="m-link-2" href="#plan">Tomorrow's plan</a></li><li><a class="m-link-2" href="#board">Worker board</a></li><li><a class="m-link-2" href="whatsapp.html">WhatsApp chat demo</a></li></ul></div>
+      <div class="footer__col"><h2 class="m-text-4">Understand it</h2><ul data-8b-items><li><a class="m-link-2" href="story.html">Watch the story</a></li><li><a class="m-link-2" href="#how">How it works</a></li><li><a class="m-link-2" href="#give">The black ball</a></li></ul></div>
+      <div class="footer__col"><h2 class="m-text-4">Check it</h2><ul data-8b-items><li><a class="m-link-2" href="#evidence">Proof</a></li><li><a class="m-link-2" href="#replay">Any city, last season</a></li><li><a class="m-link-2" href="#testing">Record a user test</a></li></ul></div>
+    </div>
+    <div class="footer__logo"><svg class="pot" viewBox="0 0 202 483" aria-hidden="true"><circle cx="89.5" cy="26" r="26" fill="#8e1b1b"/><circle cx="123.5" cy="105" r="22.5" fill="#d4392b"/><circle cx="89.5" cy="172.5" r="19" fill="#e97a2a"/><circle cx="120" cy="228.5" r="15" fill="#e4b32a"/><circle cx="93.5" cy="277.5" r="11" fill="#3e9149"/><circle class="p" cx="101" cy="382" r="75"/><circle class="q" cx="101" cy="382" r="13"/><path class="l" d="M2.5 480h196" stroke-width="5" stroke-linecap="round"/></svg><svg class="word " viewBox="5 -3 492 80" aria-hidden="true"><path d="M5.8 55.8H18Q18.4 60.3 21.6 63.2Q24.7 66.1 30.4 66.1Q36.3 66.1 39.6 63.2Q42.9 60.4 42.9 55.9Q42.9 52.4 40.9 50.2Q38.8 48 35.8 46.8Q32.7 45.6 27.3 44.2Q20.5 42.4 16.2 40.5Q12 38.7 9 34.8Q6 30.9 6 24.4Q6 18.4 9 13.9Q12 9.4 17.4 7Q22.8 4.6 29.9 4.6Q40 4.6 46.5 9.6Q52.9 14.7 53.6 23.5H41Q40.7 19.7 37.4 17Q34.1 14.3 28.7 14.3Q23.8 14.3 20.7 16.8Q17.6 19.3 17.6 24Q17.6 27.2 19.6 29.2Q21.5 31.3 24.5 32.5Q27.5 33.7 32.7 35.1Q39.6 37 44 38.9Q48.3 40.8 51.4 44.8Q54.4 48.7 54.4 55.3Q54.4 60.6 51.6 65.3Q48.7 70 43.2 72.8Q37.8 75.7 30.4 75.7Q23.4 75.7 17.8 73.2Q12.2 70.8 9 66.3Q5.8 61.8 5.8 55.8ZM66.4 5.3Q66.4 2.2 68.5 0.1Q70.6 -2 73.7 -2Q76.7 -2 78.8 0.1Q80.9 2.2 80.9 5.3Q80.9 8.4 78.8 10.5Q76.7 12.6 73.7 12.6Q70.6 12.6 68.5 10.5Q66.4 8.4 66.4 5.3ZM79.3 19.9V75H67.9V19.9ZM183.7 42.5V75H172.4V44.2Q172.4 36.8 168.7 32.8Q165 28.9 158.6 28.9Q152.2 28.9 148.5 32.8Q144.7 36.8 144.7 44.2V75H133.4V44.2Q133.4 36.8 129.7 32.8Q126 28.9 119.6 28.9Q113.2 28.9 109.5 32.8Q105.7 36.8 105.7 44.2V75H94.3V19.9H105.7V26.2Q108.5 22.8 112.8 20.9Q117.1 19 122 19Q128.6 19 133.8 21.8Q139 24.6 141.8 29.9Q144.3 24.9 149.6 21.9Q154.9 19 161 19Q167.5 19 172.7 21.7Q177.8 24.4 180.8 29.7Q183.7 35 183.7 42.5ZM391.5 42.5V75H380.2V44.2Q380.2 36.8 376.5 32.8Q372.8 28.9 366.4 28.9Q360 28.9 356.2 32.8Q352.5 36.8 352.5 44.2V75H341.2V44.2Q341.2 36.8 337.5 32.8Q333.8 28.9 327.4 28.9Q321 28.9 317.2 32.8Q313.5 36.8 313.5 44.2V75H302.1V19.9H313.5V26.2Q316.3 22.8 320.6 20.9Q324.9 19 329.8 19Q336.4 19 341.6 21.8Q346.8 24.6 349.6 29.9Q352.1 24.9 357.4 21.9Q362.7 19 368.8 19Q375.3 19 380.5 21.7Q385.6 24.4 388.6 29.7Q391.5 35 391.5 42.5ZM456.1 51.7H414Q414.5 58.3 418.9 62.3Q423.3 66.3 429.7 66.3Q438.9 66.3 442.7 58.6H455Q452.5 66.2 445.9 71.1Q439.4 75.9 429.7 75.9Q421.8 75.9 415.6 72.3Q409.3 68.8 405.8 62.3Q402.2 55.9 402.2 47.4Q402.2 38.9 405.6 32.5Q409.1 26 415.4 22.5Q421.6 19 429.7 19Q437.5 19 443.6 22.4Q449.7 25.8 453.1 31.9Q456.5 38.1 456.5 46.1Q456.5 49.2 456.1 51.7ZM444.6 42.5Q444.5 36.2 440.1 32.4Q435.7 28.6 429.2 28.6Q423.3 28.6 419.1 32.3Q414.9 36.1 414.1 42.5ZM495.6 19V30.8H492.7Q486 30.8 482.6 34.2Q479.1 37.6 479.1 46V75H467.7V19.9H479.1V27.9Q481.6 23.7 485.8 21.3Q489.9 19 495.6 19Z"/><path class="o" d="M287.6 42.5V75H276.3V44.2Q276.3 36.8 272.6 32.8Q268.9 28.9 262.5 28.9Q256.1 28.9 252.4 32.8Q248.6 36.8 248.6 44.2V75H237.3V44.2Q237.3 36.8 233.6 32.8Q229.9 28.9 223.5 28.9Q217.1 28.9 213.4 32.8Q209.6 36.8 209.6 44.2V75H198.2V19.9H209.6V26.2Q212.4 22.8 216.7 20.9Q221 19 225.9 19Q232.5 19 237.7 21.8Q242.9 24.6 245.7 29.9Q248.2 24.9 253.5 21.9Q258.8 19 264.9 19Q271.4 19 276.6 21.7Q281.7 24.4 284.7 29.7Q287.6 35 287.6 42.5Z"/></svg></div>
+    <div class="footer__legal m-text-4">
+      <p>Team SunriseCollector, Global Sustainability Challenge 2026–27. Built with significant AI assistance. The heat score is an estimate for planning, not medical or legal advice.</p>
+      <p><a href="photos.html">Photo credits</a> · Design: <a href="https://8b.com/" data-8b-credit>8B</a></p>
+    </div>
+  </div>
+</footer>
+<script src="heat.js"></script><script src="data/demo.js"></script><script src="data/evidence.js"></script><script src="data/stations.js"></script><script src="words.js"></script><script src="home.js"></script><script src="app.js"></script><script src="theme.js"></script>
 </body></html>
