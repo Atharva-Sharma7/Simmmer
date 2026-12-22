@@ -31,11 +31,11 @@ const readings = (r, ft, ftd, v) => ({ h: r.h, d: { ta: r.ta - ft, td: r.td - ft
 const state = Object.assign({ src: 'demo', today: 37, weeks: 3, site: 'Kitchen, stove line', from: 6, to: 23, work: 349, heavy: 3, air: 0.3, accl: true, lang: 'gu', lat: 23.03, lon: 72.58 }, store.get('set', {}));
 const S = state; S.src = 'demo'; let live = null, day = 0, cur = null;
 
+const fit = (from, to, v) => { const rows = []; for (let i = from * 24; i < to * 24; i++) { const r = simulatedLogger(i), [ft, ftd] = D.f[1]; if (r && ft[i] != null && ftd[i] != null) rows.push(readings(r, ft[i], ftd[i], v)); } return H.learnSite(rows); };
 function model(S = state) {
   const v = S.air, days = [];
   if (S.src === 'demo') {
-    const fit = (from, to) => { const rows = []; for (let i = from * 24; i < to * 24; i++) { const r = simulatedLogger(i), [ft, ftd] = D.f[1]; if (r && ft[i] != null && ftd[i] != null) rows.push(readings(r, ft[i], ftd[i], v)); } return H.learnSite(rows); };
-    const site = fit(S.today + 1 - 7 * S.weeks, S.today + 1);
+    const site = fit(S.today + 1 - 7 * S.weeks, S.today + 1, v);
     for (let L = 1; L <= 5; L++) {
       const [ft, ftd] = D.f[L], hrs = [];
       for (let h = 0; h < 24; h++) {
@@ -276,6 +276,6 @@ $('t-copy').addEventListener('click', () => copy([['date', ...F].join(','), ...t
 for (const id of ['ctl', 'tform']) $(id).addEventListener('submit', e => e.preventDefault());
 window.speechSynthesis?.getVoices();
 drawPlan(); drawEvidence(); drawTests(); 
-window.SimmmerHome({ H, $, esc, model, boardHtml, planFor: H.shiftPlan, ST, showCity });
+window.SimmmerHome({ H, $, esc, model, boardHtml, planFor: H.shiftPlan, ST, showCity, clock, span, list, kitchen: () => fit(17, 38, 0.3) });
 window.addEventListener('hashchange', route); route();
 }
