@@ -10,7 +10,7 @@
     [3, 'story', 'One business'], [3, 'logger', 'The logger'], [3, 'ball', 'The black ball'], [3, 'shield', 'The shield'], [3, 'box', 'The box'], [3, 'score', 'One score'], [3, 'learn', 'What it learns'], [3, 'whatsapp', 'The message'], [3, 'team', 'The team'], [3, 'flow', 'The flowchart'],
     [4, 'two', 'Before and after'], [4, 'money', 'The money'], [4, 'business', 'Other businesses'], [4, 'benefits', 'Who gains'], [4, 'year', 'All year round'],
     [5, 'try', 'Try it'], [6, 'proof', 'Proof'], [7, 'next', "What's next"], [7, 'faq', 'Fair questions'], [7, 'end', 'The end']];
-  const OUT = { score: ['logger.html', 'Watch it work'], try: ['whatsapp.html', 'WhatsApp chat'] };
+  const OUT = { year: ['lab.html', 'Simulator lab'], score: ['logger.html', 'Watch it work'], try: ['phone.html#start', 'Use your phone'] };
   const VIEWS = { plan: [5, 'whatsapp.html', 'WhatsApp chat'], board: [5, 'whatsapp.html', 'WhatsApp chat'], evidence: [6, './#next', "What's next"], replay: [6, './#evidence', 'All the proof'], testing: [7, './#top', 'Start again'] };
   const home = document.getElementById('v-home');
 
