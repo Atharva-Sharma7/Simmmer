@@ -18,6 +18,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
 | Proof | Accuracy, what it does not prove yet, and a check of any station's 2026 season |
 | WhatsApp chat (button on Home) | Demo of the WhatsApp bot on two pretend phones, a manager's and a worker's, in eight languages |
+| Your phone (`phone.html`) | Any phone as a Simmmer device: place and live weather from the phone, a room reading typed in or sent by a Bluetooth sensor, a 30-second movement check, then tomorrow's plan for that room. Readings stay on the phone |
 | User tests (link at the foot of each page) | A log of who tested it, what they said and what changed |
 
 Live site: https://simmmer-nu.vercel.app/
@@ -52,6 +53,7 @@ The site is built on [Spare Hour](https://github.com/8bsite/nonprofit-website-te
 | Live forecast | Works. Checked on the live site against Open-Meteo on 22 December 2026, without a logger file |
 | Kitchen in the example | **Simulated.** Only its weather and forecasts are real |
 | Logger hardware | Not built |
+| Phone page | Calculations tested. Location, movement and Bluetooth tested with simulated signals only, **not yet with a real phone or sensor**. The phone never measures the room itself |
 | Workplace pilot and user tests | Not started |
 | WhatsApp bot | Tested with made-up WhatsApp requests. **Not connected to WhatsApp yet**, no real message sent |
 | All wording except English | Drafted by AI. Needs a native reader for each language |
