@@ -13,6 +13,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 | Page | What it does |
 |---|---|
 | Home | The problem, how it works, what the black ball does, the proof on a map, cost and reach, and what is still to do. The kitchen drawing and its day are examples |
+| Story (button on Home) | The whole project in 14 short animated scenes, in words a child can follow. Reads itself aloud, and opens without internet after the first visit |
 | Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
 | Proof | Accuracy, what it does not prove yet, and a check of any station's 2026 season |
@@ -59,7 +60,7 @@ With no logger data the app will not show a board, because an outdoor forecast c
 ## Check the work
 
 ```
-node --test tests/heat.test.js tests/bot.test.js
+node --test tests/heat.test.js tests/bot.test.js tests/story.test.js
 python research/recheck_46_stations.py <folder with pred_test.parquet and daily_test.parquet>
 ```
 

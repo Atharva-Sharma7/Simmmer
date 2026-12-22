@@ -106,7 +106,7 @@ function sumUp(i) {
   say('o-add', i ? `${shape(2)}<b>High heat from 12 to 2 PM.</b> The city forecast on its own would have missed it.` : 'This is the city forecast for tomorrow. It never reaches the red line, so it looks fine.');
   if (sum < 1) { add = i; glide(sum, 1, t => chart(21, t)); } else if (add !== i) glide(add, i, a => { add = a; chart(21, 1); }, 1200);
 }
-function answer(i) { press('yes', i); flag('replied', i >= 0); $('yn').textContent = i ? 'NO' : 'YES'; say('o-yes', i < 0 ? '' : i ? 'Good to know. A plan only helps if the kitchen can really follow it.' : 'Great. The plan goes up on the kitchen wall for everyone.'); }
+function answer(i) { press('yes', i); flag('replied', i >= 0); flag('yes', i === 0); $('yn').textContent = i ? 'NO' : 'YES'; say('o-yes', i < 0 ? '' : i ? 'That’s useful to know. So it asks for the two things that matter most: a cool place to rest, and water close by.' : 'Great. Now the whole team gets it too, each in their own language.'); }
 function hour(h) {
   $('i-day').value = h; $('v-day').textContent = clock(h); $('i-day').setAttribute('aria-valuetext', clock(h));
   const w = TOMORROW.kitchen[h - 6], lv = Heat.momBand(w).level, heavy = [6, 7, 22].includes(h), rush = Math.max(Math.exp(-(((h - 12.5) / 1.9) ** 2)), Math.exp(-(((h - 20) / 1.6) ** 2)));
@@ -170,7 +170,7 @@ const S = [
   { cam: [3980, 214, 1120, 816], clear: 1, start: () => tests(0), demo: [() => tests(0), () => tests(1), () => tests(2)] },
   { cam: [1080, 440, 860, 590], on: ['k0', 'b1'], sun: [950, 580], needsHeat: 1, start: turn, demo: [() => { Object.assign(mine, { fires: 3, damp: 2, fan: 0 }); turn(); }, () => { Object.assign(mine, { fires: 1, damp: 0, fan: 1 }); turn(); }] },
   { cam: [1000, 330, 2800, 700], tall: wide, on: ['b1', 'p1', 'p2', 'p3'], fire: 2 }];
-const secs = [...document.querySelectorAll('#says section')], ALL = ['k0', 'k1', 'k2', 'k3', 'b1', 'p1', 'p2', 'p3', 'air', 'damp', 'glow', 'fan', 'replied'];
+const secs = [...document.querySelectorAll('#says section')], ALL = ['k0', 'k1', 'k2', 'k3', 'b1', 'p1', 'p2', 'p3', 'air', 'damp', 'glow', 'fan', 'replied', 'yes'];
 let at = 0;
 function go(i, first) {
   at = Math.max(0, Math.min(S.length - 1, i)); const s = S[at], id = secs[at].id;
@@ -232,5 +232,7 @@ const find = () => Math.max(0, secs.findIndex(s => '#' + s.id === location.hash)
 addEventListener('hashchange', hand(() => { if (find() !== at) go(find()); }));
 stage.classList.add('ready'); go(find(), true);
 // The lettering comes last, so a slow connection shows a working story first.
-new FontFace('Anek Latin', 'url(story.woff2)', { weight: '500 700' }).load().then(f => document.fonts.add(f)).catch(() => {});
+new FontFace('Anek Latin', `url(${document.body.dataset.font})`, { weight: '500 700' }).load().then(f => document.fonts.add(f)).catch(() => {});
+// After this visit the story opens from this device, even with no internet.
+addEventListener('load', () => navigator.serviceWorker?.register('story-sw.js', { scope: 'story.html' }).catch(() => {}));
 }
