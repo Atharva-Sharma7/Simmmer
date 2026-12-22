@@ -183,17 +183,18 @@
 <section id="whatsapp">
   <div class="wrap wa">
     <div class="wa__say">
+      <img class="wa__logo" src="whatsapp-logo-white.svg" width="44" height="44" alt="WhatsApp" loading="lazy">
       <h2 class="m-text-2">8 PM. One WhatsApp message.</h2>
       <p class="m-text-7">No app to install and no chart to read. Kiran gets tomorrow's plan on WhatsApp. One tap sends it to the whole team, each in their own language.</p>
       <p class="wa__do"><b>You are Kiran.</b> Answer the message.</p>
       <div class="wa__lang"><label>Kiran reads <select id="langBoss"></select></label><label>The team reads <select id="langTeam"></select></label></div>
       <p class="wa__done" id="chatDone" hidden><b>That's it.</b> Sixty people know tomorrow's plan before they sleep. <button type="button" id="chatAgain">Play it again</button></p>
       <p class="wa-link"><a class="m-btn" href="whatsapp.html"><span class="m-btn__label">Open the full chat</span><svg class="m-btn__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
-      <p class="m-text-4">A demo in your browser, answered by our real bot code. No real WhatsApp messages are sent yet. Translations still need a check by native readers.</p>
+      <p class="m-text-4">A demo in your browser, answered by our real bot code. It sends no WhatsApp messages. Not connected with WhatsApp or Meta. Translations still need a check by native readers.</p>
     </div>
     <div class="wa__phones">
-      <div class="fone"><p class="fone__top"><b>Simmmer</b><span>Kiran's phone</span></p><div class="fone__log" id="chatBoss" aria-live="polite"></div></div>
-      <div class="fone fone--2" id="teamPhone"><p class="fone__top"><b>Simmmer</b><span>A worker's phone</span></p><div class="fone__log" id="chatTeam" aria-live="polite"></div></div>
+      <div class="fone" id="chatBoss"></div>
+      <div class="fone fone--2" id="teamPhone"><div id="chatTeam"></div></div>
     </div>
   </div>
 </section>
