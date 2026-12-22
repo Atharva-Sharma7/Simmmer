@@ -42,12 +42,12 @@ test('the test results in the story match the evidence', () => {
 
 test('the page stays small and keeps to the site’s security rules', () => {
   const zlib = require('node:zlib'), size = b => zlib.brotliCompressSync(b).length;
-  const total = [html, story, app('heat.js'), app('story-sw.js')].reduce((sum, text) => sum + size(Buffer.from(text)), fs.statSync(path.join(__dirname, '..', 'app', 'story.woff2')).size);
+  const total = [html, story, app('heat.js'), app('offline.js')].reduce((sum, text) => sum + size(Buffer.from(text)), fs.statSync(path.join(__dirname, '..', 'app', 'story.woff2')).size);
   assert.ok(total < 50 * 1024, `${total} bytes`);
   assert.ok(!/<script(?![^>]*src=)/.test(html)); assert.ok(!/ on[a-z]+=/.test(html));
 });
 
 test('browsers that saved the story will fetch changed files', () => {
-  assert.equal(html, require('./stamp_story.js')(html), 'Run: node tests/stamp_story.js');
+  assert.equal(html, require('./stamp.js')(html), 'Run: node tests/stamp.js');
   for (const file of ['story.js', 'heat.js', 'story.woff2']) assert.match(html, new RegExp(`"${file}\\?v=[0-9a-f]{8}"`));
 });
