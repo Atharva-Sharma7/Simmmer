@@ -61,7 +61,7 @@ window.SimmmerHome = function ({ H, $, esc, model, boardHtml, ST, showCity, cloc
   const SIX = ['Delhi', 'Amritsar', 'Ahmedabad', 'Kolkata', 'Mumbai', 'Chennai'].map(n => ST.find(s => s.name.startsWith(n))).filter(Boolean);
   async function india() {
     try {
-      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${SIX.map(s => s.lat).join()}&longitude=${SIX.map(s => s.lon).join()}&hourly=${Season.HOURLY}&forecast_days=3&timezone=auto`);
+      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${SIX.map(s => s.lat).join()}&longitude=${SIX.map(s => s.lon).join()}&hourly=${Season.HOURLY}&forecast_days=4&timezone=auto`);
       if (!r.ok) throw new Error('status ' + r.status);
       const all = await r.json(); let busy = 0;
       $('indiaRows').innerHTML = SIX.map((s, i) => {
@@ -78,7 +78,7 @@ window.SimmmerHome = function ({ H, $, esc, model, boardHtml, ST, showCity, cloc
   async function load() {
     const me = ++ask, c = ST.find(x => x.id === $('cityGo').value); $('liveAt').textContent = 'Loading the forecast'; $('live').classList.add('busy');
     try {
-      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&hourly=${Season.HOURLY}&forecast_days=3&timezone=auto`);
+      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&hourly=${Season.HOURLY}&forecast_days=4&timezone=auto`);
       if (!r.ok) throw new Error('status ' + r.status);
       const j = await r.json(); if (me !== ask) return;
       const now = new Date(Date.now() + j.utc_offset_seconds * 1000).toISOString(), next = tomorrow(j);

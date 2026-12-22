@@ -145,7 +145,7 @@ h1,h2,h3{text-wrap:balance}
 
 .scene{height:520vh;height:520svh;position:relative}.scene--one{height:100vh;height:100svh}.scene--one .scene__pin{position:relative}
 .scene__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--color-3);transition:background-color .9s}
-.scene--one[data-level="2"] .scene__pin{background:var(--color-6)}.scene[data-at="1"] .scene__pin{background:var(--color-6)}.scene[data-at="2"] .scene__pin{background:var(--color-9)}.scene[data-at="3"] .scene__pin{background:#e9e2d8}
+.scene--one[data-level="2"] .scene__pin{background:#f9ad3d}.scene[data-at="1"] .scene__pin{background:var(--color-6)}.scene[data-at="2"] .scene__pin{background:var(--color-9)}.scene[data-at="3"] .scene__pin{background:#e9e2d8}
 .scene__in{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;padding-block:84px 56px;gap:clamp(12px,2vw,32px)}
 .scene__text{display:grid;align-items:center}.scene__step{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .5s,visibility 0s .35s}
 .scene__step.on{visibility:visible;opacity:1;transform:none;transition:opacity .5s .25s,transform .6s .25s,visibility 0s .25s}
