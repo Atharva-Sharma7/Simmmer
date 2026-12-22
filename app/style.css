@@ -56,6 +56,20 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 .hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:4px 12px;align-items:center;font-size:.94rem;margin-bottom:8px}.hb i{display:block;height:18px;border-radius:0 4px 4px 0}.hb em{font-style:normal;font-weight:600;text-align:right}
 .foot{background:var(--night);color:#e9dad0;font-size:.92rem}.foot p{margin:0;max-width:95ch}
 .test{border-top:1px solid var(--line);padding:14px 0}.test blockquote{margin:6px 0;font-size:1.08rem}.test p{margin:0 0 4px}.test button{min-height:44px;padding:6px 14px}
+.big{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.015em;margin-bottom:.8em}h3{font-size:1.12rem;margin:0 0 .4em;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(28px,5vw,72px)}.hero p{font-size:1.15rem;color:#f1e4da;max-width:44ch}.hero .row{margin:26px 0 18px}.hero .status{font-size:.95rem;color:#d9c4bd;margin:0}
+.scene{width:100%;height:auto;display:block}.scene .lab text{fill:#faf3e8;font-size:18px;font-weight:500}.steam path{stroke-dasharray:14 10;animation:rise 2.4s linear infinite}@keyframes rise{to{stroke-dashoffset:-24}}
+#how:focus{outline:none}.how{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,56px)}.how li{counter-increment:n}.how b{display:flex;gap:12px;align-items:center;font-size:1.3rem;margin-bottom:8px}.how b::before{content:counter(n);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#120b10;color:#fff;font-size:1.05rem;box-shadow:0 0 0 2px var(--or)}
+.ballband{background:light-dark(#f6dcc0,#2a1a24);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ball{text-align:center}.ball p{margin:14px auto 0}.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.gauges svg{display:block;width:min(150px,80%);margin:auto}.gauges b{display:block;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.2;font-variant-numeric:tabular-nums}
+.halo{fill:#f07a28;opacity:0;transition:opacity .5s}.on .halo{opacity:.75}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}.who ul{margin:0;padding-left:1.2em}.who li{margin-bottom:.5em}.bubble{background:light-dark(#dff3d5,#1f3b2a);border-radius:4px 16px 16px 16px;padding:14px 18px;max-width:42ch;margin:0}.where-we-are{padding-top:0}
+.pick{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:26px}.pick .msg{margin:0;min-height:0}.seg{display:flex;border:1px solid #cbb0a6;border-radius:12px;padding:3px}.seg button{border:0;border-radius:9px}.seg button[aria-pressed=true]{background:var(--cream);color:var(--night);font-weight:600}#cityBox{display:flex;gap:10px;align-items:center}#cityBox label{margin:0}#cityBox select{background:#2a1a24;color:var(--cream);width:auto;max-width:210px;border-color:#cbb0a6}
+.days small{display:flex;gap:6px;align-items:center;margin-top:2px}.days .shape{width:.8em;height:.8em}
+summary{cursor:pointer;font-weight:600;padding:15px 0;min-height:44px}details{border-top:1px solid var(--line)}.folds details:last-child{border-bottom:1px solid var(--line)}details[open]{padding-bottom:20px}
+.foot p+p{margin-top:10px}.foot a{color:#ffb37a}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none}.halo{transition:none}}
+@media(max-width:860px){.hero,.ballband,.who,.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.cols,#v-testing .cols,.boardwrap,.evg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.bar .f{font-size:0}.bar:nth-child(even) .x{visibility:hidden}.top{padding-block:8px}nav{flex-wrap:nowrap;width:100%;justify-content:space-between}nav a{padding:10px 7px;font-size:.88rem}}
+@media(max-width:620px){.bar .f{font-size:0}.bar:nth-child(even) .x{visibility:hidden}.top{padding-block:8px}nav{flex-wrap:nowrap;width:100%;justify-content:space-between}nav a{padding:10px 9px;font-size:.92rem}.scene .lab text{font-size:22px}}
 @media print{@page{margin:10mm}.top,.foot,.boardctl{display:none!important}.boardwrap{display:block;padding:0}.board,.board *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

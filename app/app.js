@@ -50,6 +50,7 @@ function model() {
   for (const d of live.days) days.push({ date: d.date, hrs: d.hrs.map(x => ({ h: x.h, w: H.siteWbgt(x.t, x.td, x.h, site, v), pub: H.wbgtIndoor(x.t, Math.min(x.td, x.t), x.t, v), seen: NaN })) });
   return { days, learned: site.n > 0, n: site.n };
 }
+const place = () => S.src === 'live' && !(live?.pairs.length) ? `${live?.name || 'Your city'}, outdoors in the shade` : S.site;
 const shift = hrs => hrs.filter(x => x.h >= S.from && x.h < S.to);
 const hot = p => p.level === 2 ? p.highSpans : p.level === 1 ? p.cautionSpans : [];
 
@@ -63,45 +64,47 @@ function steps(p) {
   out.push(['clock', `Do the ${S.heavy} heaviest hours ${list(p.heavySpans.map(span))}`, 'These are the coolest hours of this shift. Move the work, keep the pay.']);
   if (p.level === 2) out.push(['rest', `Rest ${p.rest} minutes every hour, ${list(p.highSpans.map(span))}`, 'Take the breaks away from the stove or out of the sun. Count them as paid time.']);
   else if (p.level === 1) out.push(['rest', `Allow extra rest ${list(p.cautionSpans.map(span))}`, 'Let people step away from the heat when they need to.']);
-  else if (!cur.learned) out.push(['rest', 'Do not treat this as an all-clear', 'Outdoor shade stays under the caution level, but stoves, ovens and tin roofs can add several degrees.']);
+  else if (!cur.learned) out.push(['rest', 'Do not treat this as an all-clear', 'Outdoor shade stays under the caution level, but stoves, ovens and tin roofs add heat.']);
   else out.push(['rest', 'Normal breaks are enough', 'No hour of this shift reaches the caution level.']);
   out.push(['water', p.level ? 'Cool water within reach, about 300 ml each hour' : 'Keep drinking water within reach', p.level ? 'Someone who is dizzy, confused or stops sweating needs to stop work and get help at once.' : 'Check again tomorrow evening.']);
   return out;
 }
 function drawPlan() {
-  const m = model(); cur = null; $('demoCtl').hidden = S.src !== 'demo'; $('liveCtl').hidden = S.src !== 'live';
+  const m = model(); cur = null; $('demoCtl').hidden = S.src !== 'demo'; $('liveCtl').hidden = $('cityBox').hidden = $('liveMsg').hidden = S.src !== 'live';
+  document.querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', b.dataset.src === S.src));
   $('todayOut').textContent = fmt(dayOf(D.start.slice(0, 10), +S.today), { day: 'numeric', month: 'long', year: 'numeric' });
   $('weeksOut').textContent = S.weeks == 0 ? 'no time yet' : S.weeks == 1 ? '1 week' : S.weeks + ' weeks';
-  $('srcTag').textContent = S.src === 'demo' ? 'Simulated kitchen. The weather and forecasts are real, Ahmedabad 2026.' : 'Live forecast from Open-Meteo.';
+  $('srcTag').textContent = S.src === 'demo' ? 'Example. Real Ahmedabad weather, made-up kitchen.' : 'Live forecast from Open-Meteo.';
   if (!m || !m.days.length) {
-    $('where').textContent = S.site; $('headline').textContent = 'Get the forecast to see the plan'; $('subline').textContent = 'Enter where the workplace is, add a logger file if you have one, then choose Get the forecast.';
-    for (const id of ['days', 'bars', 'steps', 'check']) $(id).innerHTML = ''; $('strict').textContent = ''; $('copyPlan').disabled = true; return;
+    $('where').textContent = ''; $('headline').textContent = 'Pick your city to see its heat'; $('subline').textContent = '';
+    for (const id of ['days', 'bars', 'steps', 'check']) $(id).innerHTML = ''; $('strict').textContent = $('us').textContent = ''; $('copyPlan').disabled = true; return;
   }
   day = Math.min(day, m.days.length - 1);
-  $('days').innerHTML = m.days.map((d, i) => { const p = H.shiftPlan(shift(d.hrs), S.heavy); return `<button data-i="${i}" aria-pressed="${i === day}">${fmt(d.date, { weekday: 'short', day: 'numeric', month: 'short' })}<small>${p ? 'Peak ' + p.peak.w.toFixed(1) + ' °C' : 'No data'}</small></button>`; }).join('');
+  $('days').innerHTML = m.days.map((d, i) => { const p = H.shiftPlan(shift(d.hrs), S.heavy); return `<button data-i="${i}" aria-pressed="${i === day}">${fmt(d.date, { weekday: 'short', day: 'numeric', month: 'short' })}<small>${p ? `<i class="shape s${p.level}"></i>${m.learned || p.level ? ['Normal', 'Caution', 'High heat'][p.level] : 'Outdoors only'}` : 'No data'}</small></button>`; }).join('');
   const d = m.days[day], hrs = shift(d.hrs), p = H.shiftPlan(hrs, S.heavy);
-  $('where').textContent = `${S.site}, ${fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}`;
+  $('where').textContent = `${place()}, ${fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}`;
   $('copyPlan').disabled = !p;
-  if (!p) { $('headline').textContent = 'No forecast for this day'; $('subline').textContent = 'Pick another day.'; for (const id of ['bars', 'steps', 'check']) $(id).innerHTML = ''; $('strict').textContent = ''; return; }
+  if (!p) { $('headline').textContent = 'No forecast for this day'; $('subline').textContent = 'Pick another day.'; for (const id of ['bars', 'steps', 'check']) $(id).innerHTML = ''; $('strict').textContent = $('us').textContent = ''; return; }
   const hs = hot(p); cur = { p, d, learned: m.learned };
-  $('headline').textContent = p.level === 0 ? (m.learned ? 'Normal heat all shift' : 'Indoor heat unknown until a logger visits') : `${p.level === 2 ? 'High heat' : 'Caution'} ${list(hs.map(span))}`;
-  const pubPeak = Math.max(...hrs.map(x => x.pub).filter(Number.isFinite));
-  $('subline').textContent = m.learned ? `The hottest hour starts at ${clock(p.peak.h)}, about ${p.peak.w.toFixed(1)} °C WBGT. The public forecast alone would have said ${pubPeak.toFixed(1)}.` : `About ${p.peak.w.toFixed(1)} °C WBGT at ${clock(p.peak.h)}, from the public forecast alone. Indoor heat from stoves or roofs is missing until a logger has been here, so the real heat may be higher.`;
+  $('headline').textContent = p.level === 0 ? (m.learned ? 'Normal heat all shift' : 'Outdoor heat only, for now') : `${p.level === 2 ? 'High heat' : 'Caution'} ${list(hs.map(span))}`;
+  const miss = p.peak.w - p.peak.pub;
+  $('subline').textContent = m.learned ? `Hottest around ${clock(p.peak.h)}.${miss >= .5 ? ` The city forecast alone would miss ${miss.toFixed(1)} °C of that heat.` : ''}` : 'This is the city forecast. Heat from stoves or a tin roof is missing until a sensor has been there, so it may be hotter where you work.';
   const vals = hrs.flatMap(x => [x.w, x.pub]).filter(Number.isFinite), lo = Math.floor(Math.min(...vals)) - 2, hi = Math.max(34, Math.ceil(Math.max(...vals))) + .3, y = v => Math.max(0, (v - lo) / (hi - lo) * 100);
-  $('bars').innerHTML = hrs.map(x => { const b = Number.isFinite(x.w) ? H.momBand(x.w).level : 0; return `<div class="bar${p.heavy.includes(x.h) ? ' hv' : ''}" title="${clock(x.h)}: ${Number.isFinite(x.w) ? x.w.toFixed(1) + ' °C here, ' + x.pub.toFixed(1) + ' from the public forecast alone' : 'no data'}"><div class="t">${Number.isFinite(x.w) ? `<div class="f l${b}" style="height:${y(x.w)}%">${Math.round(x.w * 10) / 10}</div><div class="p" style="bottom:${y(x.pub)}%"></div>` : ''}</div><div class="x">${(x.h + 11) % 12 + 1}${x.h < 12 ? 'a' : 'p'}</div></div>`; }).join('');
-  $('bars').setAttribute('aria-label', 'Estimated WBGT by hour: ' + hrs.map(x => `${clock(x.h)} ${Number.isFinite(x.w) ? x.w.toFixed(1) : 'no data'}`).join(', '));
+  $('bars').innerHTML = hrs.map(x => { const b = Number.isFinite(x.w) ? H.momBand(x.w).level : 0; return `<div class="bar${p.heavy.includes(x.h) ? ' hv' : ''}" title="${clock(x.h)}: ${Number.isFinite(x.w) ? x.w.toFixed(1) + ' °C here, ' + x.pub.toFixed(1) + ' from the city forecast alone' : 'no data'}"><div class="t">${Number.isFinite(x.w) ? `<div class="f l${b}" style="height:${y(x.w)}%">${Math.round(x.w * 10) / 10}</div><div class="p" style="bottom:${y(x.pub)}%"></div>` : ''}</div><div class="x">${(x.h + 11) % 12 + 1}${x.h < 12 ? 'a' : 'p'}</div></div>`; }).join('');
+  $('bars').setAttribute('aria-label', 'Heat score by hour: ' + hrs.map(x => `${clock(x.h)} ${Number.isFinite(x.w) ? x.w.toFixed(1) : 'no data'}`).join(', '));
   $('steps').innerHTML = steps(p).map(([i, a, b]) => `<li>${ICON[i]}<div><b>${a}</b>${b}</div></li>`).join('');
   const lim = H.nioshLimit(+S.work, S.accl), over = p.hours.filter(x => x.w > lim).length, stop = p.hours.filter(x => H.nioshRest(x.w, +S.work, S.accl) === null).length;
+  $('us').textContent = over ? `A stricter US limit would call for extra care in ${over} of these ${p.hours.length} hours.` : '';
   $('strict').textContent = `The rest rule is Singapore's, written for heavy outdoor work and borrowed here. The stricter US NIOSH limit for this work is ${lim.toFixed(1)} °C. ${over} of ${p.hours.length} hours pass it${stop ? `, and in ${stop} of those even 45 minutes of rest an hour is not enough, so the place itself needs cooling or ventilation` : ''}.`;
   if (S.src === 'demo') {
     const c = m.days.map(x => { const s = shift(x.hrs).filter(z => Number.isFinite(z.seen) && Number.isFinite(z.w)); return s.length ? { d: x.date, f: Math.max(...s.map(z => z.w)), p: Math.max(...s.map(z => z.pub)), o: Math.max(...s.map(z => z.seen)) } : null; }).filter(Boolean);
     const e = k => mean(c.map(x => Math.abs(x[k] - x.o))).toFixed(1);
-    $('check').innerHTML = `<p>Over these ${c.length} days the daily peak was off by ${e('f')} °C on average${S.weeks > 0 ? `, against ${e('p')} °C for the public forecast alone` : ', because no logger has been here'}. The kitchen readings are simulated, so this shows how the check works. It is not a result.</p><table><thead><tr><th>Day</th><th>Simmmer</th><th>Public alone</th><th>Logger, simulated</th></tr></thead><tbody>${c.map(x => `<tr><td>${fmt(x.d, { weekday: 'short', day: 'numeric' })}</td><td>${x.f.toFixed(1)}</td><td>${x.p.toFixed(1)}</td><td>${x.o.toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
-  } else $('check').innerHTML = `<p>${m.learned ? `The plan uses ${m.n} logger hours matched to past forecasts. Keep the logger running and load a new file to compare the next days.` : 'This check starts when you add a logger file.'}</p>`;
+    $('check').innerHTML = `<p>Over these ${c.length} days the daily peak was off by ${e('f')} °C on average${S.weeks > 0 ? `, against ${e('p')} °C for the city forecast alone` : ', because no sensor has been here'}. The kitchen readings are made up, so this shows how the check works. It is not a result.</p><table><thead><tr><th>Day</th><th>Simmmer</th><th>City forecast</th><th>Kitchen, made up</th></tr></thead><tbody>${c.map(x => `<tr><td>${fmt(x.d, { weekday: 'short', day: 'numeric' })}</td><td>${x.f.toFixed(1)}</td><td>${x.p.toFixed(1)}</td><td>${x.o.toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
+  } else $('check').innerHTML = `<p>${m.learned ? `The plan uses ${m.n} sensor hours matched to past forecasts. Keep the sensor running and load a new file to compare the next days.` : 'This check starts when you add a sensor file.'}</p>`;
 }
 function message() {
   const { p, d } = cur;
-  return [`Simmmer heat plan, ${fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}`, S.site, $('headline').textContent, ...steps(p).map(s => '- ' + s[1]), S.src === 'demo' ? '(Example with simulated kitchen readings)' : '(Estimate for planning)', 'Can you do this? Reply YES or NO'].join('\n');
+  return [`Simmmer heat plan, ${fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}`, place(), $('headline').textContent, ...steps(p).map(s => '- ' + s[1]), S.src === 'demo' ? '(Example with made-up kitchen readings)' : '(Estimate for planning)', 'Can you do this? Reply YES or NO'].join('\n');
 }
 async function copy(text, el, done) {
   try { await navigator.clipboard.writeText(text); el.textContent = done; }
@@ -109,7 +112,10 @@ async function copy(text, el, done) {
 }
 
 /* ---------- live forecast ---------- */
+let asked = 0;
 async function loadLive() {
+  const me = ++asked, city = RP.stations.find(x => x.lat === +$('lat').value && x.lon === +$('lon').value);
+  live = null; drawPlan();
   const msg = $('liveMsg'), lat = +$('lat').value, lon = +$('lon').value;
   if (!$('lat').value.trim() || !$('lon').value.trim() || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) { msg.textContent = 'Latitude must be -90 to 90 and longitude -180 to 180.'; return; }
   let log = { rows: [], bad: [] };
@@ -119,7 +125,8 @@ async function loadLive() {
     const v = 'temperature_2m,dew_point_2m,temperature_2m_previous_day1,dew_point_2m_previous_day1';
     const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=${v}&past_days=60&forecast_days=6&timezone=auto`);
     if (!r.ok) throw new Error('status ' + r.status);
-    const j = (await r.json()).hourly, ix = new Map(j.time.map((t, i) => [t.slice(0, 13), i])), acc = new Map();
+    const body = await r.json(); if (me !== asked) return;
+    const j = body.hourly, ix = new Map(j.time.map((t, i) => [t.slice(0, 13), i])), acc = new Map();
     for (const x of log.rows) { const k = `${x.date}T${String(x.h).padStart(2, '0')}`; if (!acc.has(k)) acc.set(k, []); acc.get(k).push(x); }
     const pairs = [];
     for (const [k, a] of acc) {
@@ -128,21 +135,21 @@ async function loadLive() {
     }
     const now = isoOf(new Date()), by = {};
     j.time.forEach((t, i) => { const d = t.slice(0, 10); if (d > now && j.temperature_2m[i] != null && j.dew_point_2m[i] != null) (by[d] ??= []).push({ h: +t.slice(11, 13), t: j.temperature_2m[i], td: j.dew_point_2m[i] }); });
-    live = { pairs, days: Object.entries(by).slice(0, 5).map(([d, hrs]) => ({ date: dayOf(d, 0), hrs })) }; day = 0;
-    msg.textContent = `Forecast loaded. ${pairs.length} logger hours matched${log.bad.length ? `, ${log.bad.length} unreadable, starting at line ${log.bad[0]}` : ''}.`;
+    live = { pairs, name: city?.name || 'Your place', days: Object.entries(by).slice(0, 5).map(([d, hrs]) => ({ date: dayOf(d, 0), hrs })) }; day = 0;
+    msg.textContent = log.rows.length ? `Forecast loaded. ${pairs.length} sensor hours matched${log.bad.length ? `, ${log.bad.length} unreadable, starting at line ${log.bad[0]}` : ''}.` : 'Forecast loaded.';
     drawPlan();
-  } catch (e) { msg.textContent = 'The forecast service could not be reached. A shared preview page blocks it: open the app from its folder on a computer with internet instead.'; }
+  } catch (e) { if (me === asked) msg.textContent = 'The forecast service could not be reached. Check the internet connection, then pick the city again.'; }
 }
 
 /* ---------- board ---------- */
 function drawBoard() {
   $('say').disabled = $('print').disabled = !cur?.learned;
-  if (!cur?.learned) { $('board').innerHTML = '<p style="padding:40px;margin:0;max-width:none">No board yet. A board needs a logger at this workplace first, because an outdoor forecast could tell workers it is safe when it is not.</p>'; $('voice').textContent = ''; return; }
+  if (!cur?.learned) { $('board').innerHTML = '<div style="padding:40px"><p style="max-width:none">No board yet. A sensor needs to visit this workplace first, because an outdoor forecast could tell workers it is safe when it is not.</p><button data-src="demo">Show the example kitchen</button></div>'; $('voice').textContent = ''; return; }
   const { p, d } = cur, w = W[S.lang], hs = hot(p), n = h => (h + 11) % 12 + 1;
   const when = hs.map(([a, b]) => w.when(S.lang === 'en' ? clock(a) : `${w.part(a)} ${n(a)}`, S.lang === 'en' ? clock(b) : `${w.part(b)} ${n(b)}`));
   const [r1, r2] = w.rest(p.rest);
   $('board').lang = S.lang;
-  $('board').innerHTML = `<div class="d"><span>${w.day}</span><span>${fmt(d.date, { day: 'numeric', month: 'long' }, w.date)}</span></div><div class="h l${p.level}"><strong><i class="shape s${p.level}"></i>${hs.length ? hs.map(([a, b]) => `<span style="font:inherit;white-space:nowrap">${n(a)} – ${n(b)}</span>`).join('') : w.lv[0]}</strong>${hs.length ? `<span>${w.lv[p.level]}</span>` : ''}</div><div class="pics"><div>${ICON.rest}<b>${r1}</b><small>${r2}</small></div><div>${ICON.water}<b>${w.water[0]}</b><small>${w.water[1]}</small></div></div>${S.src === 'demo' ? '<p lang="en" style="margin:0;padding:8px;max-width:none;font-size:.9rem;border-top:3px solid #ddd">Example, simulated kitchen</p>' : ''}`;
+  $('board').innerHTML = `<div class="d"><span>${w.day}</span><span>${fmt(d.date, { day: 'numeric', month: 'long' }, w.date)}</span></div><div class="h l${p.level}"><strong><i class="shape s${p.level}"></i>${hs.length ? hs.map(([a, b]) => `<span style="font:inherit;white-space:nowrap">${n(a)} – ${n(b)}</span>`).join('') : w.lv[0]}</strong>${hs.length ? `<span>${w.lv[p.level]}</span>` : ''}</div><div class="pics"><div>${ICON.rest}<b>${r1}</b><small>${r2}</small></div><div>${ICON.water}<b>${w.water[0]}</b><small>${w.water[1]}</small></div></div>${S.src === 'demo' ? '<p lang="en" style="margin:0;padding:8px;max-width:none;font-size:.9rem;border-top:3px solid #ddd">Example, made-up kitchen</p>' : ''}`;
   $('voice').textContent = w.say(S.site, p.rest, p.level, when.join(w.and)); $('voice').lang = S.lang; $('sayMsg').textContent = '';
 }
 function speak() {
@@ -178,15 +185,19 @@ function hover(e) {
 function drawEvidence() {
   const bar = (n, v, max, c, u) => `<div class="hb"><span>${n}</span><i style="width:${v / max * 100}%;background:${c}"></i><em>${u(v)}</em></div>`, deg = v => v.toFixed(2), pc = v => Math.round(v * 100) + '%';
   const L = EV.lead[1], a = EV.inapp, d = EV.danger[1], cuts = EV.cut.map(c => Math.round(c[0]));
-  $('evid').innerHTML = `<h1>On 46 weather stations, the forecast got ${Math.min(...cuts)} to ${Math.max(...cuts)}% closer</h1>
-  <p class="lead">The Phase 1 deck said 18 to 22%, from 27 stations. The team's later run covers all 46 qualifying stations, and these are its numbers, recalculated from the saved predictions. They replace the older ones.</p>
-  <div class="stats"><div><b>46</b>stations, one hot season the model never saw</div><div><b>${EV.better} of 46</b>stations where the corrected forecast was closer, 2 days ahead</div><div><b>5 of 5</b>forecast days where the gain is clear of chance across stations</div></div>
+  $('evid').innerHTML = `<h1>Our forecast came ${Math.min(...cuts)} to ${Math.max(...cuts)}% closer than the public one</h1>
+  <p class="lead">We kept the 2026 hot season hidden while the model learned. Then we compared its forecasts with the heat measured at 46 Indian weather stations, and with the public forecast for the same days.</p>
+  <div class="stats"><div><b>${EV.better} of 46</b>stations where ours was closer, 2 days ahead</div><div><b>${pc(d.m2[1])}</b>of our danger warnings were false alarms. Public forecast: ${pc(d.m0[1])}</div><div><b>${pc(d.m2[0])}</b>of danger days caught, the same as the public forecast</div></div>
+  <h2>What this does not prove yet</h2><p>These are weather stations, not kitchens. No workplace has been measured, and we have not shown that anyone's health improves. The sensor comes next.</p>
+  <div class="row"><a class="btn main" href="#replay">Check any city yourself</a></div>
+  <details><summary>All the numbers</summary>
+  <p style="margin-top:18px">The Phase 1 deck said 18 to 22%, from 27 stations. The later run covers all 46 qualifying stations, so these numbers replace the older ones. The gain is clear of chance across stations on all 5 forecast days.</p>
   <div class="evg">
   <div><h2>Average miss, 2 days ahead</h2>${bar('Public forecast', L.m0, 2.6, 'var(--blue)', deg)}${bar('Same as 2 days ago', L.p, 2.6, 'var(--soft)', deg)}${bar('Simple correction', L.m1, 2.6, '#c99a6b', deg)}${bar('Our model', L.m2, 2.6, 'var(--or)', deg)}<p class="note">Daily maximum heat index, °C. ${EV.days.toLocaleString('en-IN')} station days.</p></div>
   <div><h2>What a few weeks of a logger adds</h2>${bar('No logger', EV.inapp0.mae, 2.6, 'var(--blue)', deg)}${a.filter(x => [1, 3, 6].includes(x.K)).map(x => bar(x.K === 1 ? '1 week' : x.K + ' weeks', x.mae, 2.6, 'var(--or)', deg)).join('')}<p class="note">The method this app runs, with weather stations standing in for workplaces and a simulated logger. Average miss in °C, 2 days ahead. The gain is clear of chance from 4 weeks on, not at 1 to 3 weeks. We added this method after the test season had been seen.</p></div>
   <div><h2>Danger days caught, 2 days ahead</h2>${bar('Public forecast', d.m0[0], 1, 'var(--blue)', pc)}${bar('Our model', d.m2[0], 1, 'var(--or)', pc)}${bar('Public, from 13 April', EV.inapp0.hit, 1, 'var(--blue)', pc)}${bar('App after 6 weeks', a.at(-1).hit, 1, 'var(--or)', pc)}<p class="note">Heat index of 41 °C or more. False alarms: public ${pc(d.m0[1])}, our model ${pc(d.m2[1])}, app ${pc(a.at(-1).fa)}, against ${pc(EV.inapp0.fa)} for the public forecast in the same weeks. The last two rows cover 13 April to 30 June only.</p></div>
   <div><h2>Where it does not win</h2><p>One day ahead, “same as today” is closer: ${EV.lead[0].p} against ${EV.lead[0].m2} °C.</p><p>On days of 40 °C or more our model catches ${pc(EV.hot2.m2)}. The public forecast catches ${pc(EV.hot2.m0)}, because the correction smooths the daily peak.</p><p>Our model catches no more danger days than the public forecast. Its gain is fewer false alarms.</p><p>These are weather stations. No workplace, no logger and no health effect has been measured.</p></div></div>
-  <h2 style="margin-top:44px">All five days</h2><div class="scroll"><table><thead><tr><th>Days ahead</th><th>Public</th><th>Our model</th><th>Closer by</th><th>Same as before</th></tr></thead><tbody>${EV.lead.map((x, i) => `<tr><td>${i + 1}</td><td>${deg(x.m0)}</td><td>${deg(x.m2)}</td><td>${cuts[i]}%</td><td>${deg(x.p)}</td></tr>`).join('')}</tbody></table></div>`;
+  <h2 style="margin-top:44px">All five days</h2><div class="scroll"><table><thead><tr><th>Days ahead</th><th>Public</th><th>Our model</th><th>Closer by</th><th>Same as before</th></tr></thead><tbody>${EV.lead.map((x, i) => `<tr><td>${i + 1}</td><td>${deg(x.m0)}</td><td>${deg(x.m2)}</td><td>${cuts[i]}%</td><td>${deg(x.p)}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 
 /* ---------- user tests ---------- */
@@ -208,26 +219,41 @@ function saveTest() {
 const cell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
 
 /* ---------- wiring ---------- */
-const views = ['plan', 'board', 'replay', 'evidence', 'testing'];
+const views = ['home', 'plan', 'board', 'replay', 'evidence', 'testing'];
 function route() {
-  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'plan';
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   views.forEach(x => { $('v-' + x).hidden = x !== v; });
-  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (v === 'replay' ? 'evidence' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'board') drawBoard(); if (v === 'replay') drawReplay(); window.scrollTo(0, 0);
 }
 for (const [id, a, b] of [['from', 0, 23], ['to', 1, 24]]) $(id).innerHTML = Array.from({ length: b - a + 1 }, (_, i) => `<option value="${a + i}">${clock(a + i)}</option>`).join('');
-for (const k of ['src', 'today', 'weeks', 'site', 'from', 'to', 'work', 'heavy', 'air', 'lat', 'lon', 'lang']) {
-  $(k).value = S[k]; const num = !['src', 'site', 'lang'].includes(k);
+for (const k of ['today', 'weeks', 'site', 'from', 'to', 'work', 'heavy', 'air', 'lat', 'lon', 'lang']) {
+  $(k).value = S[k]; const num = !['site', 'lang'].includes(k);
   $(k).addEventListener(['today', 'weeks', 'site'].includes(k) ? 'input' : 'change', () => {
     S[k] = num ? +$(k).value : $(k).value;
     if (S.to <= S.from) { if (k === 'from') S.to = S.from + 1; else S.from = S.to - 1; $('from').value = S.from; $('to').value = S.to; }
-    if (k === 'src') day = 0; store.set('set', S); if (k === 'lang') drawBoard(); else drawPlan();
+    store.set('set', S); if (k === 'lang') drawBoard(); else drawPlan();
   });
 }
 $('accl').checked = S.accl; $('accl').addEventListener('change', () => { S.accl = $('accl').checked; store.set('set', S); drawPlan(); });
 $('days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { day = +b.dataset.i; drawPlan(); $('days').children[day].focus({ preventScroll: true }); } });
 $('copyPlan').addEventListener('click', () => cur && copy(message(), $('planMsg'), 'Copied. Paste it into WhatsApp or SMS.'));
-$('load').addEventListener('click', loadLive);
+const cities = [...RP.stations].sort((a, b) => a.name.localeCompare(b.name));
+$('city').innerHTML = '<option value="">Pick a city</option>' + cities.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+$('city').addEventListener('change', () => {
+  const c = cities.find(x => x.id === $('city').value); if (!c) return;
+  $('lat').value = S.lat = c.lat; $('lon').value = S.lon = c.lon; $('csv').value = ''; store.set('set', S); loadLive();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-src]'); if (b) { S.src = b.dataset.src; day = 0; drawPlan(); if (!$('v-board').hidden) drawBoard(); }
+  const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); $(j.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(j.dataset.jump).focus({ preventScroll: true }); }
+});
+$('load').addEventListener('click', () => { const c = cities.find(x => x.lat === +$('lat').value && x.lon === +$('lon').value); $('city').value = c?.id || ''; window.scrollTo(0, 0); loadLive(); });
+$('stove').addEventListener('click', () => {
+  const on = $('ball').classList.toggle('on'); $('stove').setAttribute('aria-pressed', on); $('stove').textContent = on ? 'Turn the stove off' : 'Turn the stove on';
+  $('airT').textContent = on ? '36 °C' : '33 °C'; $('ballT').textContent = on ? '42 °C' : '35 °C';
+  $('stoveMsg').textContent = on ? 'Stove on. The ball shows the extra heat your skin feels.' : 'Stove off. The two are close.';
+});
 $('say').addEventListener('click', speak);
 $('print').hidden = window.self !== window.top; $('print').addEventListener('click', () => window.print());
 $('stn').innerHTML = RP.stations.map(s => `<option value="${s.id}"${s.name === 'Chennai' ? ' selected' : ''}>${esc(s.name)}</option>`).join('');

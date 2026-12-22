@@ -8,19 +8,19 @@ Entry by team SunriseCollector for the [Global Sustainability Challenge 2026–2
 
 ## Try it
 
-Open `app/index.html` in a browser. There is nothing to install. The example, replay and evidence work offline.
+Open `app/index.html` in a browser. There is nothing to install. Everything except the live forecast works offline.
 
-| Tab | What it does |
+| Page | What it does |
 |---|---|
-| Plan | Hour-by-hour heat for five days, the coolest hours for heavy work, rest and water, and a message to copy |
-| Board | Picture board and voice note in English, Hindi or Gujarati |
-| Replay | Real 2026 forecasts against real measurements at 46 Indian weather stations |
-| Evidence | Accuracy, including where the forecast does not win |
-| User tests | A log of who tested it, what they said and what changed |
+| Home | What Simmmer is, how it works, what the black ball does, and what is still to do |
+| Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
+| Worker board | Picture board and voice note in English, Hindi or Gujarati |
+| Proof | Accuracy, what it does not prove yet, and a check of any station's 2026 season |
+| User tests (link at the foot of each page) | A log of who tested it, what they said and what changed |
 
 Live site: https://simmmer-nu.vercel.app/
 
-To plan for a real site, choose **My workplace: live forecast** in the Plan tab. Add a logger file whose first line is `time,air_c,rh_pct,globe_c`.
+To plan for a real site, choose **My city, live** on the Try it page. A sensor file can be added under **Change the workplace or shift**; its first line is `time,air_c,rh_pct,globe_c`.
 
 ## What is in this repository
 

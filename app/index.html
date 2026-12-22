@@ -2,59 +2,111 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Simmmer heat planner</title>
-<meta name="claude:search" content="Simmmer is a working prototype of a heat planner for one workplace. The person who sets the shift sees tomorrow's heat hour by hour, a work and rest plan, and a picture board in English, Hindi or Gujarati. It also replays real 2026 forecasts for 46 Indian weather stations, shows forecast accuracy, and keeps a user-test log. Dark aubergine and orange look.">
+<title>Simmmer: know tomorrow's heat where you work</title>
+<meta name="description" content="Simmmer measures the heat inside a workplace, learns how it differs from the city forecast, and says the evening before which hours to slow down.">
+<meta name="claude:search" content="Simmmer explained in plain words, with a working prototype: why a kitchen or tin shed is hotter than the city forecast, what the black ball sensor does, tomorrow's work and rest plan, a picture board for workers, and proof from 46 Indian weather stations.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="band top">
-  <a class="mark" href="#plan" aria-label="Simmmer, go to the plan">
+  <a class="mark" href="#home" aria-label="Simmmer, home">
     <svg viewBox="0 0 40 64" width="30" height="48" aria-hidden="true"><circle cx="20" cy="6" r="4.5" fill="#a32a2a"/><circle cx="25" cy="18" r="4" fill="#ef4b3f"/><circle cx="17" cy="28" r="3.4" fill="#f07a28"/><circle cx="23" cy="36" r="2.6" fill="#f5b62e"/><circle cx="20" cy="51" r="11" fill="#faf3e8"/><circle cx="20" cy="51" r="2.4" fill="#1b1118"/></svg>
     <span>Sim<b>m</b>mer</span></a>
-  <nav aria-label="Sections"><a href="#plan">Plan</a><a href="#board">Board</a><a href="#replay">Replay</a><a href="#evidence">Evidence</a><a href="#testing">User tests</a></nav>
+  <nav aria-label="Sections"><a href="#home">Home</a><a href="#plan">Try it</a><a href="#board">Worker board</a><a href="#evidence">Proof</a></nav>
 </header>
 
 <main>
-<section id="v-plan">
+<section id="v-home">
+  <div class="band stage hero">
+    <div>
+      <h1>Know tomorrow's heat where you actually work</h1>
+      <p>A weather app tells you about the city. It can't feel the stove beside you or the tin roof above you.</p>
+      <p>Simmmer measures the heat inside one workplace, then says the evening before which hours to slow down.</p>
+      <div class="row"><a class="btn main" href="#plan">See an example plan</a><a class="btn" href="#how" data-jump="how">How it works</a></div>
+      <p class="status">This is a working prototype. The sensor is designed but not built yet.</p>
+    </div>
+    <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="Outside, a weather station stands in the open air. Inside a tin-roofed kitchen, a cook works beside a burning stove, with a black ball sensor hanging next to them.">
+      <defs><radialGradient id="glow" cx=".68" cy=".72" r=".7"><stop offset="0" stop-color="#e2661a"/><stop offset=".45" stop-color="#8d3519"/><stop offset="1" stop-color="#43202a"/></radialGradient></defs>
+      <circle cx="62" cy="66" r="26" fill="#f5b62e"/>
+      <path d="M0 372h640" stroke="#6b4a52" stroke-width="3"/>
+      <g fill="none" stroke="#e9dad0" stroke-width="5" stroke-linecap="round"><path d="M104 372V214M84 372l20-34 20 34"/></g>
+      <g fill="#faf3e8"><path d="M86 164h36l6 12H80zM80 181h48l5 11H75zM75 197h58l4 11H71z"/></g>
+      <path d="M212 140 420 62l208 78" fill="none" stroke="#b9a5a8" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M228 144 420 72l192 72v226H228z" fill="url(#glow)"/>
+      <path d="M430 372V286h150v86z" fill="#1b1118"/><path d="M420 280h170v10H420z" fill="#51343f"/>
+      <circle cx="455" cy="326" r="7" fill="#f07a28"/><circle cx="480" cy="326" r="7" fill="#f07a28"/>
+      <g transform="translate(478 279) scale(1)"><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f07a28"/><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f5b62e" transform="translate(1 0) scale(.5)"/></g><g transform="translate(505 279) scale(1.25)"><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f07a28"/><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f5b62e" transform="translate(1 0) scale(.5)"/></g><g transform="translate(534 279) scale(1)"><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f07a28"/><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f5b62e" transform="translate(1 0) scale(.5)"/></g>
+      <path d="M446 226h118c-3 24-21 33-59 33s-56-9-59-33z" fill="#2c1c24"/><path d="M564 230h34" stroke="#2c1c24" stroke-width="8" stroke-linecap="round"/>
+      <g class="steam" fill="none" stroke="#ffd9b8" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M480 212c-9-12 9-20 0-34M506 212c-9-12 9-20 0-34M532 212c-9-12 9-20 0-34"/></g>
+      <g><path d="M330 372v-92M356 372v-92" stroke="#23151e" stroke-width="17" stroke-linecap="round"/><path d="M315 210q28-20 56 0l5 88h-66z" fill="#faf3e8"/><path d="M366 218 412 246l46-16" fill="none" stroke="#faf3e8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="462" cy="229" r="8" fill="#a96a48"/><circle cx="344" cy="178" r="21" fill="#a96a48"/><path d="M323 170c-9-24 8-34 21-30 14-5 32 6 22 30z" fill="#fff"/></g>
+      <path d="M268 126v66" stroke="#e9dad0" stroke-width="3"/><circle cx="268" cy="212" r="20" fill="#120b10"/><circle cx="262" cy="205" r="5" fill="#57464f"/>
+      <g class="lab"><text x="104" y="402" text-anchor="middle">City forecast</text><text x="420" y="402" text-anchor="middle">Where people work</text><text x="268" y="256" text-anchor="middle">Sensor</text></g>
+    </svg>
+  </div>
+  <div class="band" id="how" tabindex="-1">
+    <h2 class="big">How it works</h2>
+    <ol class="how">
+      <li><b>Measure</b>A small sensor hangs where people work for a few weeks. It records the air, the damp and the heat coming off stoves and roofs.</li>
+      <li><b>Learn</b>Simmmer compares those readings with the city forecast. It learns how much hotter this spot gets at each hour of the day.</li>
+      <li><b>Warn</b>After that, the free city forecast is enough to plan tomorrow here. The sensor can move on to the next workplace.</li>
+    </ol>
+  </div>
+  <div class="band ballband">
+    <div>
+      <h2 class="big">Why a black ball?</h2>
+      <p>Stand near a stove and your face burns, even when the air is not that hot. That heat travels straight from the flame to your skin. An ordinary thermometer mostly misses it.</p>
+      <p>Black soaks up that heat. So we put a thermometer inside a small black metal ball. When the ball reads hotter than the air, the difference comes from the stove, the roof or the sun.</p>
+      <p>Simmmer puts the ball, the air and the damp together into one heat score for working people.</p>
+    </div>
+    <div class="ball" id="ball">
+      <div class="gauges"><div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M50 18a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z" fill="#fff" stroke="#8a727c" stroke-width="4"/><path d="M60 34v52" stroke="#c9302b" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="87" r="12" fill="#c9302b"/></svg><b id="airT">33 °C</b>Ordinary thermometer</div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="halo" cx="60" cy="62" r="56"/><circle cx="60" cy="62" r="40" fill="#120b10"/><circle cx="47" cy="48" r="9" fill="#57464f"/></svg><b id="ballT">35 °C</b>Inside the black ball</div></div>
+      <button id="stove" class="main" aria-pressed="false">Turn the stove on</button>
+      <p id="stoveMsg" role="status">Stove off. The two are close.</p>
+      <p class="note">Example numbers, not measurements.</p>
+    </div>
+  </div>
+  <div class="band">
+    <h2 class="big">Who it helps</h2>
+    <div class="who">
+      <div><h3>The person who sets the shift</h3><p>They get one short message the evening before.</p>
+        <p class="bubble">Tomorrow in the kitchen: high heat 12 to 2 PM.<br>Do the heaviest work 6 to 8 AM or after 10 PM.<br>Rest 10 minutes every hour from 12 to 2 PM.<br>Can you do this? Reply YES or NO</p></div>
+      <div><h3>The people doing the work</h3><p>Cooks, bakers, laundry and workshop teams get a picture board on the wall. It works without reading, and it can speak Hindi or Gujarati.</p><a class="btn" href="#board">See the worker board</a></div>
+    </div>
+  </div>
+  <div class="band where-we-are">
+    <h2 class="big">Where we are now</h2>
+    <div class="who">
+      <div><h3>Working today</h3><ul><li>The live forecast and shift plan on this site</li><li>The picture board and voice note</li><li>The forecast method, checked at 46 Indian weather stations. <a href="#evidence">See the proof</a></li></ul></div>
+      <div><h3>Still to do</h3><ul><li>Build the sensor. It is designed, with parts at about ₹2,800 each</li><li>Try it in a real workplace</li><li>Test the board with workers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-plan" hidden>
   <div class="band stage">
+    <div class="pick"><div class="seg" role="group" aria-label="What to show"><button data-src="demo">Example kitchen</button><button data-src="live">My city, live</button></div>
+      <div id="cityBox" hidden><label for="city">City</label><select id="city"></select></div><p id="liveMsg" class="msg" role="status"></p></div>
     <div class="stagehead">
       <div><p class="where" id="where"></p><h1 id="headline"></h1><p class="sub" id="subline"></p></div>
       <p class="tag" id="srcTag"></p>
     </div>
     <div id="days" class="days" role="group" aria-label="Day to plan"></div>
     <div id="bars" class="bars" role="img"></div>
-    <div class="key"><span><i class="s0"></i>Normal, under 31</span><span><i class="s1"></i>Caution, 31 to 32</span><span><i class="s2"></i>High heat, 32 or more</span><span><i class="pub"></i>Public forecast alone, in shade</span><span>Numbers are estimated WBGT in °C</span></div>
+    <div class="key"><span><i class="s0"></i>Normal, under 31</span><span><i class="s1"></i>Caution, 31 to 32</span><span><i class="s2"></i>High heat, 32 or more</span><span><i class="pub"></i>City forecast alone</span><span>Numbers are the heat score in °C</span></div>
   </div>
   <div class="band cols">
     <div>
-      <h2>Plan for the shift</h2>
+      <h2>What to do</h2>
       <ol id="steps" class="steps"></ol>
-      <p id="strict" class="note"></p>
-      <div class="row"><button id="copyPlan" class="main">Copy message for the shift-setter</button><a class="btn" href="#board">Open the worker board</a></div>
+      <p id="us" class="note"></p>
+      <div class="row"><button id="copyPlan" class="main">Copy this plan as a message</button><a class="btn" href="#board">See the worker board</a></div>
       <p id="planMsg" class="msg" role="status"></p>
-      <h2>Was the forecast right?</h2>
-      <div id="check"></div>
     </div>
-    <form id="ctl" class="panel">
-      <h2>This workplace</h2>
-      <label for="src">Data</label>
-      <select id="src"><option value="demo">Example: simulated kitchen, real Ahmedabad weather</option><option value="live">My workplace: live forecast</option></select>
-      <div id="demoCtl">
-        <label for="today">Planning on the evening of <output id="todayOut"></output></label>
-        <input id="today" type="range" min="28" max="60" value="37">
-        <label for="weeks">Logger stayed for <output id="weeksOut"></output></label>
-        <input id="weeks" type="range" min="0" max="3" value="3">
-      </div>
-      <div id="liveCtl" hidden>
-        <div class="two"><div><label for="lat">Latitude</label><input id="lat" inputmode="decimal" value="23.03"></div><div><label for="lon">Longitude</label><input id="lon" inputmode="decimal" value="72.58"></div></div>
-        <label for="csv">Logger file, CSV (optional)</label>
-        <input id="csv" type="file" accept=".csv,text/csv">
-        <p class="hint">First line: <code>time,air_c,rh_pct,globe_c</code>. Times like 2027-01-10T13:00, local clock.</p>
-        <button id="load" class="main" type="button">Get the forecast</button>
-        <p id="liveMsg" class="msg" role="status"></p>
-      </div>
+    <div class="folds">
+      <details id="settings"><summary>Change the workplace or shift</summary><form id="ctl">
       <label for="site">Workplace name</label><input id="site" maxlength="40" value="Kitchen, stove line">
       <div class="two"><div><label for="from">Shift starts</label><select id="from"></select></div><div><label for="to">Shift ends</label><select id="to"></select></div></div>
       <label for="work">Work</label>
@@ -62,14 +114,30 @@
       <div class="two"><div><label for="heavy">Hours of heavy work</label><select id="heavy"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
       <div><label for="air">Air movement</label><select id="air"><option value="0.1">Still</option><option value="0.3" selected>Slight</option><option value="1">Fan</option></select></div></div>
       <label class="tick"><input id="accl" type="checkbox" checked> Everyone is used to the heat</label>
-    </form>
+      <div id="demoCtl">
+        <label for="today">Planning on the evening of <output id="todayOut"></output></label>
+        <input id="today" type="range" min="28" max="60" value="37">
+        <label for="weeks">Sensor stayed for <output id="weeksOut"></output></label>
+        <input id="weeks" type="range" min="0" max="3" value="3">
+      </div>
+      <div id="liveCtl" hidden>
+        <div class="two"><div><label for="lat">Latitude</label><input id="lat" inputmode="decimal" value="23.03"></div><div><label for="lon">Longitude</label><input id="lon" inputmode="decimal" value="72.58"></div></div>
+        <label for="csv">Sensor file, CSV (optional)</label>
+        <input id="csv" type="file" accept=".csv,text/csv">
+        <p class="hint">First line: <code>time,air_c,rh_pct,globe_c</code>. Times like 2027-01-10T13:00, local clock.</p>
+        <button id="load" class="main" type="button">Use this place</button>
+      </div>
+      </form></details>
+      <details><summary>What is the heat score?</summary><p>It is an estimate of WBGT, the measure many workplace heat rules use. It combines air temperature, damp and heat from things like stoves. It reads lower than a weather app, so 32 on this scale is already high heat.</p><p id="strict"></p></details>
+      <details><summary>Was the forecast right?</summary><div id="check"></div></details>
+    </div>
   </div>
 </section>
 
 <section id="v-board" hidden>
   <div class="band boardwrap">
     <div class="boardctl"><h1>Board for the workplace</h1>
-      <p>Hang it where the work happens. It uses shape, colour and pictures, so it works without reading.</p>
+      <p>Hang it where the work happens. It works without reading.</p>
       <label for="lang">Language</label><select id="lang"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option><option value="en">English</option></select>
       <div class="row"><button id="say" class="main">Play voice note</button><button id="print">Print</button></div>
       <p id="sayMsg" class="msg" role="status"></p>
@@ -81,13 +149,13 @@
 
 <section id="v-replay" hidden>
   <div class="band">
-    <h1>Replay the 2026 hot season</h1>
-    <p class="lead">Pick a city. Grey is what was measured, blue is the public forecast, orange is the corrected one. Both forecasts were made before the day; the correction learned only from 2024 and 2025.</p>
+    <p><a href="#evidence">Back to the proof</a></p><h1>Check any city yourself</h1>
+    <p class="lead">Pick a city and compare what each forecast said with the heat that was measured. The closer to the grey line, the better.</p>
     <div class="row filt"><div><label for="stn">Weather station</label><select id="stn"></select></div><div><label for="lead">Forecast made</label><select id="lead"><option value="1">1 day ahead</option><option value="2" selected>2 days ahead</option><option value="3">3 days ahead</option><option value="4">4 days ahead</option><option value="5">5 days ahead</option></select></div></div>
     <div id="rstats" class="stats"></div>
     <div class="key ink"><span><i class="ln" style="background:var(--obs)"></i>Measured</span><span><i class="ln" style="background:var(--blue)"></i>Public forecast</span><span><i class="ln" style="background:var(--or)"></i>Corrected</span><span><i class="ln dash"></i>Danger line, 41 °C</span></div>
     <div class="chartbox"><svg id="rchart" role="img" aria-label="Daily maximum heat index, measured and forecast"></svg><div id="rtip" class="tip" hidden></div></div>
-    <p class="note">Daily maximum heat index in °C, 1 March to 30 June 2026. Weather stations, not workplaces. Gaps are days with too few readings.</p>
+    <p class="note">Daily maximum heat index in °C, 1 March to 30 June 2026. Both forecasts were made before the day, and the correction learned only from 2024 and 2025. These are weather stations, not workplaces. Gaps are days with too few readings.</p>
   </div>
 </section>
 
@@ -116,6 +184,6 @@
   </div>
 </section>
 </main>
-<footer class="band foot"><p>Prototype by team SunriseCollector for the Global Sustainability Challenge 2026–27, built with significant AI assistance. The logger hardware is not built and no workplace has been measured yet. WBGT here is an estimate for planning, not medical or legal advice.</p></footer>
+<footer class="band foot"><p><a href="#testing">For the team: record a user test</a></p><p>Prototype by team SunriseCollector for the Global Sustainability Challenge 2026–27, built with significant AI assistance. The sensor is not built and no workplace has been measured yet. The heat score is an estimate for planning, not medical or legal advice.</p></footer>
 <script src="heat.js"></script><script src="data/demo.js"></script><script src="data/evidence.js"></script><script src="data/replay.js"></script><script src="words.js"></script><script src="app.js"></script>
 </body></html>
