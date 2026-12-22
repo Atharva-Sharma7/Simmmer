@@ -4,6 +4,7 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "app",
+  "crons": [{ "path": "/api/evening", "schedule": "30 12 * * *" }],
   "headers": [
     {
       "source": "/(.*)",

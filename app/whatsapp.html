@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simmmer on WhatsApp: try the chat</title>
+<meta name="description" content="No app to install. Try the Simmmer chat as a manager or a worker, in eight languages.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170f2e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="whatsapp.css">
+</head>
+<body class="wa">
+<header class="band top">
+  <a class="mark" href="./#home" aria-label="Simmmer, home">
+    <svg viewBox="0 0 40 64" width="30" height="48" aria-hidden="true"><circle cx="20" cy="6" r="4.5" fill="#c22d6b"/><circle cx="25" cy="18" r="4" fill="#ef4b3f"/><circle cx="17" cy="28" r="3.4" fill="#f07a28"/><circle cx="23" cy="36" r="2.6" fill="#f5b62e"/><circle cx="20" cy="51" r="11" fill="#fff"/><circle cx="20" cy="51" r="2.4" fill="#170f2e"/></svg>
+    <span>Sim<b>m</b>mer</span></a>
+  <nav aria-label="Sections"><a href="./#home">Home</a><a href="./#plan">Try it</a><a href="./#board">Worker board</a><a href="./#evidence">Proof</a></nav>
+</header>
+<main class="band chatband">
+  <div class="intro">
+    <h1>No app? WhatsApp is enough</h1>
+    <p class="lead">The evening before, the manager gets tomorrow's heat plan. They tap yes, and the team gets it too, each in their own language.</p>
+    <p class="demo"><b>This is a demo chat.</b> It runs here in your browser. Real WhatsApp messages are not switched on yet.</p>
+    <div class="langs"><div role="group" aria-labelledby="bl"><b id="bl">Manager reads</b><select id="lb" aria-label="Manager's language"></select></div><div role="group" aria-labelledby="wl"><b id="wl">Worker reads</b><select id="lw" aria-label="Worker's language"></select></div></div>
+    <button id="again">Start again</button>
+  </div>
+  <div class="tabs seg" role="group" aria-label="Which phone to show"><button data-tab="b" aria-pressed="true">Manager's phone</button><button data-tab="w" aria-pressed="false">Worker's phone<i id="ping" hidden aria-label="new message"></i></button></div>
+  <section class="ph" id="pb" aria-label="Manager's phone"></section>
+  <section class="ph off" id="pw" aria-label="Worker's phone"></section>
+</main>
+<section class="band under">
+  <h2>Try these</h2>
+  <ul><li>Tap <b>Yes, I will</b> on the manager's phone and watch the worker's phone.</li><li>Tap <b>I feel unwell</b> on the worker's phone to see the first aid steps.</li><li>Type a city, such as Jaipur, for its real forecast for tomorrow.</li></ul>
+  <p class="note">The kitchen is an example with made-up readings. City forecasts are real, but they cover outdoor shade only, so the chat never calls a workplace safe without a sensor. The translations were drafted by AI and need a native speaker's check before any worker relies on them. First aid steps are based on advice from <a href="https://ncdc.mohfw.gov.in/wp-content/uploads/2024/05/2-Training-Manual-for-Community-Members-Recognising-and-Preventing-Heat-Related-Illnesses.pdf">India's National Centre for Disease Control</a>.</p>
+</section>
+<footer class="band foot"><p>Prototype by team SunriseCollector for the Global Sustainability Challenge 2026–27, built with significant AI assistance. Not connected with WhatsApp or Meta. The heat score is an estimate for planning, not medical or legal advice.</p></footer>
+<script src="heat.js"></script><script src="data/stations.js"></script><script src="data/bot-example.js"></script><script src="bot-words.js"></script><script src="bot.js"></script><script src="whatsapp.js"></script>
+</body></html>
