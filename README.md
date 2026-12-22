@@ -54,6 +54,7 @@ The site is built on [Spare Hour](https://github.com/8bsite/nonprofit-website-te
 | WBGT calculation | Matches the team's Python code on 144 cases. Not checked against a real meter |
 | Live forecast | Works. Checked on the live site against Open-Meteo on 22 December 2026, without a logger file |
 | Kitchen in the example | **Simulated.** Only its weather and forecasts are real |
+| Monsoon, cold, storm and fog advice (`app/season.js`) | **New and untested.** Uses published limits, listed in `docs/seasons.md`. The accuracy result does not cover it |
 | Logger hardware | Not built |
 | Phone page | Calculations tested. Location, movement and Bluetooth tested with simulated signals only, **not yet with a real phone or sensor**. The phone never measures the room itself |
 | Workplace pilot and user tests | Not started |
@@ -72,7 +73,7 @@ With no logger data the app will not show a board, because an outdoor forecast c
 ## Check the work
 
 ```
-node --test tests/heat.test.js tests/bot.test.js tests/story.test.js
+node --test tests/season.test.js tests/heat.test.js tests/bot.test.js tests/story.test.js
 python research/recheck_46_stations.py <folder with pred_test.parquet and daily_test.parquet>
 ```
 
