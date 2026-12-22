@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clock = h => `${(h + 11) % 12 + 1} ${h < 12 ? 'AM' : 'PM'}`;
-const DAY = '#23b4c4', NIGHT = '#2b1c63';
+const DAY = '#a6dcb4', NIGHT = '#0d5c4c';
 
 /* ---------- the example ----------
  * Same example kitchen as the planner on the main page: real Ahmedabad weather and forecasts, invented kitchen.
@@ -26,11 +26,7 @@ function learned(n) {
 /* ---------- the camera ---------- */
 let view = W.getAttribute('viewBox').split(' ').map(Number), raf = 0;
 const tall = () => stage.clientWidth < Math.max(560, stage.clientHeight * 1.3);
-function frame(s) {   // the part of the street to show; "clear" keeps it below the buttons at the top
-  const [x, y, w, h] = tall() && s.tall || s.cam; if (!s.clear) return [x, y, w, h];
-  const high = stage.clientHeight / Math.min(stage.clientWidth / w, (stage.clientHeight - 58) / h);
-  return [x, y + h - high, w, high];
-}
+const frame = s => tall() && s.tall || s.cam;   // the part of the street to show
 function fly(to) {
   cancelAnimationFrame(raf);
   const from = view, t0 = performance.now(), show = v => { view = v; W.setAttribute('viewBox', v.map(x => x.toFixed(1)).join(' ')); };
@@ -46,9 +42,9 @@ function fly(to) {
 /* ---------- parts of the picture ---------- */
 const flag = (name, on) => { stage.classList.toggle(name, !!on); };
 const fire = n => { $('fires').setAttribute('class', 'n' + n); };
-const board = lv => { const u = $('board'); ['#2fa35b', '#ffc83d', '#e5402b'].forEach((c, i) => { u.style.setProperty('--s' + i, +(i === lv)); if (i === lv) u.style.setProperty('--c', c); }); };
+const board = lv => { const u = $('board'); ['#a6dcb4', '#f3c03e', '#ff7a2f'].forEach((c, i) => { u.style.setProperty('--s' + i, +(i === lv)); if (i === lv) u.style.setProperty('--c', c); }); };
 const LV = ['Normal heat', 'Take care', 'High heat'];
-const shape = lv => `<i class="sh l${lv}"></i>`;
+const shape = lv => `<i class="sh l${lv}"></i>`, level = lv => `<b class="lv l${lv}">${shape(lv)}${LV[lv]}</b>`;
 const press = (box, i) => [...$(box).children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
 const say = (id, html) => { $(id).innerHTML = html; };
 
@@ -99,11 +95,11 @@ function ball(n) {
 }
 function learn(n) {
   $('i-days').value = n; $('v-days').textContent = n; add = 1; chart(n, 0); const o = learned(n);
-  say('o-days', n === 0 ? 'No stars yet. Slide to let the days pass.' : n < 6 ? 'The stars look messy. It’s too soon to be sure.' : n < 16 ? 'Two hills are growing. What happens at lunch and at dinner?' : `Now it knows. This kitchen gets about <b>${Math.round(o[6])}° hotter at lunch</b> and <b>${Math.round(o[14])}° hotter at dinner</b>, when the stoves are busy.`);
+  say('o-days', n === 0 ? 'No dots yet. Slide to let the days pass.' : n < 6 ? 'The dots look messy. It’s too soon to be sure.' : n < 16 ? 'Two hills are growing. What happens at lunch and at dinner?' : `Now it knows. This kitchen gets about <b>${Math.round(o[6])}° hotter at lunch</b> and <b>${Math.round(o[14])}° hotter at dinner</b>, when the stoves are busy.`);
 }
 function sumUp(i) {
   press('add', i);
-  say('o-add', i ? `${shape(2)}<b>High heat from 12 to 2 PM.</b> The city forecast on its own would have missed it.` : 'This is the city forecast for tomorrow. It never reaches the red line, so it looks fine.');
+  say('o-add', i ? `${level(2)} from 12 to 2 PM. The city forecast on its own would have missed it.` : 'This is the city forecast for tomorrow. It never reaches the dotted line, so it looks fine.');
   if (sum < 1) { add = i; glide(sum, 1, t => chart(21, t)); } else if (add !== i) glide(add, i, a => { add = a; chart(21, 1); }, 1200);
 }
 function answer(i) { press('yes', i); flag('replied', i >= 0); flag('yes', i === 0); $('yn').textContent = i ? 'NO' : 'YES'; say('o-yes', i < 0 ? '' : i ? 'That’s useful to know. So it asks for the two things that matter most: a cool place to rest, and water close by.' : 'Great. Now the whole team gets it too, each in their own language.'); }
@@ -111,10 +107,10 @@ function hour(h) {
   $('i-day').value = h; $('v-day').textContent = clock(h); $('i-day').setAttribute('aria-valuetext', clock(h));
   const w = TOMORROW.kitchen[h - 6], lv = Heat.momBand(w).level, heavy = [6, 7, 22].includes(h), rush = Math.max(Math.exp(-(((h - 12.5) / 1.9) ** 2)), Math.exp(-(((h - 20) / 1.6) ** 2)));
   const up = (h - 5.4) / 13.6, dark = Math.min(1, Math.max(0, h - 18));
-  css('--sx', lerp(930, 2070, up) + 'px'); css('--sy', (up > 1 ? 1200 : 760 - 520 * Math.sin(Math.PI * up)) + 'px');
-  css('--night', dark); css('--sky', { 6: '#f58f6c', 7: '#fbbf87', 8: '#86d0d0', 17: '#86d0d0', 18: '#fbb27c', 19: '#d9607a' }[h] || (h > 19 ? NIGHT : DAY));
+  css('--sx', lerp(800, 2070, up) + 'px'); css('--sy', (up > 1 ? 1200 : 760 - 520 * Math.sin(Math.PI * up)) + 'px');
+  css('--night', dark); css('--sky', { 6: '#ffb58a', 7: '#fbd59b', 8: '#d3e3a9', 17: '#d3e3a9', 18: '#fbc47c', 19: '#e0855a' }[h] || (h > 19 ? NIGHT : DAY));
   stage.dataset.who = heavy ? 'heavy' : lv === 2 ? 'rest' : 'cook'; css('--hot', +(w > 30)); css('--heat', .1 + .6 * rush); fire(heavy ? 1 : Math.round(1 + 2 * rush)); board(lv);
-  say('o-day', `${shape(lv)}<b>${LV[lv]}</b>, score ${w}. ` + (heavy ? (h < 12 ? 'It’s cooler now, so Asha does the heavy jobs first.' : 'It’s cooler again. Time for the last heavy job.') : lv === 2 ? 'Rest 10 minutes every hour, away from the stove. Drink water.' : 'Cooking as usual, with water close by.'));
+  say('o-day', `${level(lv)} Score ${w}. ` + (heavy ? (h < 12 ? 'It’s cooler now, so Asha does the heavy jobs first.' : 'It’s cooler again. Time for the last heavy job.') : lv === 2 ? 'Rest 10 minutes every hour, away from the stove. Drink water.' : 'Cooking as usual, with water close by.'));
 }
 const PLACES = ['The sensor has finished here. Send it for a ride.', '<b>The laundry.</b> Hot machines and damp air. The sensor stays for about three weeks.', '<b>The bakery.</b> A big oven and lots of glowing heat. The laundry has its own plan now.', '<b>The workshop.</b> Sparks and a hot tin roof. One sensor, four places.'];
 let stop = 0, rideT = 0;
@@ -128,12 +124,12 @@ const TESTS = [
   ['29 of 46', 'places closer', 'Each gold dot is a place where Simmmer’s guess was closer than the city forecast. That’s 29 of 46. On average it missed by 2.0°, and the city forecast by 2.3°.'],
   ['3 → 2', 'false alarms in 10', 'Out of every 10 danger warnings, about 3 from the city forecast were false. With Simmmer it was about 2.'],
   ['7 of 10', 'hot days caught', 'Out of every 10 dangerous days, both caught about 7. Here Simmmer was no better, and we want to improve that.']];
-const pips = (y, f) => Array.from({ length: 10 }, (_, i) => `<circle cx="${4676 + i * 39}" cy="${y}" r="15" ${f(i) ? 'fill="#ffc83d"' : 'fill="none" stroke="#8f84c9" stroke-width="4"'}/>`).join('');
+const pips = (y, f) => Array.from({ length: 10 }, (_, i) => `<circle cx="${4676 + i * 39}" cy="${y}" r="15" ${f(i) ? 'fill="#f3c03e"' : 'fill="none" stroke="#6fb39b" stroke-width="4"'}/>`).join('');
 function tests(i) {
   press('tests', i); say('o-tests', TESTS[i][2]);
   const row = (y, name, tail, body) => `<text x="4658" y="${y}" font-size="38">${name}</text>${tail ? `<text x="5046" y="${y}" font-size="38" text-anchor="end">${tail}</text>` : ''}${body}`;
-  $('score').innerHTML = `<text x="4654" y="400" font-size="104" fill="#ffc83d">${i === 1 ? '3 <tspan font-size="60">is now</tspan> 2' : TESTS[i][0]}</text><text x="4658" y="462" font-size="46">${TESTS[i][1]}</text>` + (i === 0
-    ? row(590, 'City forecast', '2.3° off', '<path d="M4658 612h388v30h-388z" fill="#8f84c9"/>') + row(730, 'Simmmer', '2.0° off', '<path d="M4658 752h337v30h-337z" fill="#ffc83d"/>')
+  $('score').innerHTML = `<text x="4654" y="400" font-size="92" fill="#f3c03e">${i === 1 ? '3 <tspan font-size="54">is now</tspan> 2' : TESTS[i][0]}</text><text x="4658" y="462" font-size="46">${TESTS[i][1]}</text>` + (i === 0
+    ? row(590, 'City forecast', '2.3° off', '<path d="M4658 612h388v30h-388z" fill="#a6dcb4"/>') + row(730, 'Simmmer', '2.0° off', '<path d="M4658 752h337v30h-337z" fill="#f3c03e"/>')
     : i === 1 ? row(590, 'City forecast', '', pips(628, j => j < 7)) + row(730, 'Simmmer', '', pips(768, j => j < 8))
       : row(590, 'City forecast', '', pips(628, j => j < 7)) + row(730, 'Simmmer', '', pips(768, j => j < 7)));
 }
@@ -146,30 +142,30 @@ function turn() {
   $('i-city').value = city; $('i-fire').value = fires; $('v-city').textContent = city + '°'; $('v-fire').textContent = fires; press('damp', damp); press('fanb', fan);
   fire(fires); css('--heat', Math.min(.85, .08 + fires * .2 + (city - 26) * .012)); css('--hot', +(b.level > 0)); flag('damp', damp > 1); css('--sw', +(b.level > 0)); flag('fan', fan); board(b.level);
   stage.dataset.who = b.level === 2 ? 'rest' : 'cook'; css('--ss', .6 + (city - 26) / 16);
-  say('o-turn', `${shape(b.level)}<b>${LV[b.level]}</b>, score ${w.toFixed(1)}. ` + (w >= 36 ? 'Far too hot. Breaks alone aren’t enough. This kitchen needs cooling.' : b.level === 2 ? `Rest at least ${b.rest} minutes every hour.` : b.level ? 'Drink often and rest when you need to.' : 'Work as usual and keep drinking water.'));
+  say('o-turn', `${level(b.level)} Score ${w.toFixed(1)}. ` + (w >= 36 ? 'Far too hot. Breaks alone aren’t enough. This kitchen needs cooling.' : b.level === 2 ? `Rest at least ${b.rest} minutes every hour.` : b.level ? 'Drink often and rest when you need to.' : 'Work as usual and keep drinking water.'));
 }
 
 /* ---------- the scenes ----------
  * start sets the scene up. auto shows the idea once if the visitor does nothing. demo is what "Play it for me" does. */
 let autos = [];
 const later = (f, ms) => autos.push(setTimeout(f, ms)), settle = () => { autos.forEach(clearTimeout); autos = []; cancelAnimationFrame(sumRaf); clearTimeout(rideT); };
-const playing = () => $('play').getAttribute('aria-pressed') === 'true';
-const wide = [900, 230, 1140, 800];
+const playing = () => $('play').classList.contains('on');
+const wide = [900, 230, 1140, 800], home = [985, 330, 1030, 700];
 const S = [
-  { cam: wide, fire: 2, heat: .5, hot: 1 },
+  { cam: wide, tall: home, fire: 2, heat: .5, hot: 1 },
   { cam: [90, 440, 640, 590], sun: [322, 552], fire: 2 },
   { cam: [1030, 330, 950, 700], tall: [1172, 440, 788, 590], fire: 2, heat: .55, hot: 1, sweat: 1 },
   { cam: [1330, 540, 440, 480], fire: 3, heat: .4, hot: 1, start: () => heats(0), demo: [() => heats(0), () => heats(1), () => heats(2)] },
   { cam: [1257, 487, 266, 178], who: 'none', on: ['k0'], fire: 0, start: () => parts(0), demo: [() => parts(0), () => parts(1), () => parts(2)] },
-  { cam: [1230, 418, 700, 612], clear: 1, who: 'none', on: ['k0'], start: () => ball(0), auto: () => [1, 2, 3].forEach(n => later(() => ball(n), 900 + n * 650)), demo: [() => { ball(1); setTimeout(() => ball(2), 700); setTimeout(() => ball(3), 1400); }, 1500] },
-  { cam: [640, -420, 1720, 800], tall: [1010, -420, 980, 800], clear: 1, sky: NIGHT, on: ['k0'], fire: 1, start: () => learn(0), auto: () => later(() => glide(0, 21, v => learn(Math.round(v)), 4500), 1300), demo: [() => glide(0, 21, v => learn(Math.round(v)), 6500), 6600] },
-  { cam: [640, -420, 1720, 800], tall: [1010, -420, 980, 800], clear: 1, sky: '#4a2a78', on: ['k0'], fire: 1, start: () => { add = 0; chart(21, 0); sumUp(0); }, auto: () => later(() => sumUp(1), 3600), demo: [() => sumUp(0), () => sumUp(1)] },
-  { cam: [470, 446, 560, 584], clear: 1, sky: NIGHT, night: 1, on: ['k0'], fire: 1, start: () => answer(-1), demo: [() => answer(0)] },
+  { cam: [1230, 400, 700, 630], who: 'none', on: ['k0'], start: () => ball(0), auto: () => [1, 2, 3].forEach(n => later(() => ball(n), 900 + n * 650)), demo: [() => { ball(1); setTimeout(() => ball(2), 700); setTimeout(() => ball(3), 1400); }, 1500] },
+  { cam: [640, -420, 1720, 800], tall: [1010, -420, 980, 800], sky: NIGHT, on: ['k0'], fire: 1, start: () => learn(0), auto: () => later(() => glide(0, 21, v => learn(Math.round(v)), 4500), 1300), demo: [() => glide(0, 21, v => learn(Math.round(v)), 6500), 6600] },
+  { cam: [640, -420, 1720, 800], tall: [1010, -420, 980, 800], sky: NIGHT, on: ['k0'], fire: 1, start: () => { add = 0; chart(21, 0); sumUp(0); }, auto: () => later(() => sumUp(1), 3600), demo: [() => sumUp(0), () => sumUp(1)] },
+  { cam: [436, 434, 614, 596], who: 'none', sky: NIGHT, night: 1, on: ['k0'], start: () => answer(-1), demo: [() => answer(0)] },
   { cam: [1000, 190, 1000, 840], tall: [1070, 470, 700, 560], on: ['k0', 'b1'], needsHeat: 1, start: () => hour(7), demo: [() => hour(7), () => hour(13), () => hour(17), () => hour(22)] },
   { cam: [1890, 480, 1960, 560], tall: [1700, 520, 620, 510], on: ['b1'], start: () => move(0), auto: () => later(() => move(1), 1700), demo: [() => move(1), () => move(2), () => move(3)] },
-  { cam: [3980, 214, 1120, 816], clear: 1, start: () => tests(0), demo: [() => tests(0), () => tests(1), () => tests(2)] },
+  { cam: [3980, 214, 1120, 816], start: () => tests(0), demo: [() => tests(0), () => tests(1), () => tests(2)] },
   { cam: [1080, 440, 860, 590], on: ['k0', 'b1'], sun: [950, 580], needsHeat: 1, start: turn, demo: [() => { Object.assign(mine, { fires: 3, damp: 2, fan: 0 }); turn(); }, () => { Object.assign(mine, { fires: 1, damp: 0, fan: 1 }); turn(); }] },
-  { cam: [1000, 330, 2800, 700], tall: wide, on: ['b1', 'p1', 'p2', 'p3'], fire: 2 }];
+  { cam: [1000, 330, 2800, 700], tall: home, sun: [1790, 140], on: ['b1', 'p1', 'p2', 'p3'], fire: 2 }];
 const secs = [...document.querySelectorAll('#says section')], ALL = ['k0', 'k1', 'k2', 'k3', 'b1', 'p1', 'p2', 'p3', 'air', 'damp', 'glow', 'fan', 'replied', 'yes'];
 let at = 0;
 function go(i, first) {
@@ -181,8 +177,8 @@ function go(i, first) {
   css('--heat', s.heat ?? .25); css('--hot', s.hot || 0); css('--in', 0); css('--sw', s.sweat || 0); css('--ss', 1); [0, 1, 2].forEach(j => css('--o' + j, 1)); fire(s.fire ?? 0); board(0); css('--soak', 0);
   if (s.needsHeat && !window.Heat) addEventListener('load', () => go(at, true), { once: true }); else { s.start?.(); if (!playing()) s.auto?.(); }
   fly(frame(s));
-  $('prog').style.setProperty('--p', (at + .5) / S.length); [...$('prog').querySelectorAll('button')].forEach((b, j) => j === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-  $('back').disabled = !at; $('next').textContent = !at ? 'Start' : at === S.length - 1 ? 'Start again' : 'Next'; $('panel').scrollTop = 0;
+  [...$('prog').querySelectorAll('button')].forEach((b, j) => { b.parentNode.className = j < at ? 'past' : ''; j === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+  $('back').disabled = !at; $('next').textContent = !at ? 'Start' : at === S.length - 1 ? 'Start again' : 'Next'; $('next').classList.toggle('go', at < S.length - 1); $('panel').scrollTop = 0;
   if (!first) try { history.replaceState(null, '', '#' + id); } catch {}
 }
 const next = () => go(at === S.length - 1 ? 0 : at + 1);
@@ -201,20 +197,22 @@ function speak(text) {
 const heard = () => [...secs[at].querySelectorAll(document.body.classList.contains('deep') ? 'h1,h2,p,h3,li' : 'h1,h2,.say,h3,li')].map(x => x.textContent.trim().replace(/([^.?!])$/, '$1.')).join(' ');
 const out = () => $('c-' + secs[at].id)?.querySelector('.out')?.textContent || '';
 async function play() {
-  const me = ++run; $('play').setAttribute('aria-pressed', 'true'); settle(); if (at === S.length - 1) go(0);
+  const me = ++run; $('play').classList.add('on'); settle(); if (at === S.length - 1) go(0);
   while (me === run) {
     await speak(heard()); if (me !== run) return;
     for (const d of S[at].demo || []) { if (typeof d === 'number') { await wait(d); if (me === run) await speak(out()); } else { d(); if (typeof S[at].demo[1] !== 'number') { await wait(500); if (me === run) await speak(out()); } } if (me !== run) return; }
     if (at === S.length - 1) return halt(); go(at + 1); await wait(900);
   }
 }
-function halt() { run++; synth?.cancel(); $('play').setAttribute('aria-pressed', 'false'); }
+function halt() { run++; synth?.cancel(); $('play').classList.remove('on'); }
 
 /* ---------- wiring ---------- */
-$('prog').innerHTML = '<i></i><u></u>' + secs.map(s => `<li><button aria-label="${s.querySelector('h1,h2').textContent}" title="${s.querySelector('h1,h2').textContent}"></button></li>`).join('');
+const RISE = [[62, 145, 73], [228, 179, 42], [233, 122, 42], [212, 57, 43], [142, 27, 27]];   // the logo's bubbles, cool to hot
+const warm = t => { const k = Math.min(3, t * 4 | 0), f = t * 4 - k; return `rgb(${RISE[k].map((v, c) => Math.round(lerp(v, RISE[k + 1][c], f)))})`; };
+$('prog').innerHTML = secs.map((s, i) => `<li style="--h:${warm(i / (secs.length - 1))};--d:${10 + i * .7}px"><button aria-label="${s.querySelector('h1,h2').textContent}" title="${s.querySelector('h1,h2').textContent}"></button></li>`).join('');
 layout();
 const MAP = [[72.6,23.0,1],[92.6,23.8,1],[74.8,31.7,0],[74.6,15.8,1],[77.6,12.9,1],[77.7,13.2,1],[77.3,23.3,1],[85.8,20.2,0],[80.2,13.0,1],[77.1,28.6,0],[95.0,27.5,1],[87.2,23.6,0],[85.0,24.8,1],[73.8,15.4,0],[91.6,26.1,1],[75.1,15.3,1],[78.5,17.4,1],[78.4,17.2,1],[75.8,22.7,0],[75.8,26.8,1],[84.1,21.9,1],[78.8,14.5,1],[75.5,11.9,1],[76.4,10.2,1],[88.5,22.6,0],[75.8,11.2,1],[76.0,11.1,0],[94.1,27.3,0],[80.9,26.8,0],[74.9,12.9,0],[72.9,19.1,1],[76.7,12.3,0],[85.1,25.6,0],[92.7,11.6,1],[81.7,21.2,1],[81.8,17.1,1],[85.3,23.3,0],[78.1,11.8,1],[80.8,24.6,0],[72.7,21.1,1],[76.9,8.5,1],[78.0,8.7,1],[79.5,13.6,0],[73.9,24.6,1],[73.2,22.3,1],[82.9,25.4,0]], CITY = { 9: ['Delhi', 1], 30: ['Mumbai', -1], 8: ['Chennai', 1], 24: ['Kolkata', 1] };
-$('dots').innerHTML = MAP.map(([lon, lat, ok], i) => { const x = 4040 + (lon - 68) * 20.5, y = 846 - (lat - 7) * 22, c = CITY[i]; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="10" ${ok ? 'fill="#ffc83d"' : 'fill="none" stroke="#8f84c9" stroke-width="4"'}/>` + (c ? `<text x="${(x + c[1] * 20).toFixed(0)}" y="${(y + 11).toFixed(0)}" font-size="32" fill="#fff" text-anchor="${c[1] > 0 ? 'start' : 'end'}">${c[0]}</text>` : ''); }).join('');
+$('dots').innerHTML = MAP.map(([lon, lat, ok], i) => { const x = 4052 + (lon - 68) * 20.5, y = 846 - (lat - 7) * 22, c = CITY[i]; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="10" ${ok ? 'fill="#f3c03e"' : 'fill="none" stroke="#6fb39b" stroke-width="4"'}/>` + (c ? `<text x="${(x + c[1] * 20).toFixed(0)}" y="${(y + 11).toFixed(0)}" font-size="29" fill="#fff" text-anchor="${c[1] > 0 ? 'start' : 'end'}">${c[0]}</text>` : ''); }).join('');
 const hand = f => (...a) => { halt(); settle(); f(...a); };
 $('next').onclick = hand(next); $('back').onclick = hand(() => go(at - 1)); $('play').onclick = () => playing() ? halt() : play();
 $('prog').addEventListener('click', e => { const b = e.target.closest('button'); if (b) hand(go)([...$('prog').querySelectorAll('button')].indexOf(b)); });
@@ -232,7 +230,7 @@ const find = () => Math.max(0, secs.findIndex(s => '#' + s.id === location.hash)
 addEventListener('hashchange', hand(() => { if (find() !== at) go(find()); }));
 stage.classList.add('ready'); go(find(), true);
 // The lettering comes last, so a slow connection shows a working story first.
-new FontFace('Anek Latin', `url(${document.body.dataset.font})`, { weight: '500 700' }).load().then(f => document.fonts.add(f)).catch(() => {});
+new FontFace('Host Grotesk', `url(${document.body.dataset.font})`, { weight: '400 700' }).load().then(f => document.fonts.add(f)).catch(() => {});
 // After this visit the story opens from this device, even with no internet.
 addEventListener('load', () => navigator.serviceWorker?.register('story-sw.js', { scope: 'story.html' }).catch(() => {}));
 }
