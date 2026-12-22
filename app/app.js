@@ -1,4 +1,6 @@
 {
+/* Fonts load last, so a slow connection never holds the page back. */
+const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wght@400..800&family=Anek+Gujarati:wght@400..800&display=swap'; document.head.append(fl);
 const H = window.Heat, D = window.SIMMMER_DEMO, EV = window.SIMMMER_EVIDENCE, ST = window.SIMMMER_STATIONS, W = window.SIMMMER_WORDS;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
