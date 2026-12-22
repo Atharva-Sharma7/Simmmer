@@ -18,6 +18,8 @@ Open `app/index.html` in a browser. There is nothing to install. The example, re
 | Evidence | Accuracy, including where the forecast does not win |
 | User tests | A log of who tested it, what they said and what changed |
 
+Live site: https://simmmer-nu.vercel.app/
+
 To plan for a real site, choose **My workplace: live forecast** in the Plan tab. Add a logger file whose first line is `time,air_c,rh_pct,globe_c`.
 
 ## What is in this repository
@@ -36,7 +38,7 @@ To plan for a real site, choose **My workplace: live forecast** in the Plan tab.
 | Forecast correction | Tested on 46 weather stations, March to June 2026. Error 14 to 15% lower, 1 to 5 days ahead |
 | Site learning in this app | Tested with weather stations standing in for workplaces |
 | WBGT calculation | Matches the team's Python code on 144 cases. Not checked against a real meter |
-| Live forecast | Built and tested against a stand-in service, not yet against Open-Meteo itself |
+| Live forecast | Works. Checked on the live site against Open-Meteo on 22 December 2026, without a logger file |
 | Kitchen in the example | **Simulated.** Only its weather and forecasts are real |
 | Logger hardware | Not built |
 | Workplace pilot and user tests | Not started |
