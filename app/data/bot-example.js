@@ -1,0 +1,2 @@
+/* Heat score by hour in the site's example kitchen (made-up kitchen, real weather). Made by tests/make_bot_example.js */
+(function (r, d) { if (typeof module === 'object' && module.exports) module.exports = d; else r.SIMMMER_BOT_EXAMPLE = d; })(typeof self !== 'undefined' ? self : this, {"date":"2026-05-09","w":[24.89,25.17,25.73,26.23,26.6,26.15,26.15,26.4,27.02,27.52,28.75,30.78,32.39,32.67,30.59,29.51,29.27,28.55,28.3,29.08,30.24,28.81,26.63,26.17]});

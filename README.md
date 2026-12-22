@@ -16,6 +16,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 | Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
 | Proof | Accuracy, what it does not prove yet, and a check of any station's 2026 season |
+| WhatsApp chat (button on Home) | Demo of the WhatsApp bot on two pretend phones, a manager's and a worker's, in eight languages |
 | User tests (link at the foot of each page) | A log of who tested it, what they said and what changed |
 
 Live site: https://simmmer-nu.vercel.app/
@@ -26,7 +27,8 @@ To plan for a real site, choose **My city, live** on the Try it page. A sensor f
 
 | Folder | Contents |
 |---|---|
-| `app/` | The web app. This is the only folder Vercel serves (`vercel.json`, `.vercelignore`) |
+| `app/` | The web app. Vercel serves this folder and runs `api/`, nothing else (`vercel.json`, `.vercelignore`) |
+| `api/` | The WhatsApp bot's server part. Does nothing until the settings in `docs/whatsapp-setup.md` are filled in |
 | `tests/`, `research/` | Calculation tests, and scripts that recheck the accuracy numbers |
 | `docs/` | What Phase 2 still needs |
 | `phase-1/` | The team's original files: deck, evidence, parts list, mockups, forecast backtest |
@@ -42,7 +44,8 @@ To plan for a real site, choose **My city, live** on the Try it page. A sensor f
 | Kitchen in the example | **Simulated.** Only its weather and forecasts are real |
 | Logger hardware | Not built |
 | Workplace pilot and user tests | Not started |
-| Hindi and Gujarati wording | Needs a native reader |
+| WhatsApp bot | Tested with made-up WhatsApp requests. **Not connected to WhatsApp yet**, no real message sent |
+| All wording except English | Drafted by AI. Needs a native reader for each language |
 
 ## How the plan is made
 
@@ -56,7 +59,7 @@ With no logger data the app will not show a board, because an outdoor forecast c
 ## Check the work
 
 ```
-node --test tests/heat.test.js
+node --test tests/heat.test.js tests/bot.test.js
 python research/recheck_46_stations.py <folder with pred_test.parquet and daily_test.parquet>
 ```
 
