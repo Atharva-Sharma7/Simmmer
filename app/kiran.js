@@ -96,28 +96,33 @@ window.SimmmerStory = function ({ H, $, clock, span, list, boardHtml, start3d, m
   let auto = 0; chart(0); near($('learnSvg'), () => { if (calm) return chart(28); const q = [1, 7, 28]; auto = setInterval(() => { chart(q.shift()); if (!q.length) clearInterval(auto); }, 1500); }, '-25% 0px');
 
   /* ---------- the chat, answered by the real bot code ---------- */
-  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
-  const rich = (n, t) => { for (const s of t.split(/(\*[^*\n]+\*|_[^_\n]+_)/)) n.append(/^\*.+\*$/.test(s) ? el('b', '', s.slice(1, -1)) : /^_.+_$/.test(s) ? el('i', '', s.slice(1, -1)) : s); return n; };
-  const bring = src => new Promise((ok, no) => { const t = el('script'); t.src = src; t.onload = ok; t.onerror = no; document.body.append(t); });
-  let bot = null, run = 0; const boss = $('chatBoss'), team = $('chatTeam'), lb = $('langBoss'), lt = $('langTeam');
+  const bring = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.body.append(t); });
+  const look = () => new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'chat.css'; l.onload = ok; l.onerror = no; document.head.append(l); });
+  let bot = null, boss = null, team = null, run = 0, told = false; const bossBox = $('chatBoss'), teamBox = $('chatTeam'), teamPhone = $('teamPhone'), lb = $('langBoss'), lt = $('langTeam');
   const P = { ...PLAN, date: S.date, sensor: true, place: '23.03,72.58' }, named = t => t.replace(/^\*[^*]*\*/, `*${S.name}*`);
-  const say = (log, t, c = '') => { const m = rich(el('div', 'm ' + c), t); log.append(m); log.scrollTop = log.scrollHeight; return m; };
-  async function typing(log, ms) { const d = el('div', 'dots'); d.append(el('i'), el('i'), el('i')); log.append(d); log.scrollTop = log.scrollHeight; await wait(ms); d.remove(); }
-  function ask(items) { const o = el('div', 'opts'); for (const [t, f] of items) { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => { o.remove(); say(boss, t, 'me'); f(); }); o.append(b); } boss.append(o); boss.scrollTop = boss.scrollHeight; }
+  const teamPlan = () => team.show({ text: named(bot.workerPlan(P, lt.value).text) });
   async function tell(me) {
-    await typing(boss, 700); if (me !== run) return; say(boss, bot.W[lb.value].sent);
-    $('teamPhone').classList.add('awake'); await typing(team, 900); if (me !== run) return; team.textContent = ''; say(team, named(bot.workerPlan(P, lt.value).text)); $('teamPhone').classList.add('buzz'); $('chatDone').hidden = false;
+    await boss.typing(1100); if (me !== run) return; boss.show({ text: bot.W[lb.value].sent });
+    teamPhone.classList.add('awake'); await team.typing(1100); if (me !== run) return; teamPlan(); team.buzz(); told = true; $('chatDone').hidden = false;
   }
+  // The buttons of an answered message stop working, as only one answer makes sense here.
+  let open = null;
+  async function tap(x) {
+    if (!open || !open.includes(x)) return; open = null; const me = run; boss.mine(x.title);
+    if (x.id !== 'no') return tell(me);
+    await boss.typing(1100); if (me !== run) return; const w = bot.W[lb.value]; ask(w.least, [{ id: 'team', title: w.team }]);
+  }
+  function ask(text, buttons) { open = buttons; boss.show({ text, buttons }); }
   async function begin() {
-    const me = ++run, w = bot.W[lb.value]; boss.textContent = team.textContent = ''; $('teamPhone').classList.remove('awake', 'buzz'); $('chatDone').hidden = true; team.append(el('p', 'quiet', "Waiting for Kiran's answer"));
-    await typing(boss, 900); if (me !== run) return; say(boss, named(bot.managerPlan(P, lb.value).text));
-    ask([[w.yes, () => tell(me)], [w.no, async () => { await typing(boss, 700); if (me !== run) return; say(boss, w.least); ask([[w.team, () => tell(me)]]); }]]);
+    const me = ++run, w = bot.W[lb.value]; told = false; open = null; boss.clear(); team.clear("Waiting for Kiran's answer"); teamPhone.classList.remove('awake'); $('chatDone').hidden = true;
+    await boss.typing(1100); if (me !== run) return; ask(named(bot.managerPlan(P, lb.value).text), [{ id: 'yes', title: w.yes }, { id: 'no', title: w.no }]);
   }
   near($('whatsapp'), async () => {
-    try { await bring('bot-words.js'); window.SIMMMER_BOT_EXAMPLE ||= { date: S.date, w: [] }; await bring('bot.js'); } catch { boss.append(el('p', 'quiet', 'The chat did not load. Check the connection.')); return; }
-    bot = window.SimmmerBot; for (const s of [lb, lt]) for (const l of bot.LANGS) { const o = el('option', '', bot.W[l].name); o.value = l; s.append(o); }
-    lb.value = 'en'; lt.value = 'gu'; near(boss, begin, '-20% 0px');
-    lb.addEventListener('change', begin); lt.addEventListener('change', () => { if ($('teamPhone').classList.contains('buzz')) { team.textContent = ''; say(team, named(bot.workerPlan(P, lt.value).text)); } }); $('chatAgain').addEventListener('click', begin);
+    try { window.SIMMMER_BOT_EXAMPLE ||= { date: S.date, w: [] }; await Promise.all([look(), bring('chat.js'), bring('bot-words.js').then(() => bring('bot.js'))]); } catch { bossBox.textContent = 'The chat did not load. Check the connection.'; return; }
+    bot = window.SimmmerBot; boss = window.SimmmerChat(bossBox, { owner: "Kiran's phone", onTap: tap }); team = window.SimmmerChat(teamBox, { owner: "A worker's phone" });
+    for (const s of [lb, lt]) for (const l of bot.LANGS) { const o = document.createElement('option'); o.textContent = bot.W[l].name; o.value = l; s.append(o); }
+    lb.value = 'en'; lt.value = 'gu'; near(bossBox, begin, '-20% 0px');
+    lb.addEventListener('change', begin); lt.addEventListener('change', () => { if (told) { team.clear(); teamPlan(); } }); $('chatAgain').addEventListener('click', begin);
   });
 
   /* ---------- the board for the team ---------- */

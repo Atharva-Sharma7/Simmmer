@@ -27,6 +27,15 @@
     if (!p) throw new Error('no forecast hours');
     return { ...p, date: x.date, sensor: x.sensor, place };
   }
+  /* A plan made on the visitor's phone (phone.js, handOver). Its place is 'mine', so it is never replaced by a forecast.
+   * kind = measured (a few readings in the room), weather (outdoor forecast) or example. Returns null if anything is off. */
+  function ownPlan(x) {
+    const spans = s => Array.isArray(s) && s.every(a => Array.isArray(a) && a.length === 2 && a.every(h => Number.isInteger(h) && h >= 0 && h <= 24) && a[0] < a[1]);
+    if (!x || x.v !== 1 || !['measured', 'weather', 'example'].includes(x.kind) || !LANGS.includes(x.lang) || ![0, 1, 2].includes(x.level)) return null;
+    if (!/^\d{4}-\d\d-\d\d$/.test(x.date) || !Date.parse(x.date) || !/^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(x.place) || !Number.isFinite(x.rest) || x.rest < 0 || x.rest > 60) return null;
+    if (![x.highSpans, x.cautionSpans, x.heavySpans].every(spans) || !x.heavySpans.length || (x.level && !(x.level === 2 ? x.highSpans : x.cautionSpans).length)) return null;
+    return { kind: x.kind, lang: x.lang, level: x.level, rest: x.rest, highSpans: x.highSpans, cautionSpans: x.cautionSpans, heavySpans: x.heavySpans, date: x.date, at: x.place, place: 'mine', sensor: x.kind !== 'weather' };
+  }
   const n12 = h => (h + 11) % 12 + 1;
   const part = h => (h %= 24) < 4 ? 3 : h < 12 ? 0 : h < 16 ? 1 : h < 20 ? 2 : 3;
   function when(spans, l) {
@@ -47,14 +56,16 @@
   function lines(p, l) {
     const w = W[l], hot = p.level === 2 ? p.highSpans : p.cautionSpans;
     return {
-      place: placeName(p.place, l), date: dateText(p.date, l),
+      place: placeName(p.at || p.place, l), date: dateText(p.date, l),
       heat: p.level ? `${w.level[p.level]}: ${when(hot, l)}` : w.level[0],
       heavy: `${w.heavy}: ${when(p.heavySpans, l)}`, rest: p.rest ? w.rest(p.rest) : w.restMore, water: w.water, dizzy: w.dizzy,
-      note: p.place === 'demo' ? w.example : p.sensor ? '' : w.outdoor
+      note: p.place === 'demo' || p.kind === 'example' ? w.example : p.sensor ? '' : w.outdoor
     };
   }
   const dot = p => p.level === 2 ? '🔴' : p.level === 1 ? '🟠' : p.sensor ? '🟢' : '🌤️';   // no green light without a sensor
-  const heat = (p, x) => `${dot(p)} *${x.heat}*\n${x.note ? `_${x.note}_\n\n` : ''}`;   // the limits of the number sit right under it
+  // A few readings on a phone are not enough to call a room normal, so that line is left out.
+  const unsure = p => p.place === 'mine' && p.sensor && !p.level;
+  const heat = (p, x) => `${unsure(p) ? '' : `${dot(p)} *${x.heat}*\n`}${x.note ? `_${x.note}_\n\n` : ''}`;   // the limits of the number sit right under it
   function managerPlan(p, l) {
     const w = W[l], x = lines(p, l), key = ['b', p.place, p.date];
     return { text: `*${x.place}*\n${x.date}\n\n${heat(p, x)}💪 ${x.heavy}\n🪑 ${x.rest}\n💧 ${x.water}\n\n${w.ask}`,
@@ -63,7 +74,7 @@
   function workerPlan(p, l) {
     const w = W[l], x = lines(p, l);
     return { text: `*${x.place}*\n${x.date}\n\n${heat(p, x)}🪑 ${x.rest}\n💧 ${x.water}\n🤝 ${x.dizzy}`,
-      buttons: [{ id: id('sick', l, 'w'), title: w.ill }, { id: id('where', l, 'w'), title: w.other }] };
+      buttons: [{ id: id('ok', l, 'w'), title: w.yes }, { id: id('sick', l, 'w'), title: w.ill }, { id: id('where', l, 'w'), title: w.other }] };
   }
 
   /* ---------- the conversation ---------- */
@@ -90,21 +101,23 @@
    * Returns { messages, me, tell }. tell = the plan to send to the workers now. */
   async function reply(input, me = {}, get) {
     const out = (messages, more = {}, tell) => ({ messages, me: { ...me, ...more }, tell });
+    const find = place => place === 'mine' ? me.own : planFor(place, get);   // own = the visitor's plan, in the demo page only
     const plan = async (l, r, place) => {
-      try { const p = await planFor(place, get); return out([r === 'b' ? managerPlan(p, l) : workerPlan(p, l)], { lang: l, role: r, asked: r === 'b' ? [place, p.date] : null }); }
+      try { const p = await find(place); return out([r === 'b' ? managerPlan(p, l) : workerPlan(p, l)], { lang: l, role: r, asked: r === 'b' ? [place, p.date] : null }); }
       catch (e) { return out([{ text: W[l].fail, buttons: [{ id: id('plan', l, r, place), title: '🔄' }, { id: id('where', l, r), title: W[l].other }] }], { lang: l, role: r }); }
     };
     if (input.id != null) {
       const [cmd, l, r, place, date] = String(input.id).split('|');
-      if (!LANGS.includes(l) || (r && r !== 'w' && r !== 'b') || (place && place !== 'demo' && !/^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(place))) return out(askLang());
+      if (!LANGS.includes(l) || (r && r !== 'w' && r !== 'b') || (place && place !== 'demo' && !(place === 'mine' && me.own) && !/^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(place))) return out(askLang());
       if (cmd === 'lang') return out(askRole(l), { lang: l });
       if (cmd === 'role' && r) return place ? plan(l, r, place) : out(askWhere(l, r), { lang: l, role: r });
       if (cmd === 'where' && r) return out(askWhere(l, r), { lang: l, role: r });
       if (cmd === 'plan' && r && place) return plan(l, r, place);
+      if (cmd === 'ok') return out([{ text: `👍\n💧 ${W[l].water}` }], { lang: l });
       if (cmd === 'sick') return out(sick(l), { lang: l });
       if (cmd === 'no' && place) return out([{ text: W[l].least, buttons: [{ id: id('team', l, 'b', place, date), title: W[l].team }, { id: id('where', l, 'b'), title: W[l].other }] }], { lang: l, role: 'b' });
       if ((cmd === 'yes' || cmd === 'team') && place) {
-        let p; try { p = await planFor(place, get); } catch (e) { return plan(l, 'b', place); }
+        let p; try { p = await find(place); } catch (e) { return plan(l, 'b', place); }
         if (date && date !== p.date) return out([managerPlan(p, l)], { lang: l, role: 'b' });   // an old message: show tomorrow's plan instead
         const own = me.team && place === me.place;
         return out([{ text: own ? W[l].sent : W[l].forward }, { text: workerPlan(p, l).text }], { lang: l, role: 'b' }, own ? p : undefined);
@@ -128,5 +141,5 @@
     if (/^\s*(hi|hello|hey|namaste|start|menu|नमस्ते|नमस्कार|નમસ્તે|নমস্কার|வணக்கம்|నమస్తే|ನಮಸ್ಕಾರ)/i.test(text)) return out(askRole(l), { lang: l });
     return out([{ ...(me.role ? askWhere(l, me.role) : askRole(l))[0], text: `${W[l].huh}` }], { lang: l });
   }
-  return { LANGS, W, reply, planFor, lines, managerPlan, workerPlan, when };
+  return { LANGS, W, reply, planFor, ownPlan, lines, managerPlan, workerPlan, when };
 });
