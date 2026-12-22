@@ -2,6 +2,11 @@
 window.SimmmerHome = function ({ H, $, esc, model, boardHtml, ST, showCity, clock, span, list, kitchen }) {
   /* one day in the example kitchen, from the same model the plan page uses */
   const day = model({ src: 'demo', today: 37, weeks: 3, air: 0.3 }).days[0];
+  /* the Simulator lab menu closes like any menu: a click elsewhere, or Escape */
+  const labs = $('labs');
+  document.addEventListener('click', e => { if (labs.open && !labs.contains(e.target)) labs.open = false; });
+  labs.addEventListener('keydown', e => { if (e.key === 'Escape' && labs.open) { labs.open = false; labs.querySelector('summary').focus(); } });
+
   /* 46 places */
   const gain = s => Math.round(100 * (1 - s.cor / s.pub)), srt = [...ST].sort((a, b) => a.name.localeCompare(b.name)), hues = ['food', 'repairs', 'company'];
   let k = 0;
