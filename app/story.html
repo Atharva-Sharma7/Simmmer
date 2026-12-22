@@ -7,8 +7,8 @@
 <meta name="description" content="An animated story that explains Simmmer in simple words: why a kitchen is hotter than the weather app says, and how a small sensor turns that into a plan for the next day.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#170f2e">
+<script src="story.js" defer></script><script src="heat.js" defer fetchpriority="low"></script>
 <style>
-@font-face{font-family:"Anek Latin";src:url(story.woff2) format("woff2");font-weight:500 700;font-display:swap}
 :root{--ink:#170f2e;--ink2:#3b2c72;--sky:#23b4c4;--gold:#ffc83d;--red:#e5402b;--leaf:#2fa35b;--night:0;--heat:.25;--hot:0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -79,10 +79,16 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
  #nav{bottom:-12px;padding-block:10px 12px;margin-bottom:-12px}#nav .btn{flex:1;min-width:0}#nav .go{flex:2}
  #bar .word{display:none}.four{gap:0 18px}
 }
+@media(max-width:400px){
+ #bar{gap:6px;padding-inline:9px}#bar .home{font-size:1.3rem;padding-inline:11px}#bar button{padding-inline:11px;white-space:nowrap}
+ .pick{gap:7px}.pick button{padding-inline:10px;font-size:1.02rem}
+}
+@media(max-width:400px) and (max-height:700px){#your-turn .say{display:none}}
 @media(max-height:520px) and (orientation:landscape){
  body{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.05fr);font-size:1rem}
  #panel{max-height:none;height:100vh;height:100dvh;min-height:0;grid-template:"t" auto "s" auto "c" 1fr "n" auto/minmax(0,1fr);padding-inline:16px}
- h1,h2{font-size:1.5rem}#says .say{font-size:1.05rem}
+ h1,h2{font-size:1.5rem}#says .say{font-size:1.05rem}.out{margin-top:6px;min-height:0;font-size:1.05rem}#ctl{padding-top:2px}
+ #bar{padding:6px 8px}#bar .word,#your-turn .say{display:none}#panel{padding-bottom:10px}#nav{bottom:-10px;padding-block:6px 10px;margin-bottom:-10px}
 }
 
 /* what moves in the picture */
@@ -168,7 +174,7 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
  <use href="#hd" y="-312"/>
 </g>
 <!-- a small worker for the other shops; shirt = currentColor -->
-<g id="worker"><path d="M-12-90v82M12-90v82" stroke="#3b2c72" stroke-width="19"/><path d="M-30-206q30-14 60 0l8 122h-76z" fill="currentColor"/><path d="M-26-198q-20 34 2 62M26-198l34 34" stroke="currentColor" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="-23" cy="-134" r="8" fill="#a2603a"/><circle cx="62" cy="-162" r="8" fill="#a2603a"/><circle cy="-238" r="25" fill="#a2603a"/><path d="M-26-240c-4-34 56-34 52 0z" fill="#fff"/></g>
+<g id="worker"><path d="M-12-90v82M12-90v82" stroke="#3b2c72" stroke-width="19"/><path d="M-30-206q30-14 60 0l8 122h-76z" fill="currentColor"/><path d="M-26-198q-20 34 2 62M26-198l34 34" stroke="currentColor" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="-23" cy="-134" r="8" fill="#a2603a"/><circle cx="62" cy="-162" r="8" fill="#a2603a"/><circle cy="-238" r="25" fill="#a2603a"/><path d="M-26-240c-4-34 56-34 52 0z" fill="#fff"/><path d="M0-224q7 7 14 0M0-234h.1M15-234h.1" fill="none" stroke="#221a38" stroke-width="5" stroke-linecap="round"/></g>
 <!-- the sensor: 0,0 is where the rod meets the bar -->
 <g id="sensor">
  <path d="M-70 22V0H70v22" fill="none" stroke="#3b2c72" stroke-width="7" stroke-linejoin="round"/>
@@ -257,7 +263,7 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
   <path d="M3620 896h128v16q-34 4-40 34l14 54h-76l14-54q-6-30-40-34z" fill="#170f2e"/><path d="M3640 880h70v16h-70z" fill="#f4581c"/><g id="spark" stroke="#ffc83d" stroke-width="6" stroke-linecap="round"><path d="M3676 866v-34M3654 868l-18-28M3698 868l20-26M3640 878l-28-12M3712 878l26-10"/></g>
   <path d="M3690 690l8-14h16l8 14 16 2 6 16-10 13 4 16-13 10-14-7-14 7-13-10 4-16-10-13 6-16z" fill="#8d88c9"/><circle cx="3706" cy="714" r="10" fill="#c9c2f2"/>
   <use href="#worker" x="3535" y="1000" color="#e5402b"/></g>
- <g class="v k1" transform="translate(2232 752) scale(.8)"><use href="#rod"/><use href="#sensor"/></g><g class="v k2" transform="translate(2832 752) scale(.8)"><use href="#rod"/><use href="#sensor"/></g><g class="v k3" transform="translate(3432 752) scale(.8)"><use href="#rod"/><use href="#sensor"/></g>
+ <g class="v k1" transform="translate(2228 752) scale(.68)"><use href="#rod"/><use href="#sensor"/></g><g class="v k2" transform="translate(2828 752) scale(.68)"><use href="#rod"/><use href="#sensor"/></g><g class="v k3" transform="translate(3428 752) scale(.68)"><use href="#rod"/><use href="#sensor"/></g>
  <use class="v p1" href="#sign" transform="translate(2222 742) scale(.62)" style="--c:#ffc83d;--s0:0;--s1:1"/><use class="v p2" href="#sign" transform="translate(2822 742) scale(.62)" style="--c:#e5402b;--s0:0;--s2:1"/><use class="v p3" href="#sign" transform="translate(3422 742) scale(.62)"/>
 </g>
 
@@ -267,8 +273,8 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
  <path d="M1034 480h26v520h-26zM1940 480h26v520h-26z" fill="#b8472a"/><path d="M1034 560h26M1034 640h26M1034 720h26M1034 800h26M1034 880h26M1940 560h26M1940 640h26M1940 720h26M1940 800h26M1940 880h26" stroke="#8f321a" stroke-width="4"/>
  <path d="M990 496 1500 340l510 156" fill="none" stroke="#6f8796" stroke-width="40"/><path d="M990 490 1500 334l510 156" fill="none" stroke="#b9cbd6" stroke-width="30" stroke-dasharray="13 7"/>
  <path d="M1486 320h28v26h-28z" fill="#6f8796"/>
- <g id="shimmer" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M1230 372q-12-18 0-34t0-34M1330 342q-12-18 0-34t0-34M1670 342q-12-18 0-34t0-34M1770 372q-12-18 0-34t0-34"/></g>
- <g transform="rotate(16.8 1680 402)"><path d="M1580 372h200v62h-200z" fill="#c22d6b"/><path d="M1586 378h188v50h-188z" fill="none" stroke="#ffc83d" stroke-width="3"/><text x="1680" y="420" font-size="46" fill="#fff" text-anchor="middle">Tiffin</text></g>
+ <g id="shimmer" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M1230 372q-12-18 0-34t0-34M1330 342q-12-18 0-34t0-34M1580 322q-12-18 0-34t0-34M1880 412q-12-18 0-34t0-34"/></g>
+ <g transform="translate(56 -62) rotate(16.8 1680 402)"><path d="M1610 430v24M1750 430v24" stroke="#6f8796" stroke-width="9"/><path d="M1580 372h200v62h-200z" fill="#c22d6b"/><path d="M1586 378h188v50h-188z" fill="none" stroke="#ffc83d" stroke-width="3"/><text x="1680" y="420" font-size="46" fill="#fff" text-anchor="middle">Tiffin</text></g>
  <g font-size="54" text-anchor="middle" fill="#fff"><path d="M2140 548h440v86h-440zM2740 548h440v86h-440zM3340 548h440v86h-440z" fill="#170f2e"/><text x="2360" y="611">Laundry</text><text x="2960" y="611">Bakery</text><text x="3560" y="611">Workshop</text></g>
  <path d="M2140 640h440M2740 640h440M3340 640h440" stroke="#b9cbd6" stroke-width="16" stroke-dasharray="14 6"/>
 </g>
@@ -290,7 +296,7 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
  <g id="fx-air" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M1424 850q-22-30 0-60t0-60 0-60"/><path d="M1384 800q-22-30 0-60t0-60 0-60"/><path d="M1622 706q-18-26 0-50t0-50"/></g>
  <g id="fx-damp" fill="#1f8fd6"><use href="#drop" x="1432" y="640"/><use href="#drop" x="1400" y="720"/><use href="#drop" x="1446" y="780"/><use href="#drop" x="1410" y="850"/><use href="#drop" x="1470" y="580"/><use href="#drop" x="1604" y="620"/><use href="#drop" x="1636" y="690"/><use href="#drop" x="1580" y="586"/><use href="#drop" x="1660" y="600"/></g>
  <g id="fx-glow" fill="none" stroke="#f4581c" stroke-width="9" stroke-linecap="round" stroke-dasharray="16 16"><path d="M1672 834 1592 800M1672 822 1586 740M1684 812 1576 672M1672 846 1600 872"/></g>
- <g id="rays" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 18"><g stroke="#e5402b"><path class="r1" d="M1684 806 1494 616"/><path class="r2" d="M1784 800 1500 600"/><path class="r3" d="M1700 826 1482 630"/></g><path class="r1" stroke="#fff" d="M1672 832 1366 650 1236 790"/></g>
+ <g id="rays" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 18"><g stroke="#e5402b"><path class="r1" d="M1684 806 1494 616"/><path class="r2" d="M1784 800 1500 600"/><path class="r3" d="M1700 826 1482 630"/></g><path class="r1" stroke="#e5402b" d="M1672 832 1376 652"/></g>
  <g id="reads" font-size="54" text-anchor="middle"><rect x="1264" y="428" width="112" height="92" rx="12" fill="#fff"/><text id="r-air" x="1323" y="482" fill="#170f2e">33°</text><text x="1320" y="509" font-size="25" fill="#170f2e">air</text><rect x="1404" y="428" width="112" height="92" rx="12" fill="#0d0820"/><text id="r-ball" x="1463" y="482" fill="#ffc83d">35°</text><text x="1460" y="509" font-size="25" fill="#fff">ball</text></g>
  <g id="huh"><path d="M1206 560h236q16 0 16 16v72q0 16-16 16h-2l44 34-92-34h-186q-16 0-16-16v-72q0-16 16-16z" fill="#fff"/><text x="1324" y="630" font-size="44" text-anchor="middle" fill="#170f2e">33°? No way!</text></g>
  <g id="msg"><path d="M500 456h352q18 0 18 18v216l24 22-24 6v68q0 18-18 18H500q-18 0-18-18V474q0-18 18-18z" fill="#fff"/><g font-size="29" fill="#170f2e"><text x="506" y="500">Tomorrow in the kitchen:</text><text x="506" y="536" fill="#c22a17">high heat 12 to 2 PM.</text><text x="506" y="580">Heaviest work 6 to 8 AM</text><text x="506" y="614">or after 10 PM.</text><text x="506" y="658">Rest 10 minutes every hour</text><text x="506" y="692">from 12 to 2 PM.</text><text x="506" y="736">Can you do this?</text><text x="506" y="770">Reply YES or NO</text></g><g id="reply"><rect x="700" y="822" width="150" height="66" rx="16" fill="#2fa35b"/><text id="yn" x="775" y="869" font-size="40" fill="#fff" text-anchor="middle">YES</text></g></g>
@@ -309,7 +315,7 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
 <div id="says" aria-live="polite">
 <section id="start" class="on"><h1>Why is Asha’s kitchen so hot?</h1>
  <p class="say">A short story about Simmmer: a small sensor and a daily plan that help people who work in hot places.</p>
- <p class="tiny">Asha, Ravi and the kitchen are made up. The weather and the test results are real.</p>
+ <p class="tiny">Asha, Ravi, the kitchen and its readings are made up. The weather and the test results are real.</p>
  <p class="deep">Simmmer is a student project by team SunriseCollector for the Global Sustainability Challenge 2026–27. It corrects the free public weather forecast for one workplace, so whoever plans the shift knows the dangerous hours up to five days ahead.</p></section>
 <section id="forecast"><h2>The app says 33°</h2>
  <p class="say">Weather apps look at the whole city. Stations like this one measure the air outside, in the open.</p>
@@ -324,8 +330,8 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
  <p class="say">It hangs near Asha and feels all three kinds of heat. It’s a design for now. We haven’t built it yet.</p>
  <p class="deep">The design uses a 50 mm steel ball painted matt black with a temperature probe in the middle, an air and dampness sensor inside a stack of white plates, and a small ESP32 computer with a clock and a memory card. The parts for one cost about ₹2,800 before shipping. Before anyone relies on it, it must run beside a proper heat stress meter.</p></section>
 <section id="black-ball"><h2>Why a black ball?</h2>
- <p class="say">Black soaks up glowing heat. White bounces it away. Turn up the fire and watch the two numbers.</p>
- <p class="deep">No chemicals and no reaction. The ball takes in heat rays you can’t see, called infrared, and loses heat to the moving air until the two balance. From the ball, the air and the breeze, Simmmer works out how strong the glow is. For now it assumes the breeze and doesn’t measure it.</p></section>
+ <p class="say">The black ball soaks up glowing heat. The white plates work like an umbrella. Turn up the fire and watch both numbers.</p>
+ <p class="deep">No chemicals and no reaction. The ball takes in heat rays, mostly infrared that you can’t see, and loses heat to the moving air until the two balance. From the ball, the air and the breeze, Simmmer works out how strong the glow is. For now it assumes the breeze and doesn’t measure it. These are example numbers.</p></section>
 <section id="learning"><h2>Three weeks of watching</h2>
  <p class="say">Each star is one reading. The higher the star, the hotter the kitchen was than the city forecast.</p>
  <p class="deep">For each hour of the day, Simmmer averages the gap between sensor and forecast, separately for air, damp and glow. When there are only a few readings, it leans on the kitchen’s overall average, so one odd day can’t fool it. The weather here is real, from Ahmedabad in April and May 2026. The kitchen readings are made up.</p></section>
@@ -367,5 +373,4 @@ input::-moz-range-thumb{width:36px;height:36px;border:3px solid var(--ink);borde
 </div>
 <div id="nav"><button class="btn" id="back">Back</button><button class="btn go" id="next">Start</button></div>
 </div>
-<script src="heat.js" defer></script><script src="story.js" defer></script>
 </body></html>
