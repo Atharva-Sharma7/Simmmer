@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simmmer heat planner</title>
+<meta name="claude:search" content="Simmmer is a working prototype of a heat planner for one workplace. The person who sets the shift sees tomorrow's heat hour by hour, a work and rest plan, and a picture board in English, Hindi or Gujarati. It also replays real 2026 forecasts for 46 Indian weather stations, shows forecast accuracy, and keeps a user-test log. Dark aubergine and orange look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <a class="mark" href="#plan" aria-label="Simmmer, go to the plan">
+    <svg viewBox="0 0 40 64" width="30" height="48" aria-hidden="true"><circle cx="20" cy="6" r="4.5" fill="#a32a2a"/><circle cx="25" cy="18" r="4" fill="#ef4b3f"/><circle cx="17" cy="28" r="3.4" fill="#f07a28"/><circle cx="23" cy="36" r="2.6" fill="#f5b62e"/><circle cx="20" cy="51" r="11" fill="#faf3e8"/><circle cx="20" cy="51" r="2.4" fill="#1b1118"/></svg>
+    <span>Sim<b>m</b>mer</span></a>
+  <nav aria-label="Sections"><a href="#plan">Plan</a><a href="#board">Board</a><a href="#replay">Replay</a><a href="#evidence">Evidence</a><a href="#testing">User tests</a></nav>
+</header>
+
+<main>
+<section id="v-plan">
+  <div class="band stage">
+    <div class="stagehead">
+      <div><p class="where" id="where"></p><h1 id="headline"></h1><p class="sub" id="subline"></p></div>
+      <p class="tag" id="srcTag"></p>
+    </div>
+    <div id="days" class="days" role="group" aria-label="Day to plan"></div>
+    <div id="bars" class="bars" role="img"></div>
+    <div class="key"><span><i class="s0"></i>Normal, under 31</span><span><i class="s1"></i>Caution, 31 to 32</span><span><i class="s2"></i>High heat, 32 or more</span><span><i class="pub"></i>Public forecast alone, in shade</span><span>Numbers are estimated WBGT in °C</span></div>
+  </div>
+  <div class="band cols">
+    <div>
+      <h2>Plan for the shift</h2>
+      <ol id="steps" class="steps"></ol>
+      <p id="strict" class="note"></p>
+      <div class="row"><button id="copyPlan" class="main">Copy message for the shift-setter</button><a class="btn" href="#board">Open the worker board</a></div>
+      <p id="planMsg" class="msg" role="status"></p>
+      <h2>Was the forecast right?</h2>
+      <div id="check"></div>
+    </div>
+    <form id="ctl" class="panel" onsubmit="return false">
+      <h2>This workplace</h2>
+      <label for="src">Data</label>
+      <select id="src"><option value="demo">Example: simulated kitchen, real Ahmedabad weather</option><option value="live">My workplace: live forecast</option></select>
+      <div id="demoCtl">
+        <label for="today">Planning on the evening of <output id="todayOut"></output></label>
+        <input id="today" type="range" min="28" max="60" value="37">
+        <label for="weeks">Logger stayed for <output id="weeksOut"></output></label>
+        <input id="weeks" type="range" min="0" max="3" value="3">
+      </div>
+      <div id="liveCtl" hidden>
+        <div class="two"><div><label for="lat">Latitude</label><input id="lat" inputmode="decimal" value="23.03"></div><div><label for="lon">Longitude</label><input id="lon" inputmode="decimal" value="72.58"></div></div>
+        <label for="csv">Logger file, CSV (optional)</label>
+        <input id="csv" type="file" accept=".csv,text/csv">
+        <p class="hint">First line: <code>time,air_c,rh_pct,globe_c</code>. Times like 2027-01-10T13:00, local clock.</p>
+        <button id="load" class="main" type="button">Get the forecast</button>
+        <p id="liveMsg" class="msg" role="status"></p>
+      </div>
+      <label for="site">Workplace name</label><input id="site" maxlength="40" value="Kitchen, stove line">
+      <div class="two"><div><label for="from">Shift starts</label><select id="from"></select></div><div><label for="to">Shift ends</label><select id="to"></select></div></div>
+      <label for="work">Work</label>
+      <select id="work"><option value="233">Light (200 kcal/h)</option><option value="349" selected>Moderate (300 kcal/h)</option><option value="465">Heavy (400 kcal/h)</option></select>
+      <div class="two"><div><label for="heavy">Hours of heavy work</label><select id="heavy"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div><label for="air">Air movement</label><select id="air"><option value="0.1">Still</option><option value="0.3" selected>Slight</option><option value="1">Fan</option></select></div></div>
+      <label class="tick"><input id="accl" type="checkbox" checked> Everyone is used to the heat</label>
+    </form>
+  </div>
+</section>
+
+<section id="v-board" hidden>
+  <div class="band boardwrap">
+    <div class="boardctl"><h1>Board for the workplace</h1>
+      <p>Hang it where the work happens. It uses shape, colour and pictures, so it works without reading.</p>
+      <label for="lang">Language</label><select id="lang"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option><option value="en">English</option></select>
+      <div class="row"><button id="say" class="main">Play voice note</button><button id="print">Print</button></div>
+      <p id="sayMsg" class="msg" role="status"></p>
+      <h2>What the voice note says</h2><p id="voice" class="voice"></p>
+      <p class="note">The Hindi and Gujarati wording still needs a check by a native reader before any worker sees it.</p></div>
+    <div id="board" class="board"></div>
+  </div>
+</section>
+
+<section id="v-replay" hidden>
+  <div class="band">
+    <h1>Replay the 2026 hot season</h1>
+    <p class="lead">Pick a city. Grey is what was measured, blue is the public forecast, orange is the corrected one. Both forecasts were made before the day; the correction learned only from 2024 and 2025.</p>
+    <div class="row filt"><div><label for="stn">Weather station</label><select id="stn"></select></div><div><label for="lead">Forecast made</label><select id="lead"><option value="1">1 day ahead</option><option value="2" selected>2 days ahead</option><option value="3">3 days ahead</option><option value="4">4 days ahead</option><option value="5">5 days ahead</option></select></div></div>
+    <div id="rstats" class="stats"></div>
+    <div class="key ink"><span><i class="ln" style="background:var(--obs)"></i>Measured</span><span><i class="ln" style="background:var(--blue)"></i>Public forecast</span><span><i class="ln" style="background:var(--or)"></i>Corrected</span><span><i class="ln dash"></i>Danger line, 41 °C</span></div>
+    <div class="chartbox"><svg id="rchart" role="img" aria-label="Daily maximum heat index, measured and forecast"></svg><div id="rtip" class="tip" hidden></div></div>
+    <p class="note">Daily maximum heat index in °C, 1 March to 30 June 2026. Weather stations, not workplaces. Gaps are days with too few readings.</p>
+  </div>
+</section>
+
+<section id="v-evidence" hidden><div class="band" id="evid"></div></section>
+
+<section id="v-testing" hidden>
+  <div class="band cols">
+    <form id="tform" class="panel" onsubmit="return false">
+      <h1>Record a user test</h1>
+      <p>Show the person the plan or the board, then fill this in. Don't write their name.</p>
+      <label for="t-role">Who is testing</label><select id="t-role"><option>Worker</option><option>Supervisor</option><option>Owner</option><option>Health or safety officer</option><option>Other</option></select>
+      <label for="t-site">Type of workplace</label><input id="t-site" maxlength="60" placeholder="Bakery, laundry, workshop">
+      <label for="t-shown">What they saw</label><select id="t-shown"><option>Worker board</option><option>Shift plan</option><option>Voice note</option><option>Logger</option></select>
+      <label for="t-hours">Could they say which hours are hot?</label><select id="t-hours"><option value="">Not asked</option><option>Yes, first time</option><option>Yes, with help</option><option>No</option></select>
+      <label for="t-act">Would the shift change because of it?</label><select id="t-act"><option value="">Not asked</option><option>Yes</option><option>Partly</option><option>No</option></select>
+      <label for="t-pay">Would resting cost them pay?</label><select id="t-pay"><option value="">Not asked</option><option>Yes</option><option>No</option><option>Not sure</option></select>
+      <label for="t-quote">What they said, in their words</label><textarea id="t-quote" rows="3" maxlength="600"></textarea>
+      <label for="t-change">What we will change because of it</label><textarea id="t-change" rows="2" maxlength="400"></textarea>
+      <label class="tick"><input id="t-ok" type="checkbox"> They agreed to take part and to these notes being kept</label>
+      <button id="t-save" class="main">Save this test</button><p id="t-msg" class="msg" role="status"></p>
+    </form>
+    <div><h2>What testing has shown</h2><div id="tstats" class="stats"></div>
+      <div id="tlist"></div>
+      <div class="row"><button id="t-copy">Copy all as CSV</button></div>
+      <p class="note">Saved only in this browser on this device. Copy the CSV after each visit so nothing is lost.</p></div>
+  </div>
+</section>
+</main>
+<footer class="band foot"><p>Prototype by team SunriseCollector for the Global Sustainability Challenge 2026–27, built with significant AI assistance. The logger hardware is not built and no workplace has been measured yet. WBGT here is an estimate for planning, not medical or legal advice.</p></footer>
+<script src="heat.js"></script><script src="data/demo.js"></script><script src="data/evidence.js"></script><script src="data/replay.js"></script><script src="words.js"></script><script src="app.js"></script>
+</body></html>

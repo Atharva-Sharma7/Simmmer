@@ -1,0 +1,60 @@
+# Simmmer
+
+A heat plan for one workplace, sent to the person who sets the shift.
+
+Heat warnings in India stop at the district. Simmmer corrects the free public forecast for a single kitchen, bakery or workshop, using a low-cost logger that stays for a few weeks. It then gives a work and rest plan for the next five days.
+
+Entry by team SunriseCollector for the [Global Sustainability Challenge 2026–27](https://www.globalsustainabilitychallenge.org/), Adaptation & Resilience, heat resilience.
+
+## Try it
+
+Open `app/index.html` in a browser. There is nothing to install. The example, replay and evidence work offline.
+
+| Tab | What it does |
+|---|---|
+| Plan | Hour-by-hour heat for five days, the coolest hours for heavy work, rest and water, and a message to copy |
+| Board | Picture board and voice note in English, Hindi or Gujarati |
+| Replay | Real 2026 forecasts against real measurements at 46 Indian weather stations |
+| Evidence | Accuracy, including where the forecast does not win |
+| User tests | A log of who tested it, what they said and what changed |
+
+To plan for a real site, choose **My workplace: live forecast** in the Plan tab. Add a logger file whose first line is `time,air_c,rh_pct,globe_c`.
+
+## What is real and what is not
+
+| Part | Status |
+|---|---|
+| Forecast correction | Tested on 46 weather stations, March to June 2026. Error 14 to 15% lower, 1 to 5 days ahead |
+| Site learning in this app | Tested with weather stations standing in for workplaces |
+| WBGT calculation | Matches the team's Python code on 144 cases. Not checked against a real meter |
+| Live forecast | Built and tested against a stand-in service, not yet against Open-Meteo itself |
+| Kitchen in the example | **Simulated.** Only its weather and forecasts are real |
+| Logger hardware | Not built |
+| Workplace pilot and user tests | Not started |
+| Hindi and Gujarati wording | Needs a native reader |
+
+## How the plan is made
+
+1. The app compares logger readings with the public forecast for the same hours and learns the difference in air temperature, dew point and globe temperature for each clock hour.
+2. It adds that difference to the next five days of forecast.
+3. It estimates WBGT, the standard measure of heat stress at work. Natural wet-bulb is estimated, not measured.
+4. It applies Singapore's bands for heavy outdoor work (31, 32 and 33 °C) and shows how many hours pass the stricter US NIOSH limit.
+
+With no logger data the app will not show a board, because an outdoor forecast could wrongly tell indoor workers they are safe.
+
+## Check the work
+
+```
+node --test tests/heat.test.js
+python research/recheck_46_stations.py <folder with pred_test.parquet and daily_test.parquet>
+```
+
+`research/results_46_stations.json` holds the numbers shown in the app. `docs/phase-2-readiness.md` lists what the deck needs next.
+
+## Sources
+
+Weather observations: NOAA GHCNh. Forecasts: DWD ICON through [Open-Meteo](https://open-meteo.com/). Rest bands: [Singapore Ministry of Manpower](https://www.mom.gov.sg/heat-stress-measures-for-outdoor-work). Work limits: [NIOSH 2016-106](https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf).
+
+## AI assistance
+
+Claude wrote most of this prototype's code, its tests and this README, and recalculated the accuracy numbers. The team chose the problem, the idea and the design in the Phase 1 proposal. The challenge asks teams to declare significant AI assistance, so carry this statement into the Phase 2 submission.
