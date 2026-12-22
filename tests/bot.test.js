@@ -15,6 +15,18 @@ function legal(m) {
 test('every language has every sentence', () => {
   for (const l of B.LANGS) { assert.deepEqual(Object.keys(W[l]).sort(), Object.keys(W.en).sort(), l); assert.equal(W[l].cities.length, 8); assert.equal(W[l].level.length, 3); assert.match(W[l].sick, /108/); assert.match(W[l].rest(15), /15/); }
 });
+test('the plan from the visitor\'s phone goes to the worker, in any language', async () => {
+  const x = { v: 1, kind: 'measured', lang: 'gu', place: '23.03,72.58', date: '2026-12-23', level: 1, rest: 15, highSpans: [], cautionSpans: [[12, 17]], heavySpans: [[7, 10]] };
+  for (const l of B.LANGS) {
+    const own = B.ownPlan(x), ask = B.managerPlan(own, l), r = await B.reply({ id: ask.buttons[0].id }, { lang: l, role: 'b', place: 'mine', team: true, own }, down);
+    legal(ask); legal(B.workerPlan(own, l)); assert.equal(r.tell, own); assert.equal(r.messages[0].text, W[l].sent); assert.ok(r.messages[1].text.includes(W[l].cities[0]));
+    const ok = await B.reply({ id: B.workerPlan(own, l).buttons[0].id }, { lang: l }); assert.ok(ok.messages[0].text.includes(W[l].water));
+    const calm = kind => B.workerPlan(B.ownPlan({ ...x, kind, level: 0 }), l).text;
+    assert.ok(!calm('measured').includes(W[l].level[0]) && !calm('measured').includes('🟢')); assert.ok(calm('weather').includes(W[l].outdoor)); assert.ok(calm('example').includes(W[l].example) && !calm('example').includes('🟢'));
+  }
+  for (const bad of [null, 'x', {}, { ...x, v: 2 }, { ...x, lang: 'constructor' }, { ...x, level: 2 }, { ...x, cautionSpans: [['<b>', 3]] }, { ...x, date: '2026-99-99' }, { ...x, place: 'demo' }]) assert.equal(B.ownPlan(bad), null);
+  assert.ok((await B.reply({ id: 'yes|en|b|mine|2026-12-23' }, {}, down)).messages[0].list);   // the real bot knows no such place
+});
 test('every button in every language leads somewhere, and fits WhatsApp\'s limits', async () => {
   const done = new Set(), todo = ['start'];
   while (todo.length) {

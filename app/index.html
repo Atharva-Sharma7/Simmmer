@@ -66,7 +66,7 @@
           <p class="log__big"><output id="logNow">30.4</output> °C <span id="logLevel">Normal</span></p>
           <table><thead><tr><th>Time</th><th>Air</th><th>Damp</th><th>Ball</th><th>Score</th></tr></thead><tbody id="logRows"></tbody></table>
         </div>
-        <div class="msg-b"><p><b>WhatsApp, 8 PM the night before</b></p><p>High heat tomorrow, 12 to 5 PM. Do the heaviest work 7 to 10 AM.</p></div></div>
+        <div class="msg-b"><p class="by"><img src="whatsapp-logo.svg" width="22" height="22" alt=""><b>WhatsApp, 8 PM the night before</b></p><p>High heat tomorrow, 12 to 5 PM. Do the heaviest work 7 to 10 AM.</p></div></div>
       </div>
     </div>
   </div>
@@ -183,17 +183,18 @@
 <section id="whatsapp">
   <div class="wrap wa">
     <div class="wa__say">
+      <img class="wa__logo" src="whatsapp-logo-white.svg" width="44" height="44" alt="WhatsApp" loading="lazy">
       <h2 class="m-text-2">8 PM. One WhatsApp message.</h2>
       <p class="m-text-7">No app to install and no chart to read. Kiran gets tomorrow's plan on WhatsApp. One tap sends it to the whole team, each in their own language.</p>
       <p class="wa__do"><b>You are Kiran.</b> Answer the message.</p>
       <div class="wa__lang"><label>Kiran reads <select id="langBoss"></select></label><label>The team reads <select id="langTeam"></select></label></div>
       <p class="wa__done" id="chatDone" hidden><b>That's it.</b> Sixty people know tomorrow's plan before they sleep. <button type="button" id="chatAgain">Play it again</button></p>
       <p class="wa-link"><a class="m-btn" href="whatsapp.html"><span class="m-btn__label">Open the full chat</span><svg class="m-btn__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
-      <p class="m-text-4">A demo in your browser, answered by our real bot code. No real WhatsApp messages are sent yet. Translations still need a check by native readers.</p>
+      <p class="m-text-4">A demo in your browser, answered by our real bot code. It sends no WhatsApp messages. Not connected with WhatsApp or Meta. Translations still need a check by native readers.</p>
     </div>
     <div class="wa__phones">
-      <div class="fone"><p class="fone__top"><b>Simmmer</b><span>Kiran's phone</span></p><div class="fone__log" id="chatBoss" aria-live="polite"></div></div>
-      <div class="fone fone--2" id="teamPhone"><p class="fone__top"><b>Simmmer</b><span>A worker's phone</span></p><div class="fone__log" id="chatTeam" aria-live="polite"></div></div>
+      <div class="fone" id="chatBoss"></div>
+      <div class="fone fone--2" id="teamPhone"><div id="chatTeam"></div></div>
     </div>
   </div>
 </section>
@@ -340,7 +341,7 @@
     <ul class="stops">
       <li><a href="lab.html"><b>Simulator lab</b><span>Nine workplaces in 3D. Press play and watch a whole day.</span></a></li>
       <li><a href="logger.html"><b>The logger, part by part</b><span>Turn up the fire, open the box, cut the Wi-Fi and see what happens.</span></a></li>
-      <li><a href="whatsapp.html"><b>WhatsApp message</b><span>Chat as the manager or a worker, in eight languages.</span></a></li>
+      <li><a href="whatsapp.html"><b class="by"><img src="whatsapp-logo.svg" width="26" height="26" alt="" loading="lazy">WhatsApp message</b><span>Chat as the manager or a worker, in eight languages.</span></a></li>
       <li><a href="story.html"><b>The kitchen story</b><span>The same idea in a busy kitchen, told in pictures.</span></a></li>
       <li><a href="#board"><b>Worker board</b><span>A picture for the wall that also speaks.</span></a></li>
       <li><a href="phone.html#start"><b>Your own phone</b><span>Use it with a cheap room thermometer and get a plan for your room.</span></a></li>
