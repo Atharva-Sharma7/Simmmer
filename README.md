@@ -12,7 +12,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 
 | Page | What it does |
 |---|---|
-| Home | One guided path in seven steps: the need, case studies, the story of one business, before and after, try it, proof, what's next. The business, Kiran Garments, is made up (`app/data/shop.js`); its weather is a real forecast. Includes the logger at work in 3D, a chat answered by the real bot code, a cost estimate, and tomorrow's live weather advice |
+| Home | One guided path in eight steps: the need, case studies, the story of one business, before and after, the seasons, try it, proof, what's next. The business, Kiran Garments, is made up (`app/data/shop.js`); its weather is a real forecast. Includes the logger at work in 3D, a chat answered by the real bot code, a cost estimate, and tomorrow's live weather advice |
 | Story (button on Home) | The whole project in 14 short animated scenes, in words a child can follow. Reads itself aloud, and opens without internet after the first visit |
 | Logger (`logger.html`) | How the logger works, part by part, acted out by a 3D model: the black ball, the shield, inside the box, one reading from wake-up to phone, the heat score, a Wi-Fi cut and the cost. Everything is simulated |
 | Simulator lab (`lab.html`) | Nine made-up workplaces in 3D, from a garment workshop to a glass works, each with a full day of sample data: measuring, learning, tomorrow's forecast, the work plan, the WhatsApp message, and the same place in the monsoon and in winter. **Run the demo** plays it all in about a minute and a half. `lab.html#bakery` opens a place, `lab.html#bakery-4` one of its steps, `lab.html#bakery-monsoon` or `#bakery-winter` a season |
@@ -27,7 +27,7 @@ Live site: https://simmmer-nu.vercel.app/
 
 To plan for a real site, choose **My city, live** on the Try it page. A sensor file can be added under **Change the workplace or shift**; its first line is `time,air_c,rh_pct,globe_c`.
 
-`app/path.js` draws the guide bar at the bottom of every page. `app/logger3d.js` is the 3D logger, plain WebGL drawn from the Phase 1 sketch; devices without a graphics chip get `logger.webp` instead. The log on Home is made-up data and says so.
+`app/path.js` draws the guide bar at the bottom of every page and loads `app/tour.js`, the "Click here" bubbles and the list of 31 things to try. For a live talk, open the site with `?tour=off`; `?tour=on` brings the bubbles back. `app/logger3d.js` is the 3D logger, plain WebGL drawn from the Phase 1 sketch; devices without a graphics chip get `logger.webp` instead. The log on Home is made-up data and says so.
 
 ## Publishing
 

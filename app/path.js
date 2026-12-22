@@ -1,17 +1,18 @@
 /* The guided path: a slim bar at the bottom of every page that says where you are and what comes next.
  * Home works it out from the scroll position. Other pages say it on their script element:
- * data-step (1 to 7), data-next (address) and data-next-label. */
+ * data-step (1 to 8), data-next (address) and data-next-label. */
 (function () {
   'use strict';
   const me = document.currentScript, given = me ? me.dataset : {};
-  const STEPS = [['The need', 'top'], ['Case studies', 'cases'], ['The story', 'story'], ['Before and after', 'two'], ['Try it', 'try'], ['Proof', 'proof'], ["What's next", 'next']];
-  // Every stop on Home, in order: step, section, what the Next button calls it. Some stops lead out to their own page first.
+  const STEPS = [['The need', 'top'], ['Case studies', 'cases'], ['The story', 'story'], ['Before, after', 'two'], ['Seasons', 'year'], ['Try it', 'try'], ['Proof', 'proof'], ["What's next", 'next']];
+  // Every stop on Home, in order: step, section, what the Next button calls it.
   const STOPS = [[1, 'top', 'Start again'], [1, 'problem', 'Why it matters'], [1, 'cost', 'What it costs'], [2, 'cases', 'Case studies'], [2, 'gap', 'The gap'],
     [3, 'story', 'One business'], [3, 'logger', 'The logger'], [3, 'ball', 'The black ball'], [3, 'shield', 'The shield'], [3, 'box', 'The box'], [3, 'score', 'One score'], [3, 'learn', 'What it learns'], [3, 'whatsapp', 'The message'], [3, 'team', 'The team'], [3, 'flow', 'The flowchart'],
-    [4, 'two', 'Before and after'], [4, 'money', 'The money'], [4, 'business', 'Other businesses'], [4, 'benefits', 'Who gains'], [4, 'year', 'All year round'],
-    [5, 'try', 'Try it'], [6, 'proof', 'Proof'], [7, 'next', "What's next"], [7, 'faq', 'Fair questions'], [7, 'end', 'The end']];
-  const OUT = { year: ['lab.html', 'Simulator lab'], score: ['logger.html', 'Watch it work'], try: ['phone.html#start', 'Use your phone'] };
-  const VIEWS = { plan: [5, 'whatsapp.html', 'WhatsApp chat'], board: [5, 'whatsapp.html', 'WhatsApp chat'], evidence: [6, './#next', "What's next"], replay: [6, './#evidence', 'All the proof'], testing: [7, './#top', 'Start again'] };
+    [4, 'two', 'Before and after'], [4, 'money', 'The money'], [4, 'business', 'Other businesses'], [4, 'benefits', 'Who gains'], [5, 'year', 'The seasons'], [5, 'india', 'Tomorrow in India'],
+    [6, 'try', 'Try it'], [7, 'proof', 'Proof'], [8, 'next', "What's next"], [8, 'faq', 'Fair questions'], [8, 'end', 'The end']];
+  // Stops that lead out to another page or view first. Each of those leads back to the stop that follows.
+  const OUT = { score: ['logger.html', 'Watch it work'], team: ['./#board', 'Hear the board'], flow: ['story.html', 'Picture story'], india: ['lab.html', 'Simulator lab'], try: ['phone.html#start', 'Use your phone'], proof: ['./#evidence', 'All the proof'], next: ['./#testing', 'User tests'] };
+  const VIEWS = { board: [3, './#flow', 'The flowchart'], plan: [6, './#proof', 'Proof'], evidence: [7, './#replay', 'Check a station'], replay: [7, './#next', "What's next"], testing: [8, './#faq', 'Fair questions'] };
   const home = document.getElementById('v-home');
 
   const css = document.createElement('style');
@@ -27,10 +28,10 @@
 .path [aria-current]{color:#fff}.path [aria-current]::before{background:#ff7a2f!important}
 .path__now{display:none}
 .path__next{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#f3c03e;color:#1b1216;font-weight:600;text-decoration:none}
-.path__next:hover{background:#fff}
+.path__next:hover{background:#fff}.path__next i{font-style:normal}.path__now small{white-space:nowrap}
 .path a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .path__next svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
-@media(max-width:860px){.path__in{gap:14px;flex-wrap:nowrap}.path ol{position:absolute;inset:0 0 auto;gap:2px}.path li a{height:5px;font-size:0!important;gap:0}.path li a::before{border-radius:0}.path__now{display:block;flex:1;min-width:0;padding-top:4px}.path__now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:16px}.path__now small{font-size:12px;color:#ffffffb8}.path__next{margin-top:5px;min-height:42px;padding:0 16px}}
+@media(max-width:860px){.path__in{gap:14px;flex-wrap:nowrap}.path ol{position:absolute;inset:0 0 auto;gap:2px}.path li a{height:5px;font-size:0!important;gap:0}.path li a::before{border-radius:0}.path__now{display:block;flex:1;min-width:0;padding-top:4px}.path__now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:16px}.path__now small{font-size:12px;color:#ffffffb8}.path__next i{display:none}.path__next{white-space:nowrap;margin-top:5px;min-height:42px;padding:0 16px}}
 @media print{.path{display:none}}
 body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}`;
   document.head.append(css);
@@ -38,6 +39,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}`;
   const bar = document.createElement('nav'); bar.className = 'path'; bar.setAttribute('aria-label', 'Guided path');
   bar.innerHTML = `<div class="path__in"><ol>${STEPS.map(([n, id], i) => `<li><a href="./#${id}" aria-label="Step ${i + 1}, ${n}">${n}</a></li>`).join('')}</ol><p class="path__now" style="margin:0"><small></small><b></b></p><a class="path__next"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a></div>`;
   document.body.append(bar);
+  const tour = document.createElement('script'); tour.src = 'tour.js'; document.body.append(tour);
   const li = [...bar.querySelectorAll('li')], next = bar.querySelector('.path__next');
   let seen = []; try { seen = JSON.parse(sessionStorage.getItem('simmmer.path')) || []; } catch { /* private window */ }
 
@@ -47,9 +49,9 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}`;
     if (!seen.includes(step)) { seen.push(step); try { sessionStorage.setItem('simmmer.path', JSON.stringify(seen)); } catch { /* private window */ } }
     li.forEach((x, i) => { x.classList.toggle('seen', seen.includes(i + 1)); const a = x.firstChild; if (i + 1 === step) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
     bar.querySelector('small').textContent = `Step ${step} of ${STEPS.length}`; bar.querySelector('b').textContent = STEPS[step - 1][0];
-    next.href = href; next.firstChild.textContent = href.endsWith('#top') ? label : 'Next: ' + label;
+    next.href = href; next.firstChild.innerHTML = `${href.endsWith('#top') ? '' : '<i>Next: </i>'}${label}`;
   }
-  if (!home) { show(+given.step || 5, given.next || './#try', given.nextLabel || 'Try it'); return; }
+  if (!home) { show(+given.step || 6, given.next || './#try', given.nextLabel || 'Try it'); return; }
 
   function find() {
     const v = VIEWS[location.hash.slice(1)];

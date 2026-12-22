@@ -129,6 +129,32 @@ window.SimmmerStory = function ({ H, $, clock, span, list, boardHtml, start3d, m
   const board = l => { $('hboard').lang = l; $('hboard').innerHTML = boardHtml(PLAN, new Date(2026, 4, 9), l, 'Example, made-up workshop'); document.querySelectorAll('[data-hl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hl === l)); };
   document.querySelectorAll('[data-hl]').forEach(b => b.addEventListener('click', () => board(b.dataset.hl))); board('gu');
 
+  /* ---------- the whole year: summer is the story's own day, the other two are made-up days from season.js ---------- */
+  const Season = window.Season, YEAR = {
+    summer: { say: 'High heat in the workshop', lab: 'garment-summer', note: 'Real forecast for 9 May 2026, on the made-up sewing floor.', hrs: () => S.t.map((ta, h) => ({ h, ta, td: S.td[h], wind: 8, rain: 0, code: 1 })) },
+    monsoon: { say: 'Damp heat, then a storm', lab: 'garment-monsoon', note: 'A made-up rainy day at the same workshop.', hrs: Season.EXAMPLES.monsoon },
+    winter: { say: 'A cold, foggy night shift', lab: 'garment-winter', note: 'A made-up winter day, outside the same workshop.', hrs: Season.EXAMPLES.winter }
+  }, WHO = { heat: 'On the sewing floor', sticky: 'On the sewing floor', thunder: 'For roof work and deliveries', rain: 'For roof work and deliveries', cold: 'For the night guard', fog: 'For the van driver' };
+  const drops = Array.from({ length: 34 }, (_, i) => `<path d="M${-150 + (i * 137) % 850} ${(i * 71) % 330}l-6 26"/>`).join('');
+  const sky = `<g class="clouds" fill="#5f7480"><path d="M-120 78a26 26 0 0 1 8-50a36 36 0 0 1 68-6a28 28 0 0 1 24 56zM470 70a24 24 0 0 1 8-46a34 34 0 0 1 64-4a26 26 0 0 1 22 50z"/></g><path class="strike" d="M-66 78l-26 46h20l-14 44 48-60h-22l16-30z" fill="#f3c03e"/><g class="rainy" stroke="#e8f4fb" stroke-width="3.5" stroke-linecap="round">${drops}</g>
+    <g class="fogs" fill="#fff"><rect x="-190" y="214" width="560" height="34" rx="17"/><rect x="-60" y="268" width="700" height="38" rx="19"/><rect x="-190" y="322" width="620" height="32" rx="16"/></g>`;   // drawn behind the building, so no rain falls indoors
+  $('yearPic').innerHTML = picture('The same workshop through the year').replace('viewBox="0 0 700 400"', 'viewBox="-150 0 850 400" preserveAspectRatio="xMidYMid slice"').replace('<rect class="sky" width="700"', '<rect class="sky" x="-150" width="850"').replace('<rect y="360" width="700"', '<rect x="-150" y="360" width="850"').replace(/(<rect class="sky"[^>]*>(?:<\/rect>)?)/, '$1' + sky)
+    .replace('</svg>', `<g class="guard" transform="translate(-78 246)"><path d="M-10 60v54M12 60v54" stroke="#2c2328" stroke-width="13" stroke-linecap="round"/><path d="M-24 66q-4-52 24-54q28 2 26 54z" fill="#3b4f3a"/><circle cx="1" cy="-4" r="16" fill="#8a5a3c"/><path d="M-17-6q0-20 18-20t18 20z" fill="#1b1216"/><path class="scarf" d="M-15 9q16 9 32 0v10q-16 8-32 0z" fill="#d4392b"/><g class="breath" fill="#fff"><circle cx="26" cy="-2" r="5"/><circle cx="36" cy="-8" r="7"/></g></g></svg>`);
+  const TINT = { heat: 'hot', sticky: 'hot', cold: 'cold', thunder: 'storm', rain: 'rain', fog: 'fog' };
+  const RARE = ['heat', 'sticky', 'cold', 'fog', 'rain', 'thunder'];   // the strip shows the rarest danger of each hour
+  function season(k) {
+    const y = YEAR[k], hrs = y.hrs().map(x => ({ ...x, w: H.siteWbgt(x.ta, x.td, x.h, S.site, AIR) })), c = Season.check(hrs, { work: 'moderate' }), svg = $('yearPic').firstChild, t = hrs.map(x => x.ta);
+    $('year').dataset.season = k; document.querySelectorAll('[data-season][type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.season === k));
+    svg.dataset.level = 0; svg.classList.add('has'); svg.style.setProperty('--hot', { summer: .9, monsoon: .75, winter: 0 }[k]); [0, 1, 2, 3].forEach(i => { svg.querySelector(`[data-p="${i}"]`).dataset.do = k === 'summer' && i === 1 ? 'r' : 'w'; });
+    $('yearDeg').textContent = `${Math.round(Math.min(...t))} to ${Math.round(Math.max(...t))} °C outside`; $('yearHead').textContent = y.say;
+    $('yearList').innerHTML = [...c.alerts].sort((a, b) => a.isNew - b.isNew).map(a => { const s = Season.say(a); return `<li><b class="tagk ${TINT[a.kind] === 'hot' ? 'l2' : TINT[a.kind] === 'storm' ? 'rain' : TINT[a.kind]}">${s.title}, ${list(a.spans.map(span))}</b><span><i>${WHO[a.kind]}.</i> ${s.text}</span>${s.tag ? `<small>${s.tag}</small>` : ''}</li>`; }).join('');
+    $('yearDay').innerHTML = hrs.map(x => { const top = Season.hour(x, { work: 'moderate' }).sort((a, b) => RARE.indexOf(b.kind) - RARE.indexOf(a.kind))[0]; return `<i class="${top ? TINT[top.kind] : ''}">${x.h % 6 ? '' : `<span>${clock(x.h)}</span>`}</i>`; }).join('');
+    $('yearDay').setAttribute('aria-label', 'The day hour by hour: ' + c.alerts.map(a => `${Season.say(a).title} ${list(a.spans.map(span))}`).join(', ')); $('yearNote').textContent = y.note + ' Cold, rain, storm and fog advice is new and not tested yet.'; $('yearLab').href = 'lab.html#' + y.lab;
+  }
+  let turn = 0; season('summer');
+  $('year').addEventListener('click', e => { const b = e.target.closest('button[data-season]'); if (b) { clearInterval(turn); season(b.dataset.season); } });
+  if (!calm) near($('yearPic'), () => { const q = ['monsoon', 'winter', 'summer']; turn = setInterval(() => { season(q.shift()); if (!q.length) clearInterval(turn); }, 4200); }, '-30% 0px');
+
   /* ---------- the money, as an estimate ---------- */
   const C = { people: S.people, pay: S.pay, days: S.hotDays, back: 50 };
   function calc() {
