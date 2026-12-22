@@ -12,7 +12,7 @@ Open `app/index.html` in a browser. There is nothing to install. Everything exce
 
 | Page | What it does |
 |---|---|
-| Home | What Simmmer is, how it works, what the black ball does, and what is still to do |
+| Home | The problem, how it works, what the black ball does, the proof on a map, cost and reach, and what is still to do. The kitchen drawing and its day are examples |
 | Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
 | Proof | Accuracy, what it does not prove yet, and a check of any station's 2026 season |

@@ -1,5 +1,5 @@
 {
-const H = window.Heat, D = window.SIMMMER_DEMO, EV = window.SIMMMER_EVIDENCE, RP = window.SIMMMER_REPLAY, W = window.SIMMMER_WORDS;
+const H = window.Heat, D = window.SIMMMER_DEMO, EV = window.SIMMMER_EVIDENCE, ST = window.SIMMMER_STATIONS, W = window.SIMMMER_WORDS;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('simmmer.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('simmmer.' + k, JSON.stringify(v)); return true; } catch { return false; } } };
@@ -26,10 +26,10 @@ function simulatedLogger(i) {
 const readings = (r, ft, ftd, v) => ({ h: r.h, d: { ta: r.ta - ft, td: r.td - ftd, g: H.standardGlobe(r.tg, r.ta, v) - r.ta } });
 
 /* ---------- state ---------- */
-const S = Object.assign({ src: 'demo', today: 37, weeks: 3, site: 'Kitchen, stove line', from: 6, to: 23, work: 349, heavy: 3, air: 0.3, accl: true, lang: 'gu', lat: 23.03, lon: 72.58 }, store.get('set', {}));
-S.src = 'demo'; let live = null, day = 0, cur = null;
+const state = Object.assign({ src: 'demo', today: 37, weeks: 3, site: 'Kitchen, stove line', from: 6, to: 23, work: 349, heavy: 3, air: 0.3, accl: true, lang: 'gu', lat: 23.03, lon: 72.58 }, store.get('set', {}));
+const S = state; S.src = 'demo'; let live = null, day = 0, cur = null;
 
-function model() {
+function model(S = state) {
   const v = S.air, days = [];
   if (S.src === 'demo') {
     const fit = (from, to) => { const rows = []; for (let i = from * 24; i < to * 24; i++) { const r = simulatedLogger(i), [ft, ftd] = D.f[1]; if (r && ft[i] != null && ftd[i] != null) rows.push(readings(r, ft[i], ftd[i], v)); } return H.learnSite(rows); };
@@ -114,7 +114,7 @@ async function copy(text, el, done) {
 /* ---------- live forecast ---------- */
 let asked = 0;
 async function loadLive() {
-  const me = ++asked, city = RP.stations.find(x => x.lat === +$('lat').value && x.lon === +$('lon').value);
+  const me = ++asked, city = ST.find(x => x.lat === +$('lat').value && x.lon === +$('lon').value);
   live = null; drawPlan();
   const msg = $('liveMsg'), lat = +$('lat').value, lon = +$('lon').value;
   if (!$('lat').value.trim() || !$('lon').value.trim() || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) { msg.textContent = 'Latitude must be -90 to 90 and longitude -180 to 180.'; return; }
@@ -142,14 +142,17 @@ async function loadLive() {
 }
 
 /* ---------- board ---------- */
+const n12 = h => (h + 11) % 12 + 1;
+const whenText = (hs, l) => hs.map(([a, b]) => W[l].when(l === 'en' ? clock(a) : `${W[l].part(a)} ${n12(a)}`, l === 'en' ? clock(b) : `${W[l].part(b)} ${n12(b)}`));
+function boardHtml(p, date, l, example) {
+  const w = W[l], hs = hot(p), [r1, r2] = w.rest(p.rest);
+  return `<div class="d"><span>${w.day}</span><span>${fmt(date, { day: 'numeric', month: 'long' }, w.date)}</span></div><div class="h l${p.level}"><strong><i class="shape s${p.level}"></i>${hs.length ? hs.map(([a, b]) => `<span class="hr">${n12(a)} – ${n12(b)}</span>`).join('') : w.lv[0]}</strong>${hs.length ? `<span>${w.lv[p.level]}</span>` : ''}</div><div class="pics"><div>${ICON.rest}<b>${r1}</b><small>${r2}</small></div><div>${ICON.water}<b>${w.water[0]}</b><small>${w.water[1]}</small></div></div>${example ? '<p lang="en" class="ex">Example, made-up kitchen</p>' : ''}`;
+}
 function drawBoard() {
   $('say').disabled = $('print').disabled = !cur?.learned;
   if (!cur?.learned) { $('board').innerHTML = '<div style="padding:40px"><p style="max-width:none">No board yet. A sensor needs to visit this workplace first, because an outdoor forecast could tell workers it is safe when it is not.</p><button data-src="demo">Show the example kitchen</button></div>'; $('voice').textContent = ''; return; }
-  const { p, d } = cur, w = W[S.lang], hs = hot(p), n = h => (h + 11) % 12 + 1;
-  const when = hs.map(([a, b]) => w.when(S.lang === 'en' ? clock(a) : `${w.part(a)} ${n(a)}`, S.lang === 'en' ? clock(b) : `${w.part(b)} ${n(b)}`));
-  const [r1, r2] = w.rest(p.rest);
-  $('board').lang = S.lang;
-  $('board').innerHTML = `<div class="d"><span>${w.day}</span><span>${fmt(d.date, { day: 'numeric', month: 'long' }, w.date)}</span></div><div class="h l${p.level}"><strong><i class="shape s${p.level}"></i>${hs.length ? hs.map(([a, b]) => `<span style="font:inherit;white-space:nowrap">${n(a)} – ${n(b)}</span>`).join('') : w.lv[0]}</strong>${hs.length ? `<span>${w.lv[p.level]}</span>` : ''}</div><div class="pics"><div>${ICON.rest}<b>${r1}</b><small>${r2}</small></div><div>${ICON.water}<b>${w.water[0]}</b><small>${w.water[1]}</small></div></div>${S.src === 'demo' ? '<p lang="en" style="margin:0;padding:8px;max-width:none;font-size:.9rem;border-top:3px solid #ddd">Example, made-up kitchen</p>' : ''}`;
+  const { p, d } = cur, w = W[S.lang], hs = hot(p), when = whenText(hs, S.lang);
+  $('board').lang = S.lang; $('board').innerHTML = boardHtml(p, d.date, S.lang, S.src === 'demo');
   $('voice').textContent = w.say(S.site, p.rest, p.level, when.join(w.and)); $('voice').lang = S.lang; $('sayMsg').textContent = '';
 }
 function speak() {
@@ -160,8 +163,12 @@ function speak() {
 }
 
 /* ---------- replay ---------- */
-let rp = null;
+let rp = null, RP = null;
 function drawReplay() {
+  if (!RP) {   // 300 KB, so it loads only when this page is opened
+    if (window.SIMMMER_REPLAY) RP = window.SIMMMER_REPLAY;
+    else { if (!$('rdata')) { $('rstats').textContent = 'Loading the season…'; const t = document.createElement('script'); t.id = 'rdata'; t.src = 'data/replay.js'; t.onload = drawReplay; t.onerror = () => { t.remove(); $('rstats').textContent = 'The season data did not load. Check the connection and open this page again.'; }; document.body.append(t); } return; }
+  }
   const s = RP.stations.find(x => x.id === $('stn').value), L = $('lead').value, [pub, cor] = s.f[L], o = s.obs, days = o.map((v, i) => i).filter(i => o[i] != null && pub[i] != null && cor[i] != null);
   const err = a => mean(days.map(i => Math.abs(a[i] - o[i]))), dz = days.filter(i => o[i] >= 41), hit = a => dz.filter(i => a[i] >= 41).length, ep = err(pub), ec = err(cor);
   $('rstats').innerHTML = `<div><b>${ec.toFixed(1)} °C</b>average miss, corrected. Public forecast: ${ep.toFixed(1)} °C</div><div><b>${Math.abs(100 * (1 - ec / ep)).toFixed(0)}% ${ec <= ep ? 'closer' : 'worse'}</b>${ec <= ep ? 'than the public forecast here' : 'than the public forecast here. The correction does not help everywhere'}</div>${dz.length ? `<div><b>${hit(cor)} of ${dz.length}</b>danger days caught. Public forecast: ${hit(pub)}</div>` : '<div><b>None</b>No danger days measured here</div>'}`;
@@ -238,7 +245,7 @@ for (const k of ['today', 'weeks', 'site', 'from', 'to', 'work', 'heavy', 'air',
 $('accl').checked = S.accl; $('accl').addEventListener('change', () => { S.accl = $('accl').checked; store.set('set', S); drawPlan(); });
 $('days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { day = +b.dataset.i; drawPlan(); $('days').children[day].focus({ preventScroll: true }); } });
 $('copyPlan').addEventListener('click', () => cur && copy(message(), $('planMsg'), 'Copied. Paste it into WhatsApp or SMS.'));
-const cities = [...RP.stations].sort((a, b) => a.name.localeCompare(b.name));
+const cities = [...ST].sort((a, b) => a.name.localeCompare(b.name));
 $('city').innerHTML = '<option value="">Pick a city</option>' + cities.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
 $('city').addEventListener('change', () => {
   const c = cities.find(x => x.id === $('city').value); if (!c) return;
@@ -249,14 +256,9 @@ document.addEventListener('click', e => {
   const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); $(j.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(j.dataset.jump).focus({ preventScroll: true }); }
 });
 $('load').addEventListener('click', () => { const c = cities.find(x => x.lat === +$('lat').value && x.lon === +$('lon').value); $('city').value = c?.id || ''; window.scrollTo(0, 0); loadLive(); });
-$('stove').addEventListener('click', () => {
-  const on = $('ball').classList.toggle('on'); $('stove').setAttribute('aria-pressed', on); $('stove').textContent = on ? 'Turn the stove off' : 'Turn the stove on';
-  $('airT').textContent = on ? '36 °C' : '33 °C'; $('ballT').textContent = on ? '42 °C' : '35 °C';
-  $('stoveMsg').textContent = on ? 'Stove on. The ball shows the extra heat your skin feels.' : 'Stove off. The two are close.';
-});
 $('say').addEventListener('click', speak);
 $('print').hidden = window.self !== window.top; $('print').addEventListener('click', () => window.print());
-$('stn').innerHTML = RP.stations.map(s => `<option value="${s.id}"${s.name === 'Chennai' ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
+$('stn').innerHTML = ST.map(s => `<option value="${s.id}"${s.name === 'Chennai' ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
 $('stn').addEventListener('change', drawReplay); $('lead').addEventListener('change', drawReplay);
 $('rchart').addEventListener('pointermove', hover); $('rchart').addEventListener('pointerdown', hover);
 $('rchart').addEventListener('pointerleave', () => { $('rtip').hidden = true; $('rx')?.setAttribute('visibility', 'hidden'); });
@@ -269,4 +271,5 @@ $('t-copy').addEventListener('click', () => copy([['date', ...F].join(','), ...t
 for (const id of ['ctl', 'tform']) $(id).addEventListener('submit', e => e.preventDefault());
 window.speechSynthesis?.getVoices();
 drawPlan(); drawEvidence(); drawTests(); window.addEventListener('hashchange', route); route();
+window.SimmmerHome({ H, W, $, esc, clock, model, boardHtml, planFor: H.shiftPlan, ST });
 }

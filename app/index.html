@@ -6,82 +6,143 @@
 <meta name="description" content="Simmmer measures the heat inside a workplace, learns how it differs from the city forecast, and says the evening before which hours to slow down.">
 <meta name="claude:search" content="Simmmer explained in plain words, with a working prototype: why a kitchen or tin shed is hotter than the city forecast, what the black ball sensor does, tomorrow's work and rest plan, a picture board for workers, and proof from 46 Indian weather stations.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#170f2e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Simmmer: the weather app can't feel this kitchen">
+<meta property="og:description" content="Simmmer learns how hot one workplace really gets, then warns the evening before which hours to slow down.">
+<meta property="og:image" content="https://simmmer-nu.vercel.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wght@400..800&family=Anek+Gujarati:wght@400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="band top">
   <a class="mark" href="#home" aria-label="Simmmer, home">
-    <svg viewBox="0 0 40 64" width="30" height="48" aria-hidden="true"><circle cx="20" cy="6" r="4.5" fill="#a32a2a"/><circle cx="25" cy="18" r="4" fill="#ef4b3f"/><circle cx="17" cy="28" r="3.4" fill="#f07a28"/><circle cx="23" cy="36" r="2.6" fill="#f5b62e"/><circle cx="20" cy="51" r="11" fill="#faf3e8"/><circle cx="20" cy="51" r="2.4" fill="#1b1118"/></svg>
+    <svg viewBox="0 0 40 64" width="30" height="48" aria-hidden="true"><circle cx="20" cy="6" r="4.5" fill="#c22d6b"/><circle cx="25" cy="18" r="4" fill="#ef4b3f"/><circle cx="17" cy="28" r="3.4" fill="#f07a28"/><circle cx="23" cy="36" r="2.6" fill="#f5b62e"/><circle cx="20" cy="51" r="11" fill="#fff"/><circle cx="20" cy="51" r="2.4" fill="#170f2e"/></svg>
     <span>Sim<b>m</b>mer</span></a>
   <nav aria-label="Sections"><a href="#home">Home</a><a href="#plan">Try it</a><a href="#board">Worker board</a><a href="#evidence">Proof</a></nav>
 </header>
 
 <main>
 <section id="v-home">
-  <div class="band stage hero">
-    <div>
-      <h1>Know tomorrow's heat where you actually work</h1>
-      <p>A weather app tells you about the city. It can't feel the stove beside you or the tin roof above you.</p>
-      <p>Simmmer measures the heat inside one workplace, then says the evening before which hours to slow down.</p>
-      <div class="row"><a class="btn main" href="#plan">See an example plan</a><a class="btn" href="#how" data-jump="how">How it works</a></div>
-      <p class="status">This is a working prototype. The sensor is designed but not built yet.</p>
-    </div>
-    <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="Outside, a weather station stands in the open air. Inside a tin-roofed kitchen, a cook works beside a burning stove, with a black ball sensor hanging next to them.">
-      <defs><radialGradient id="glow" cx=".68" cy=".72" r=".7"><stop offset="0" stop-color="#e2661a"/><stop offset=".45" stop-color="#8d3519"/><stop offset="1" stop-color="#43202a"/></radialGradient></defs>
-      <circle cx="62" cy="66" r="26" fill="#f5b62e"/>
-      <path d="M0 372h640" stroke="#6b4a52" stroke-width="3"/>
-      <g fill="none" stroke="#e9dad0" stroke-width="5" stroke-linecap="round"><path d="M104 372V214M84 372l20-34 20 34"/></g>
-      <g fill="#faf3e8"><path d="M86 164h36l6 12H80zM80 181h48l5 11H75zM75 197h58l4 11H71z"/></g>
-      <path d="M212 140 420 62l208 78" fill="none" stroke="#b9a5a8" stroke-width="12" stroke-linejoin="round"/>
-      <path d="M228 144 420 72l192 72v226H228z" fill="url(#glow)"/>
-      <path d="M430 372V286h150v86z" fill="#1b1118"/><path d="M420 280h170v10H420z" fill="#51343f"/>
-      <circle cx="455" cy="326" r="7" fill="#f07a28"/><circle cx="480" cy="326" r="7" fill="#f07a28"/>
-      <g transform="translate(478 279) scale(1)"><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f07a28"/><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f5b62e" transform="translate(1 0) scale(.5)"/></g><g transform="translate(505 279) scale(1.25)"><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f07a28"/><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f5b62e" transform="translate(1 0) scale(.5)"/></g><g transform="translate(534 279) scale(1)"><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f07a28"/><path d="M0 0c-9-3-10-13-3-20 0 5 3 6 4 3 1-5-1-9 3-14 0 8 10 12 8 22-1 6-6 9-12 9z" fill="#f5b62e" transform="translate(1 0) scale(.5)"/></g>
-      <path d="M446 226h118c-3 24-21 33-59 33s-56-9-59-33z" fill="#2c1c24"/><path d="M564 230h34" stroke="#2c1c24" stroke-width="8" stroke-linecap="round"/>
-      <g class="steam" fill="none" stroke="#ffd9b8" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M480 212c-9-12 9-20 0-34M506 212c-9-12 9-20 0-34M532 212c-9-12 9-20 0-34"/></g>
-      <g><path d="M330 372v-92M356 372v-92" stroke="#23151e" stroke-width="17" stroke-linecap="round"/><path d="M315 210q28-20 56 0l5 88h-66z" fill="#faf3e8"/><path d="M366 218 412 246l46-16" fill="none" stroke="#faf3e8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="462" cy="229" r="8" fill="#a96a48"/><circle cx="344" cy="178" r="21" fill="#a96a48"/><path d="M323 170c-9-24 8-34 21-30 14-5 32 6 22 30z" fill="#fff"/></g>
-      <path d="M268 126v66" stroke="#e9dad0" stroke-width="3"/><circle cx="268" cy="212" r="20" fill="#120b10"/><circle cx="262" cy="205" r="5" fill="#57464f"/>
-      <g class="lab"><text x="104" y="402" text-anchor="middle">City forecast</text><text x="420" y="402" text-anchor="middle">Where people work</text><text x="268" y="256" text-anchor="middle">Sensor</text></g>
+  <div class="hero" id="hero">
+    <svg id="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <g id="kit">
+          <path d="M0 0h1440v800H0z" fill="var(--wall)"/>
+          <path d="M0 700h1440v100H0z" fill="var(--floor)"/>
+          <path d="M0 0h1440v74L0 122z" fill="var(--roof)"/>
+          <g stroke="var(--rib)" stroke-width="5"><path d="M60 0v118M150 0v115M240 0v112M330 0v109M420 0v106M510 0v103M600 0v100M690 0v97M780 0v94M870 0v91M960 0v88M1050 0v85M1140 0v82M1230 0v79M1320 0v76M1410 0v73"/></g>
+          <path d="M1170 262h270v12h-270z" fill="var(--wood)"/>
+          <path d="M1196 214h58v48h-58zM1272 196h44v66h-44zM1334 222h76v40h-76z" fill="var(--jar)"/><path d="M1192 206h66v10h-66zM1268 188h52v10h-52zM1328 214h88v9h-88z" fill="var(--lid)"/>
+          <path d="M1030 540h410v160h-410z" fill="var(--stove)"/><path d="M1012 522h428v22h-428z" fill="var(--top)"/>
+          <circle cx="1086" cy="600" r="15" fill="var(--knob)"/><circle cx="1138" cy="600" r="15" fill="var(--knob)"/>
+          <path d="M1160 520c-14-20 4-34 6-54 14 12 10 26 20 30 8-16 4-30 16-42 4 22 18 28 14 46 10-4 12-14 14-24 14 16 10 34 0 44z" fill="var(--fire)"/><path d="M1240 520c-14-20 4-34 6-54 14 12 10 26 20 30 8-16 4-30 16-42 4 22 18 28 14 46 10-4 12-14 14-24 14 16 10 34 0 44z" fill="var(--fire)"/>
+          <path d="M1108 398h256c-6 60-46 92-128 92s-122-32-128-92z" fill="var(--pot)"/><path d="M1096 388h280v16h-280z" fill="var(--rim)"/>
+          <path d="M884 500h34v204h-34zM942 500h34v204h-34z" fill="var(--trouser)"/><path d="M872 694h48v14h-48zM938 694h52v14h-52z" fill="var(--shoe)"/>
+          <path d="M860 392c22-34 118-34 140 0l8 196H850z" fill="var(--shirt)"/><path d="M898 420h74l22 184h-108z" fill="var(--apron)"/>
+          <path d="M912 340h36v40h-36z" fill="var(--skin)"/><path d="M890 296c0-34 18-54 44-54s46 20 46 50l10 18-11 5c0 26-14 44-40 44-30 0-49-26-49-63z" fill="var(--skin)"/>
+          <path d="M886 300c-12-52 16-76 50-76 32 0 50 18 48 44l-70 10-8 26z" fill="var(--cap)"/>
+          <path d="M884 408l58 88 74-20" fill="none" stroke="var(--shirt)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M1010 478l84-36" stroke="var(--skin)" stroke-width="28" stroke-linecap="round"/>
+          <path d="M1092 452l66-88" stroke="var(--rim)" stroke-width="9" stroke-linecap="round"/><circle cx="1096" cy="442" r="18" fill="var(--skin)"/>
+          <path d="M1066 80v106" stroke="var(--cord)" stroke-width="4"/><path d="M1046 144h40v30h-40z" fill="var(--box)"/><circle cx="1066" cy="214" r="30" fill="var(--ball)"/><text x="1066" y="272" text-anchor="middle" fill="#fff" font-size="21" font-weight="600">Sensor</text>
+        </g>
+        <radialGradient id="g1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".22" stop-color="#ffb52e"/><stop offset=".5" stop-color="#f0532d" stop-opacity=".75"/><stop offset=".78" stop-color="#b5266f" stop-opacity=".4"/><stop offset="1" stop-color="#b5266f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a30" stop-opacity=".85"/><stop offset=".35" stop-color="#c22d6b" stop-opacity=".55"/><stop offset="1" stop-color="#5a1c82" stop-opacity="0"/></linearGradient>
+        <clipPath id="wipe"><rect id="wipeR" x="960" y="0" width="480" height="800"/></clipPath>
+      </defs>
+      <use href="#kit" class="see"/>
+      <g class="steam" fill="none" stroke="#dff0ec" stroke-width="7" stroke-linecap="round" opacity=".5"><path d="M1180 366c-16-20 16-34 0-58M1236 366c-16-20 16-34 0-58M1292 366c-16-20 16-34 0-58"/></g>
+      <g clip-path="url(#wipe)"><use href="#kit" class="feel"/><path d="M0 0h1440v300H0z" fill="url(#g2)" style="mix-blend-mode:screen"/><circle cx="1236" cy="470" r="430" fill="url(#g1)" opacity=".8" style="mix-blend-mode:screen"/>
+        <g fill="none" stroke="#ffe28a" stroke-width="4" stroke-linecap="round" opacity=".65"><path d="M1072 330q-34 70 0 140M1040 306q-46 96 0 190M1006 284q-58 116 0 236"/></g></g>
+      <g id="wipeL" transform="translate(960)"><path d="M0 0v800" stroke="#fff" stroke-width="5"/><circle cy="566" r="34" fill="#fff"/><path d="M-9 552l-14 14 14 14M9 552l14 14-14 14" fill="none" stroke="#170f2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
     </svg>
+    <div class="herotext">
+      <h1>The weather app can't feel this kitchen</h1>
+      <p>Simmmer is made to. It learns how hot one workplace really gets, then warns the evening before which hours to slow down.</p>
+      <div class="row"><a class="btn main" href="#plan">See tomorrow's plan</a><!--story--><a class="btn" href="#how" data-jump="how">How it works</a></div>
+    </div>
+    <div class="wipectl"><span aria-hidden="true">What you see</span><input id="wipeI" type="range" min="0" max="100" value="40" aria-label="Slide between what you see and the heat you feel"><span aria-hidden="true">Heat you feel</span></div>
   </div>
+  <p class="band thin">Drag the line to see the heat coming off the stove and the tin roof. It is a drawing, not a camera image. Simmmer is a working prototype, and its sensor is designed but not built yet.</p>
+
+  <div class="band dark gap">
+    <div class="gaptop"><h2 class="big" id="gapH"></h2>
+      <dl id="gapN"></dl></div>
+    <div class="gapplot"><svg id="gapC" role="img" aria-label="Heat score by hour in the example kitchen: the city forecast, and Simmmer's forecast from the evening before"></svg>
+      <input id="gapI" type="range" min="6" max="22" value="13" aria-label="Hour of the day"></div>
+    <p class="note">Slide through the day. The Ahmedabad weather and the forecast are real, from May 2026. The kitchen is made up, inside the range measured in Indian hotels, so this shows the idea and is not a result.</p>
+  </div>
+
+  <div class="band problem">
+    <div><h2 class="big">Heat plans forget the people indoors</h2>
+      <p>Researchers read 37 heat action plans from across India. Only 3 of them clearly said that indoor workers are at risk too.</p>
+      <p class="note">Plans published 2016 to 2022. Newer plans may say more. <a href="https://cprindia.org/wp-content/uploads/2023/03/Heat-Report_Final_27March-23.pdf">Centre for Policy Research, 2023</a></p></div>
+    <div id="plans" class="plans" role="img" aria-label="37 marks, 3 of them lit"></div>
+    <p class="fact"><b>About 15 working days</b>lost to heat each year by an indoor informal worker, in a survey-based estimate from three Indian cities</p>
+    <p class="fact"><b>64 in 100</b>indoor workers there said they never change their hours in the heat. The employer mostly sets the hours, so Simmmer writes to the employer. <a href="https://www.iied.org/sites/default/files/pdfs/2026-07/22750iied.pdf">IIED, 2026</a></p>
+  </div>
+
   <div class="band" id="how" tabindex="-1">
-    <h2 class="big">How it works</h2>
+    <h2 class="big">Measure once, then warn every evening</h2>
     <ol class="how">
-      <li><b>Measure</b>A small sensor hangs where people work for a few weeks. It records the air, the damp and the heat coming off stoves and roofs.</li>
-      <li><b>Learn</b>Simmmer compares those readings with the city forecast. It learns how much hotter this spot gets at each hour of the day.</li>
-      <li><b>Warn</b>After that, the free city forecast is enough to plan tomorrow here. The sensor can move on to the next workplace.</li>
+      <li><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M20 16h180" class="ln"/><path d="M84 16v44M140 16v30" class="ln thin2"/><circle cx="84" cy="84" r="25" class="blk"/><path d="M122 46h36l5 10h-46zM118 62h44l5 10h-54zM114 78h52l5 10h-62z" class="hotf"/></svg><b>Measure</b>A small sensor hangs where people work for a few weeks. It feels the air, the damp, and the heat from stoves and roofs.</li>
+      <li><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M14 104c50-8 60-36 96-36s50 28 96 32" class="ln"/><path d="M14 88c46-8 58-66 96-66s46 50 96 58" class="ln hot"/><path d="M110 30v30M70 52v26M150 50v26" class="ln thin2"/></svg><b>Learn</b>Simmmer compares the sensor with the city forecast. It learns how much hotter this spot gets at each hour.</li>
+      <li><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M30 20h136a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H76l-28 22v-22H30a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" class="ln"/><path d="M44 78V60M66 78V52M88 78V38M110 78V34M132 78V48M154 78V58" class="ln bars3"/></svg><b>Warn</b>Now the free city forecast is enough to plan this spot. The sensor moves on to the next workplace.</li>
     </ol>
   </div>
+
   <div class="band ballband">
     <div>
-      <h2 class="big">Why a black ball?</h2>
+      <h2 class="big">Why the sensor is a black ball</h2>
       <p>Stand near a stove and your face burns, even when the air is not that hot. That heat travels straight from the flame to your skin. An ordinary thermometer mostly misses it.</p>
-      <p>Black soaks up that heat. So we put a thermometer inside a small black metal ball. When the ball reads hotter than the air, the difference comes from the stove, the roof or the sun.</p>
-      <p>Simmmer puts the ball, the air and the damp together into one heat score for working people.</p>
+      <p>Black soaks up that heat. So a thermometer sits inside a small black metal ball. The extra it shows is heat from the stove, the roof or the sun.</p>
     </div>
     <div class="ball" id="ball">
-      <div class="gauges"><div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M50 18a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z" fill="#fff" stroke="#8a727c" stroke-width="4"/><path d="M60 34v52" stroke="#c9302b" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="87" r="12" fill="#c9302b"/></svg><b id="airT">33 °C</b>Ordinary thermometer</div>
-      <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="halo" cx="60" cy="62" r="56"/><circle cx="60" cy="62" r="40" fill="#120b10"/><circle cx="47" cy="48" r="9" fill="#57464f"/></svg><b id="ballT">35 °C</b>Inside the black ball</div></div>
+      <div class="gauges"><div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M50 18a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0z" fill="#fff" stroke="#8d7fa8" stroke-width="4"/><path d="M60 34v52" stroke="#d3342f" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="87" r="12" fill="#d3342f"/></svg><b id="airT">33 °C</b>Ordinary thermometer</div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="halo" cx="60" cy="62" r="56"/><circle cx="60" cy="62" r="40" fill="#0d0818"/><circle cx="47" cy="48" r="9" fill="#4c4163"/></svg><b id="ballT">35 °C</b>Inside the black ball</div></div>
       <button id="stove" class="main" aria-pressed="false">Turn the stove on</button>
       <p id="stoveMsg" role="status">Stove off. The two are close.</p>
       <p class="note">Example numbers, not measurements.</p>
     </div>
   </div>
-  <div class="band">
-    <h2 class="big">Who it helps</h2>
-    <div class="who">
-      <div><h3>The person who sets the shift</h3><p>They get one short message the evening before.</p>
-        <p class="bubble">Tomorrow in the kitchen: high heat 12 to 2 PM.<br>Do the heaviest work 6 to 8 AM or after 10 PM.<br>Rest 10 minutes every hour from 12 to 2 PM.<br>Can you do this? Reply YES or NO</p></div>
-      <div><h3>The people doing the work</h3><p>Cooks, bakers, laundry and workshop teams get a picture board on the wall. It works without reading, and it can speak Hindi or Gujarati.</p><a class="btn" href="#board">See the worker board</a></div>
+
+  <div class="band dark out">
+    <h2 class="big">One message for the boss, one picture for the team</h2>
+    <div class="outs">
+      <div><div class="phone"><p class="bubble">Tomorrow in the kitchen: high heat 12 to 2 PM.<br>Do the heaviest work 6 to 8 AM or after 10 PM.<br>Rest 10 minutes every hour from 12 to 2 PM.<br>Can you do this? Reply YES or NO</p></div>
+        <p>The person who sets the shift gets this the evening before. They can move the hard work without cutting anyone's pay.</p></div>
+      <div><div id="hboard" class="board"></div>
+        <div class="seg" role="group" aria-label="Board language"><button data-hl="gu">ગુજરાતી</button><button data-hl="hi">हिन्दी</button><button data-hl="en">English</button></div>
+        <p>The team sees this on the wall. It works without reading, and it can be read aloud. The translations still need a native check.</p></div>
     </div>
   </div>
-  <div class="band where-we-are">
-    <h2 class="big">Where we are now</h2>
+
+  <div class="band mapband">
+    <div><h2 class="big">Checked against real heat in 46 places</h2>
+      <p>We hid the 2026 hot season from the model, then compared its forecasts with what weather stations measured. Ours came closer at 29 of the 46, and gave fewer false alarms.</p>
+      <label for="mapS">Find a place</label><select id="mapS"></select>
+      <p id="mapT" class="mapT" role="status"></p>
+      <p class="note">These are weather stations, not kitchens. A real workplace is the next test. <a href="#evidence">See all the proof</a></p></div>
+    <div><svg id="map" role="img" aria-label="Map of the 46 weather stations across India. Use the list to pick one."></svg>
+      <div class="key ink"><span><i class="dot on"></i>Ours was closer</span><span><i class="dot"></i>Public forecast was as good or closer</span></div></div>
+  </div>
+
+  <div class="band reach">
+    <h2 class="big">One sensor could serve four workplaces in one hot season</h2>
+    <svg class="route" viewBox="0 0 830 172" aria-hidden="true"><path d="M60 54Q175-20 290 54Q405-20 520 54Q635-20 750 54" class="ln hot" stroke-dasharray="4 14"/><g id="houses"></g></svg>
+    <p>If it stays four weeks at each, from March to June. The parts cost about ₹2,760, so that is around ₹690 for each workplace. After that, only the free forecast is needed.</p>
+    <p class="note">Our estimate from shop prices. It leaves out labour, travel and testing, and nothing has been built yet.</p>
+  </div>
+
+  <div class="band now">
+    <h2 class="big">What works, and what comes next</h2>
     <div class="who">
-      <div><h3>Working today</h3><ul><li>The live forecast and shift plan on this site</li><li>The picture board and voice note</li><li>The forecast method, checked at 46 Indian weather stations. <a href="#evidence">See the proof</a></li></ul></div>
-      <div><h3>Still to do</h3><ul><li>Build the sensor. It is designed, with parts at about ₹2,800 each</li><li>Try it in a real workplace</li><li>Test the board with workers</li></ul></div>
+      <div><h3>Working today</h3><ul><li>Live forecast and shift plan for 46 Indian cities</li><li>Picture board and voice note in three languages</li><li>The forecast method, tested on one full hot season</li></ul></div>
+      <div><h3>Next, before February 2027</h3><ul><li>Build the first sensor and check it beside a proper meter</li><li>Hang it in one real kitchen, bakery or workshop</li><li>Watch workers and supervisors use the board, and change what confuses them</li></ul></div>
     </div>
+    <div class="row"><a class="btn main" href="#plan">Try it for your city</a></div>
   </div>
 </section>
 
@@ -185,5 +246,5 @@
 </section>
 </main>
 <footer class="band foot"><p><a href="#testing">For the team: record a user test</a></p><p>Prototype by team SunriseCollector for the Global Sustainability Challenge 2026–27, built with significant AI assistance. The sensor is not built and no workplace has been measured yet. The heat score is an estimate for planning, not medical or legal advice.</p></footer>
-<script src="heat.js"></script><script src="data/demo.js"></script><script src="data/evidence.js"></script><script src="data/replay.js"></script><script src="words.js"></script><script src="app.js"></script>
+<script src="heat.js"></script><script src="data/demo.js"></script><script src="data/evidence.js"></script><script src="data/stations.js"></script><script src="words.js"></script><script src="home.js"></script><script src="app.js"></script>
 </body></html>
