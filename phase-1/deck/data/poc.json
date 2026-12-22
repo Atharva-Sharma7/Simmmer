@@ -1,0 +1,27 @@
+{
+  "_source": "prototype/results/RESULTS.md and summary.json, run of 24 Nov 2026 10:22 IST (27 test stations)",
+  "exec_poc_number": "18–22% lower",
+  "exec_poc_label": "error in the daily maximum heat index forecast 1–5 days ahead after our correction (2 days: 2.36 → 1.88 °C), 27 Indian stations, 2026 hot season",
+  "exec_poc_source": "Our proof of concept on public data (pages 13–14) · NOAA GHCNh · Open-Meteo archive of DWD ICON",
+  "tested_lines": [
+    "Corrected a free public forecast (DWD ICON, via Open-Meteo) with NOAA observations at 27 Indian stations; trained on 2024–25, tested on the unseen 2026 hot season.",
+    "Heat-index error 18–22% lower at 1–5 days ahead (2 days: 2.36 → 1.88 °C); danger days caught 71% vs 67%, false alarms 17% vs 24%.",
+    "At a never-seen station, one week of local data cut the error from 2.42 to 2.09 °C (six weeks: 1.95 °C; two years of history: 2.05 °C).",
+    "Not better yet: 'same as today' one day ahead, and days of 40 °C+ (page 14)."
+  ],
+  "method_lines": [
+    "Observations: NOAA GHCNh hourly reports. 382 Indian station files screened; 46 stations complete in all of 2024, 2025 and 2026; 27 of them (a random subset, limited by the free forecast archive's request limit) enter the test.",
+    "Forecast: DWD ICON from the Open-Meteo Previous Runs archive, from runs made 1 to 5 days before each hour.",
+    "Trained on 2024–25 only. Tested on 1 Mar–30 Jun 2026, never used for any choice.",
+    "Compared: the public forecast as issued; a simple bias correction per station; our model (LightGBM on temperature and dew-point errors); persistence ('same as N days before').",
+    "Scored: daily maximum temperature and NWS heat index, about 3,100 station-days per lead; 95% intervals from 1,000 station bootstraps."
+  ],
+  "hi_number": "2.36 → 1.88 °C",
+  "hi_label": "mean error of the 2-day-ahead daily maximum heat index: public forecast vs our correction (20% lower)",
+  "hi_source": "95% interval of the cut: 0.21–0.79 °C · 27 stations · 3,106 station-days · lower at 20 of 27 stations",
+  "fig_hi_caption": "Our correction (orange) has a lower error than the uncorrected public forecast (blue) at every lead, by 18–22%. Persistence ('same as today', grey dashed) is still better 1 day ahead. Bands: 95% intervals across stations.",
+  "fig_weeks_caption": "Starting from a model that never saw the station: 1 week of local data cut the heat-index error from 2.42 to 2.09 °C and 6 weeks to 1.95 °C (two years of history: 2.05 °C). The danger-day score (CSI) rose from 0.58 to 0.71. Air temperature changed less (1.50 → 1.42 °C).",
+  "fig_danger_caption": "Danger days (heat index of 41 °C or more), 2 days ahead: our correction caught 71% (public forecast 67%) with 17% false alarms (public 24%), out of 927 observed danger days.",
+  "limits": "Stations are airports and weather stations, not workplaces, and the heat index is not WBGT, so nothing here measures a worksite or health. One hot season and 27 stations were tested; there is no winter or monsoon test. On days of 40 °C+ air temperature our correction caught fewer than the public forecast (hit rate 53% vs 79%, 2 days ahead) because it smooths the daily peak. Without any local data the gain was small (5%, not significant). Results are for DWD ICON, not the current default model. Full method, code and tables: prototype\\results\\RESULTS.md.",
+  "fig_case_caption": "Chennai, the station with the most danger days (chosen by a rule fixed in advance), 2 days ahead: heat-index error 5.37 → 3.95 °C; danger days caught 73 → 84 of 85, with 1 false alarm."
+}

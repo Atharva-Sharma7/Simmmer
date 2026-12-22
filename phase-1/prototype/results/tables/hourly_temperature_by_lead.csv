@@ -1,0 +1,26 @@
+lead,method,label,mae,bias,n_hours,n_stations
+1,m0,"public forecast, uncorrected",1.5018,0.1243,100590,46
+1,m1,simple bias correction,1.4117,0.1730,100590,46
+1,m2,our corrected forecast,1.3394,0.1569,100590,46
+1,m2u,"our corrected forecast, unseen station",1.4286,0.1915,100590,46
+1,p,persistence,1.5026,-0.0066,100590,46
+2,m0,"public forecast, uncorrected",1.5664,0.1897,100629,46
+2,m1,simple bias correction,1.4719,0.1991,100629,46
+2,m2,our corrected forecast,1.3785,0.1908,100629,46
+2,m2u,"our corrected forecast, unseen station",1.4665,0.2202,100629,46
+2,p,persistence,1.7623,-0.0210,100629,46
+3,m0,"public forecast, uncorrected",1.6454,0.2783,100442,46
+3,m1,simple bias correction,1.5484,0.2435,100442,46
+3,m2,our corrected forecast,1.4427,0.2134,100442,46
+3,m2u,"our corrected forecast, unseen station",1.5287,0.2465,100442,46
+3,p,persistence,1.9431,-0.0479,100442,46
+4,m0,"public forecast, uncorrected",1.7116,0.3864,100381,46
+4,m1,simple bias correction,1.5947,0.2452,100381,46
+4,m2,our corrected forecast,1.4835,0.2141,100381,46
+4,m2u,"our corrected forecast, unseen station",1.5705,0.2422,100381,46
+4,p,persistence,2.0726,-0.0884,100381,46
+5,m0,"public forecast, uncorrected",1.7810,0.4245,100236,46
+5,m1,simple bias correction,1.6558,0.2214,100236,46
+5,m2,our corrected forecast,1.5238,0.2014,100236,46
+5,m2u,"our corrected forecast, unseen station",1.6100,0.2347,100236,46
+5,p,persistence,2.1645,-0.1274,100236,46

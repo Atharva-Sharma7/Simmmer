@@ -1,0 +1,21 @@
+{
+  "_source": "hardware/bom/BOM.md and bom.csv, prices seen 24 Nov 2026 09:50-10:11 IST",
+  "rows": [
+    ["ESP32 development board", "Reads sensors, logs, uploads over Wi-Fi", "375"],
+    ["SHT31-D sensor module", "Air temperature and humidity", "399"],
+    ["DS18B20 waterproof probe", "Temperature at the globe centre", "59"],
+    ["50 mm stainless ball + matte black paint", "The black globe", "478"],
+    ["microSD module + 16 GB card", "Stores readings offline", "548"],
+    ["18650 cell, holder, TP4056 charger", "Power", "214"],
+    ["DS3231 real-time clock", "Time stamp for each reading", "164"],
+    ["IP65 ABS box", "Keeps electronics dry", "110"],
+    ["DIY radiation shield (saucers, rods, nuts)", "Shades the air sensor", "327"],
+    ["Wires, perfboard, cable glands", "Assembly", "86"]
+  ],
+  "per_logger": "2,761",
+  "tile_number": "₹3,175 vs ₹59,849",
+  "tile_label": "parts for one logger including 15% for shipping (₹47,619 for 15) vs one Indian listing of an imported WBGT meter",
+  "tile_source": "Indian online prices seen 24 Nov 2026 (page 12) · logger not built or tested yet",
+  "note": "15 loggers: ₹41,408 in parts; ₹47,619 with 15% for shipping and contingency (an assumption). One Indian listing of an imported Kestrel 5400 WBGT meter: ₹59,849. A bought radiation shield instead of the DIY one: ₹5,013 per logger. Not priced yet: the stand or clamp.",
+  "source": "Prices seen on public pages of Indian sellers (Quartz Components, Probots, Robu.in, ElectronicsComp, Amazon.in), 24 Nov 2026; full list with links: hardware\\bom\\bom.csv"
+}

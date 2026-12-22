@@ -20,6 +20,15 @@ Open `app/index.html` in a browser. There is nothing to install. The example, re
 
 To plan for a real site, choose **My workplace: live forecast** in the Plan tab. Add a logger file whose first line is `time,air_c,rh_pct,globe_c`.
 
+## What is in this repository
+
+| Folder | Contents |
+|---|---|
+| `app/` | The web app. This is the only folder Vercel serves (`vercel.json`, `.vercelignore`) |
+| `tests/`, `research/` | Calculation tests, and scripts that recheck the accuracy numbers |
+| `docs/` | What Phase 2 still needs |
+| `phase-1/` | The team's original files: deck, evidence, parts list, mockups, forecast backtest |
+
 ## What is real and what is not
 
 | Part | Status |

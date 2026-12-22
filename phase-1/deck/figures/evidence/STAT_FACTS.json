@@ -1,0 +1,182 @@
+[
+  {
+    "id": "ilo-global-workers-exposed",
+    "number": "Over 2.4 billion",
+    "unit_or_label": "workers likely to be exposed to excessive heat at some point in their work",
+    "sentence": "More than 2.4 billion of the world's 3.4 billion workers are likely to be exposed to excessive heat at some point in their work (2020, modelled estimate).",
+    "source_short": "ILO, 2024",
+    "url": "https://www.ilo.org/resource/news/climate-change-creates-cocktail-serious-health-hazards-70-cent-worlds",
+    "fact_id": "heat-21, work-05, impact-02, impact-add-05",
+    "caution": "\"Exposed at some point\" is not \"harmed\". Modelled estimate for 2020. If quoting the share, use 71%, not 70%."
+  },
+  {
+    "id": "ilo-asia-pacific-share",
+    "number": "74.7%",
+    "unit_or_label": "of the Asia-Pacific workforce exposed to excessive heat (world: 71%)",
+    "sentence": "In 2020, 74.7% of the workforce in Asia and the Pacific was exposed to excessive heat, against a global average of 71% (ILO modelled estimate).",
+    "source_short": "ILO, 2024",
+    "url": "https://www.ilo.org/resource/news/more-workers-ever-are-losing-fight-against-heat-stress",
+    "fact_id": "work-06",
+    "caution": "Regional figure; no India-only figure is on the page. Modelled estimate. Use 71%, not 70%, for the world."
+  },
+  {
+    "id": "ilo-india-hours-2030",
+    "number": "5.8%",
+    "unit_or_label": "of India's working hours projected lost to heat in 2030",
+    "sentence": "The ILO projects that India will lose 5.8% of its working hours to heat in 2030, up from 4.3% in 1995, equivalent to 34 million full-time jobs.",
+    "source_short": "ILO, 2019",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@dgreports/@dcomm/@publ/documents/publication/wcms_711919.pdf",
+    "fact_id": "work-02, impact-05",
+    "caution": "A projection from 2019, under a low-warming scenario with work assumed in shade. The report says most of India's impact is in agriculture. It cannot be attached to indoor sites."
+  },
+  {
+    "id": "ilo-india-fte-2030",
+    "number": "34 million",
+    "unit_or_label": "full-time-job equivalents of working hours lost in India in 2030 (projection)",
+    "sentence": "The ILO projects that heat will cost India working hours equivalent to 34 million full-time jobs in 2030, and calls India the country most affected in Southern Asia.",
+    "source_short": "ILO, 2019",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@dgreports/@dcomm/@publ/documents/publication/wcms_711919.pdf",
+    "fact_id": "work-02, impact-05",
+    "caution": "Not \"34 million jobs lost\": it is hours lost expressed as full-time equivalents, under a low-warming scenario with work assumed in shade, from 2019. Write \"equivalent to 34 million full-time jobs\" and cite the ILO. India's 34 million is part of the global 80 million; do not add them. The World Bank release misstates it (heat-18)."
+  },
+  {
+    "id": "lancet-india-labour-hours-2024",
+    "number": "247 billion",
+    "unit_or_label": "potential labour hours lost to heat exposure in India, 2024",
+    "sentence": "Heat exposure cost India 247 billion potential labour hours in 2024 (419 hours per person, 124% more than 1990-1999), with agriculture 66% and construction 20% of the loss.",
+    "source_short": "Lancet Countdown India, 2025",
+    "url": "https://lancetcountdown.org/wp-content/uploads/2025/10/India_Lancet-Countdown_2025_Data-Sheet-2.pdf",
+    "fact_id": "heat-07, work-09, impact-06",
+    "caution": "\"Potential\" hours are modelled, not measured lost shifts. This is the 2025 edition and is no longer the latest; one checker opened the data sheet PDF and two could not, so open it by hand. Do not set it against the 2026 edition's 193 billion ten-year average as a decline. Indoor kitchens and workshops are not separately quantified."
+  },
+  {
+    "id": "lancet-india-income-2024",
+    "number": "US$194 billion",
+    "unit_or_label": "potential income lost to heat exposure in India, 2024",
+    "sentence": "Heat exposure cost India US$194 billion in potential income in 2024.",
+    "source_short": "Lancet Countdown India, 2025",
+    "url": "https://lancetcountdown.org/wp-content/uploads/2025/10/India_Lancet-Countdown_2025_Data-Sheet-2.pdf",
+    "fact_id": "heat-07, work-09, impact-06",
+    "caution": "\"Potential\" income is modelled, not measured lost wages. 2025 edition, no longer the latest; open the data sheet PDF by hand. It cannot be attached to indoor sites."
+  },
+  {
+    "id": "das-somanathan-earnings-wetbulb",
+    "number": "13 points",
+    "unit_or_label": "fall in gross earnings (percentage points) associated with each 1°C rise in wet-bulb temperature, Delhi",
+    "sentence": "In daily surveys of 396 informal workers in two slums in north-west Delhi, each 1°C rise in wet-bulb temperature was associated with a 13 percentage point fall in gross earnings and a 19 percentage point fall in earnings net of work costs.",
+    "source_short": "Das and Somanathan, 2024",
+    "url": "https://heathealth.info/wp-content/uploads/Das_2024_Environ._Res._Lett._19_124019.pdf",
+    "fact_id": "eq-01",
+    "caution": "One city, one month (21 May to 21 June 2019). Temperature came from the Delhi Airport station, not the worksites. Earnings are self-reported."
+  },
+  {
+    "id": "somanathan-factory-output",
+    "number": "About 2%",
+    "unit_or_label": "fall in annual plant output per 1°C, Indian manufacturing",
+    "sentence": "In a national panel of Indian manufacturing plants (1998-2012), annual plant output falls by about 2% per degree Celsius; climate control removes the productivity loss but not the absenteeism.",
+    "source_short": "Somanathan et al., working paper, 2021",
+    "url": "https://epflicht.ulb.uni-muenster.de/download/pdf/790126",
+    "fact_id": "work-10",
+    "caution": "Per degree of annual temperature, using daily maximum air temperature, not on-site WBGT. Read in the working-paper version of the JPE article; the journal page was not opened."
+  },
+  {
+    "id": "iied-workdays-lost",
+    "number": "24.29",
+    "unit_or_label": "estimated workdays a year lost to heat per outdoor informal worker (indoor: 14.78)",
+    "sentence": "Outdoor informal workers surveyed in Agra, Ajmer and Delhi lose an estimated 24.29 workdays a year to heat, and indoor workers 14.78.",
+    "source_short": "IIED, 2026",
+    "url": "https://www.iied.org/sites/default/files/pdfs/2026-07/22750iied.pdf",
+    "fact_id": "eq-04",
+    "caution": "Modelled from survey answers (538 households in three cities). The 8.69 days of reduced output inside the outdoor figure rest on two stated assumptions: 100 days of excessive heat a year, and 25% of inefficient hours counted as lost output. Illness is the largest part (13.48 of the 24.29 days), so worksite heat is only part of the loss."
+  },
+  {
+    "id": "iied-illiterate-household-heads",
+    "number": "31.6%",
+    "unit_or_label": "of outdoor-worker household heads are illiterate (indoor: 17.2%)",
+    "sentence": "In the IIED survey, 31.6% of household heads in outdoor worker households are illiterate, against 17.2% in indoor worker households; counting the best-educated household member, illiteracy falls to 15.9% and 4.4%.",
+    "source_short": "IIED, 2026",
+    "url": "https://www.iied.org/sites/default/files/pdfs/2026-07/22750iied.pdf",
+    "fact_id": "eq-10",
+    "caution": "Household heads, not all workers or supervisors. It does not show which warning channel works."
+  },
+  {
+    "id": "iied-migrant-households",
+    "number": "90.5%",
+    "unit_or_label": "of outdoor-worker households are internal migrants (indoor: 77.2%)",
+    "sentence": "Most households in the IIED survey were internal migrants: 90.5% of outdoor and 77.2% of indoor worker households.",
+    "source_short": "IIED, 2026",
+    "url": "https://www.iied.org/sites/default/files/pdfs/2026-07/22750iied.pdf",
+    "fact_id": "eq-09",
+    "caution": "Three north Indian cities (Agra, Ajmer, Delhi). No data on home language."
+  },
+  {
+    "id": "shram-district-coverage",
+    "number": "Over 700",
+    "unit_or_label": "districts covered by the SHRAM worker heat-stress dashboard",
+    "sentence": "The Berkeley IECC SHRAM dashboard gives worker-specific heat-stress conditions and 1-, 3- and 7-day forecasts for over 700 districts; its unit is the district and the page describes no on-site measurement.",
+    "source_short": "Berkeley IECC (SHRAM), undated page read Nov 2026",
+    "url": "https://iecc.gspp.berkeley.edu/resources/heat-stress-monitoring/",
+    "fact_id": "exist-01",
+    "caution": "A worker heat tool for India already exists, so do not claim to be first. Use \"over 700\" (a second IECC page says \"more than 750\"). The index is EHI-N*, not WBGT. \"No on-site measurement\" rests on what the page describes."
+  },
+  {
+    "id": "ceew-high-risk-districts",
+    "number": "417 of 734",
+    "unit_or_label": "districts at high or very high heat risk (57%)",
+    "sentence": "CEEW's district-level heat risk assessment rates 417 of 734 districts (57%, home to 76% of the population) at high or very high risk; 201 are moderate and 116 low.",
+    "source_short": "CEEW, 2025",
+    "url": "https://www.ceew.in/sites/default/files/ceew-how-extreme-heat-is-impacting-india-press-release.pdf",
+    "fact_id": "exist-05",
+    "caution": "A composite risk index (35 indicators), not a forecast and not a workplace measurement."
+  },
+  {
+    "id": "kestrel-5400-india-listing",
+    "number": "INR 59,849",
+    "unit_or_label": "Kestrel 5400 WBGT meter on one Indian reseller listing",
+    "sentence": "One Indian reseller listing shows an imported Kestrel 5400 WBGT Heat Stress Tracker Pro at INR 59,849 against an MRP of INR 74,690, excluding shipping and customs (listing read 24 Nov 2026).",
+    "source_short": "Ubuy India listing, read 24 Nov 2026",
+    "url": "https://www.ubuy.co.in/product/M72EL5AX4-kestrel-5400-heat-stress-tracker",
+    "fact_id": "exist-09",
+    "caution": "One cross-border reseller on one day. Not \"the\" India price."
+  },
+  {
+    "id": "osh-rules-2026-no-numeric-limit",
+    "number": "None found",
+    "unit_or_label": "numeric heat limit in India's OSH (Central) Rules 2026 (text search)",
+    "sentence": "India's OSH (Central) Rules, 2026, notified on 8 May 2026, impose qualitative heat duties (changing working hours in extreme weather, work-rest cycles, drinking water with electrolytes, training, temperature and humidity measurement in some settings), but a text search found no numeric temperature, wet-bulb or WBGT limit in them.",
+    "source_short": "OSH (Central) Rules, 2026",
+    "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Occupational_Safety_Rules,%202026.pdf",
+    "fact_id": "sys-11",
+    "caution": "\"No numeric limit\" is defensible; \"the law is silent on workplace heat\" is now wrong. The search would not see annexures set as images. The tile is about the central rules only: the Meghalaya Factories Rules 1980 cap workroom wet-bulb temperature at 30°C (sys-21), so do not say India has no numeric heat limit at all."
+  },
+  {
+    "id": "singapore-rest-rule",
+    "number": "32°C WBGT",
+    "unit_or_label": "Singapore: at least 10 minutes' rest an hour for heavy outdoor work at or above this",
+    "sentence": "For outdoor work, Singapore requires WBGT to be monitored every hour during work hours and hourly rest breaks of at least 10 minutes for heavy physical work at WBGT 32°C and above.",
+    "source_short": "Ministry of Manpower, Singapore, 2026",
+    "url": "https://www.mom.gov.sg/heat-stress-measures-for-outdoor-work",
+    "fact_id": "exist-18",
+    "caution": "Outdoor work only. On-site WBGT meters are required only at large formal worksites (construction contract sum of S$5 million or more, shipyards, process industry). The 15 minutes at 33°C is listed without the \"requirement\" label. The page carries a 1 December 2026 change date; re-read it before submission."
+  },
+  {
+    "id": "qatar-wbgt-stop-rule",
+    "number": "32.1°C WBGT",
+    "unit_or_label": "Qatar: all work must stop if WBGT in a workplace rises beyond this",
+    "sentence": "Qatar's ministerial decision announced 26 May 2021 requires all work to stop, at any time, if WBGT rises beyond 32.1°C in a particular workplace, and bans outdoor work between 10:00 and 15:30 from 1 June to 15 September.",
+    "source_short": "ILO, 2021",
+    "url": "https://www.ilo.org/resource/news/new-legislation-qatar-provides-greater-protection-workers-heat-stress",
+    "fact_id": "exist-17",
+    "caution": "The page reports no outcome data and does not say inspectors carry WBGT devices."
+  },
+  {
+    "id": "niosh-wbgt-limit-workload",
+    "number": "27.8°C WBGT",
+    "unit_or_label": "NIOSH recommended limit for a 70 kg acclimatized worker doing moderate work for the full hour; lower for heavier work",
+    "sentence": "NIOSH expresses heat limits as a WBGT value that falls as metabolic workload rises; in its worked example a 70 kg acclimatized worker doing moderate work (300 kcal/h) for the full hour meets the limit curve at 27.8°C WBGT, and an unacclimatized worker at 25°C.",
+    "source_short": "NIOSH, 2016",
+    "url": "https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+    "fact_id": "sys-17",
+    "caution": "27.8°C and 25°C are figure read-offs used as screening values; the printed equations give slightly lower numbers (about 27.5 and 24.0 by the checker's arithmetic). NIOSH removed its ceiling limits in 2016 because many acclimatized workers work above them without adverse effects. It is a US recommendation for a 70 kg reference worker, not law and not an Indian standard."
+  }
+]

@@ -240,6 +240,7 @@ $('tform').addEventListener('input', () => store.set('draft', Object.fromEntries
 $('t-save').addEventListener('click', saveTest);
 $('tlist').addEventListener('click', e => { const i = e.target.dataset?.del; if (i == null) return; if (e.target.textContent === 'Delete') { e.target.textContent = 'Tap again to delete'; return; } tests.splice(+i, 1); store.set('tests', tests); drawTests(); });
 $('t-copy').addEventListener('click', () => copy([['date', ...F].join(','), ...tests.map(t => ['date', ...F].map(k => cell(t[k])).join(','))].join('\r\n'), $('t-msg'), 'Copied. Paste it into a spreadsheet.'));
+for (const id of ['ctl', 'tform']) $(id).addEventListener('submit', e => e.preventDefault());
 window.speechSynthesis?.getVoices();
 drawPlan(); drawEvidence(); drawTests(); window.addEventListener('hashchange', route); route();
 }

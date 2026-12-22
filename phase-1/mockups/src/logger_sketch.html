@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logger concept sketch</title>
+<!--
+  Concept sketch of the heat logger for slide 9. Fixed canvas 1920 x 1080.
+  Edit the text in the HTML, then run mockups/render.ps1 to make the PNG again.
+  This is a concept. The logger is not built yet and no prices are shown.
+-->
+<style>
+  :root{ --ink:#0b0b0b; --ink2:#52514e; --muted:#6b6964; --line:#d6d8dc; --soft:#f1f2f4; --site:#d9480f; --area:#1f6fd0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;background:#fff;overflow:hidden;
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink)}
+  .abs{position:absolute}
+  svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+  .part{display:flex;gap:18px;align-items:flex-start;margin-bottom:30px}
+  .num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;
+    font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .pt{font-size:28px;font-weight:700;line-height:36px;letter-spacing:-.01em}
+  .ps{font-size:22px;line-height:30px;color:var(--ink2);margin-top:2px}
+  .strip{left:60px;top:770px;width:1800px;height:232px;background:var(--soft);border-radius:18px;padding:24px 32px;display:flex;gap:44px}
+  .strip h3{font-size:19px;font-weight:700;letter-spacing:.09em;color:var(--ink2);margin-bottom:10px}
+  .f{font-size:23px;line-height:34px}
+  .f b{font-weight:700}
+  .f small{font-size:20px;color:var(--ink2)}
+  .f.s{line-height:29px;margin-top:4px}
+  .col{flex:1}
+  .col + .col{border-left:2px solid var(--line);padding-left:44px}
+  .note{font-size:20px;color:var(--ink2)}
+  .note b{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ================= DRAWING ================= -->
+<svg class="abs" style="left:60px;top:30px" width="820" height="730" viewBox="0 0 820 730">
+  <defs>
+    <radialGradient id="globe" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#4a4a48"/><stop offset=".55" stop-color="#1b1b1a"/><stop offset="1" stop-color="#0b0b0b"/>
+    </radialGradient>
+  </defs>
+  <!-- floor -->
+  <line x1="150" y1="700" x2="700" y2="700" stroke="#6b6964" stroke-width="2.5"/>
+  <!-- stand: pole and tripod feet -->
+  <path d="M420 700V330" stroke="#52514e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M420 640L330 700M420 640L510 700" stroke="#52514e" stroke-width="8" stroke-linecap="round"/>
+  <!-- break mark: the pole is longer than drawn -->
+  <rect x="408" y="548" width="24" height="16" fill="#fff"/>
+  <path d="M406 553l28-9M406 569l28-9" stroke="#52514e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- cross arm -->
+  <path d="M250 330H620" stroke="#52514e" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- 1 black globe on a stem -->
+  <path d="M250 330V268" stroke="#0b0b0b" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="250" cy="180" r="92" fill="url(#globe)"/>
+  <!-- probe inside the globe (cutaway) -->
+  <path d="M250 268V180" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>
+  <circle cx="250" cy="180" r="8" fill="#fff"/>
+  <!-- radiant heat arriving -->
+  <g fill="none" stroke="#ec835a" stroke-width="4" stroke-linecap="round">
+    <path d="M62 96q16 10 4 26t6 28"/><path d="M96 70q16 10 4 26t6 28"/><path d="M40 150q16 10 4 26t6 28"/>
+  </g>
+  <path d="M106 128l34 16" stroke="#ec835a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 132l14 13-19 2z" fill="#ec835a"/>
+  <text x="22" y="240" font-size="20" fill="#52514e">radiant heat</text>
+
+  <!-- 2 shielded air temperature and humidity sensor -->
+  <path d="M620 330V300" stroke="#0b0b0b" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round">
+    <path d="M556 300h128l-14 -22h-100z"/>
+    <path d="M556 268h128l-14 -22h-100z"/>
+    <path d="M556 236h128l-14 -22h-100z"/>
+    <path d="M556 204h128l-14 -22h-100z"/>
+    <path d="M570 172h100l-18 -26h-64z"/>
+  </g>
+  <!-- air moving through the shield -->
+  <g fill="none" stroke="#1f6fd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M716 214h54m-12-9l12 9-12 9"/><path d="M716 252h70m-12-9l12 9-12 9"/><path d="M716 290h54m-12-9l12 9-12 9"/>
+  </g>
+  <text x="716" y="328" font-size="20" fill="#52514e">air flow</text>
+
+  <!-- 3 box with board, card and battery (cutaway) -->
+  <rect x="320" y="372" width="200" height="150" rx="16" fill="#fff" stroke="#0b0b0b" stroke-width="5"/>
+  <rect x="340" y="392" width="100" height="56" rx="5" fill="#dfe7df" stroke="#52514e" stroke-width="2.5"/>
+  <g fill="#52514e"><rect x="350" y="402" width="26" height="18" rx="2"/><rect x="384" y="402" width="46" height="8" rx="2"/><rect x="384" y="416" width="34" height="8" rx="2"/><rect x="350" y="430" width="80" height="6" rx="2"/></g>
+  <!-- memory card with a clipped corner -->
+  <path d="M452 399a5 5 0 0 1 5-5h29l12 12v37a5 5 0 0 1-5 5h-36a5 5 0 0 1-5-5z" fill="#e8ebef" stroke="#52514e" stroke-width="2.5"/>
+  <path d="M461 420h28M461 430h28" stroke="#52514e" stroke-width="3"/>
+  <rect x="340" y="462" width="160" height="40" rx="8" fill="#f6efe0" stroke="#52514e" stroke-width="2.5"/>
+  <path d="M500 474h8v16h-8" fill="none" stroke="#52514e" stroke-width="2.5"/>
+  <path d="M356 482h20M366 472v20M464 482h20" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="508" cy="384" r="5" fill="#0ca30c"/>
+  <!-- wires from sensors to the box -->
+  <path d="M250 300q0 60 76 86" fill="none" stroke="#6b6964" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path d="M620 316q0 50 -96 70" fill="none" stroke="#6b6964" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+  <!-- number pins -->
+  <g stroke="#0b0b0b" stroke-width="2.5" fill="none">
+    <path d="M352 126l-22 12"/><path d="M723 136L661 159"/><path d="M552 446h-30"/><path d="M452 604h-28"/>
+  </g>
+  <g font-size="23" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="372" cy="118" r="22" fill="#0b0b0b"/><text x="372" y="126">1</text>
+    <circle cx="744" cy="128" r="22" fill="#0b0b0b"/><text x="744" y="136">2</text>
+    <circle cx="574" cy="446" r="22" fill="#0b0b0b"/><text x="574" y="454">3</text>
+    <circle cx="474" cy="604" r="22" fill="#0b0b0b"/><text x="474" y="612">4</text>
+  </g>
+  <!-- size mark for the globe -->
+  <g stroke="#52514e" stroke-width="2.5" fill="none">
+    <path d="M158 60h184M158 50v20M342 50v20"/>
+  </g>
+  <text x="250" y="42" font-size="22" fill="#52514e" text-anchor="middle">50 mm</text>
+</svg>
+
+<!-- ================= PARTS ================= -->
+<div class="abs" style="left:960px;top:140px;width:880px">
+  <div class="part"><div class="num">1</div><div>
+    <div class="pt">Black globe</div>
+    <div class="ps">A 50 mm matte-black metal globe with a temperature probe at its centre. It picks up radiant heat from stoves, hot roofs and the sun. In a one-day published test in Germany, a globe of this kind read radiant temperature best of 17 small globes (Sulzer et al. 2022).</div></div></div>
+  <div class="part"><div class="num">2</div><div>
+    <div class="pt">Air temperature and humidity sensor</div>
+    <div class="ps">Sits inside a white, ventilated shield, so it reads the air and not the radiant heat.</div></div></div>
+  <div class="part"><div class="num">3</div><div>
+    <div class="pt">Board, memory card and battery</div>
+    <div class="ps">A small microcontroller board records all three readings through the shift, stores them on a card and sends them on when it has a connection.</div></div></div>
+  <div class="part"><div class="num">4</div><div>
+    <div class="pt">Stand or clamp</div>
+    <div class="ps">Holds the logger where people actually work, at body height, clear of hot surfaces.</div></div></div>
+</div>
+
+<!-- ================= HOW WBGT IS WORKED OUT ================= -->
+<div class="abs strip">
+  <div class="col" style="flex:1.2">
+    <h3>FROM THREE READINGS TO WBGT (WET-BULB GLOBE TEMPERATURE)</h3>
+    <div class="f"><small>Indoors, no sun:</small> <b>0.7 × natural wet-bulb + 0.3 × globe</b></div>
+    <div class="f"><small>Outdoors in sun:</small> <b>0.7 × natural wet-bulb + 0.2 × globe + 0.1 × air</b></div>
+    <div class="f s"><small>Natural wet-bulb is not measured. It is estimated from the logger's readings. This is an approximation, and the pilot will report its error.</small></div>
+  </div>
+  <div class="col">
+    <h3>ACCURACY TO AIM FOR · NOT YET TESTED</h3>
+    <div class="f"><b>±1 °C</b> air &nbsp;·&nbsp; <b>±5%</b> humidity &nbsp;·&nbsp; <b>±2 °C</b> globe &nbsp;·&nbsp; <b>±2 °C</b> WBGT</div>
+    <div class="f s"><small>Figures Singapore's Ministry of Manpower lists for workplace WBGT meters. It also asks ±1 °C on natural wet-bulb, which this logger estimates. Every logger will first be run side by side with a reference instrument.</small></div>
+  </div>
+</div>
+
+<div class="abs note" style="left:60px;top:1020px"><b>Concept sketch, not to scale.</b> The logger is <b>not built yet</b>. WBGT formula: US OSHA Technical Manual.</div>
+
+</body>
+</html>

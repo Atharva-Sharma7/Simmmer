@@ -1,0 +1,7 @@
+what,year,lead,t_bias,td_bias,n_hours
+"raw forecast minus observed, Mar-Jun afternoons (11-17 IST)",2024,2,0.3725,-1.1608,20933
+"raw forecast minus observed, Mar-Jun afternoons (11-17 IST)",2025,2,0.0076,-0.4051,20418
+"raw forecast minus observed, Mar-Jun afternoons (11-17 IST)",2026,2,0.2283,-0.2454,20774
+"test 2026 afternoons, public forecast, uncorrected minus observed",2026,2,0.2283,-0.2454,20774
+"test 2026 afternoons, simple bias correction minus observed",2026,2,0.0279,0.5515,20774
+"test 2026 afternoons, our corrected forecast minus observed",2026,2,0.0229,0.3925,20774

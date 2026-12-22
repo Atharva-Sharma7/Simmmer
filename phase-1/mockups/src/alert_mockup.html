@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Alert mockup</title>
+<!--
+  Alert mockup for slide 9. Fixed canvas 1920 x 1080.
+  Open with #phone at the end of the address to get the phone alone (620 x 1080).
+
+  TO CHANGE THE EXAMPLE: edit the block marked EDIT HERE in the script at the bottom
+  (hours and values), and the Hindi / English lines in the HTML.
+  Every value on this page is an example. None is a measurement.
+-->
+<style>
+  :root{
+    --ink:#0b0b0b; --ink2:#52514e; --muted:#6b6964; --line:#d6d8dc; --soft:#f1f2f4;
+    --good:#0ca30c; --warn:#fab219; --crit:#d03b3b; --brand:#d9480f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;background:#fff;overflow:hidden;
+    font-family:"Segoe UI","Nirmala UI",system-ui,Arial,sans-serif;color:var(--ink)}
+  body.phone-only{width:620px}
+  .abs{position:absolute}
+
+  /* ---------- phone ---------- */
+  .phone{position:absolute;left:80px;top:40px;width:520px;height:1000px;background:#0b0b0b;
+    border-radius:58px;padding:14px;box-shadow:0 12px 26px rgba(11,11,11,.16)}
+  body.phone-only .phone{left:50px}
+  .screen{width:100%;height:100%;background:#eceff1;border-radius:45px;overflow:hidden;
+    display:flex;flex-direction:column}
+  .status{height:38px;flex:none;background:#fff;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 30px 3px;font-size:17px;font-weight:600}
+  .chathead{height:70px;flex:none;background:#fff;border-bottom:1.5px solid var(--line);
+    display:flex;align-items:center;gap:14px;padding:0 20px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:var(--brand);flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .cname{font-size:22px;font-weight:700;line-height:26px}
+  .csub{font-size:16px;color:var(--muted);line-height:22px}
+  .chat{flex:1;padding:8px 14px 0;display:flex;flex-direction:column;align-items:flex-start}
+  .pill{align-self:center;font-size:15px;font-weight:600;color:var(--ink);background:#fff;
+    border:1.5px dashed var(--ink2);border-radius:12px;padding:2px 14px;margin-bottom:8px}
+  .bubble{background:#fff;border-radius:6px 18px 18px 18px;box-shadow:0 1px 2px rgba(11,11,11,.10)}
+  .card{width:100%;padding:13px 16px 7px}
+  .h1{font-size:25px;font-weight:700;line-height:32px}
+  .en{font-size:17px;color:var(--muted);line-height:23px}
+  .site{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:20px;font-weight:600}
+  .site .en{font-weight:400;margin-left:4px}
+  .peak{margin-top:9px;background:#fbe9e9;border-radius:12px;padding:9px 14px;display:flex;gap:12px;align-items:center}
+  .peak .ico{width:34px;height:34px;border-radius:7px;background:var(--crit);flex:none;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:23px}
+  .peak .t{font-size:22px;font-weight:700;line-height:28px}
+  .peak .en{color:var(--ink2)}
+  .hours{margin-top:8px}
+  .hours svg{display:block}
+  .legend{display:flex;gap:20px;font-size:17px;color:var(--ink2);margin-top:2px;align-items:center}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .plan{margin-top:7px;border-top:1.5px solid var(--soft);padding-top:5px}
+  .step{display:flex;gap:12px;align-items:center;padding:4px 0}
+  .step .ic{width:38px;height:38px;border-radius:50%;background:var(--soft);flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .step .hi{font-size:19.5px;font-weight:700;line-height:25px}
+  .time{font-size:15px;color:var(--muted);text-align:right}
+  .voice{margin-top:8px;padding:9px 14px 7px;width:100%}
+  .vrow{display:flex;align-items:center;gap:12px}
+  .play{width:42px;height:42px;border-radius:50%;background:var(--brand);flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .dur{font-size:16px;color:var(--muted)}
+  .vlabel{font-size:17px;color:var(--ink2);margin-top:3px}
+  .replies{flex:none;display:flex;gap:10px;padding:10px 14px 18px}
+  .btn{flex:1;height:64px;border-radius:14px;border:2px solid var(--ink);background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+  .btn b{font-size:18.5px;font-weight:700}
+  .btn small{font-size:15px;color:var(--muted)}
+
+  /* ---------- headings, callouts ---------- */
+  .bh{font-size:28px;font-weight:700}
+  .bs{font-size:20px;line-height:27px;color:var(--ink2);margin-top:4px}
+  .callout{position:absolute;left:690px;width:540px;display:flex;gap:16px;align-items:flex-start}
+  .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;
+    font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ct{font-size:26px;font-weight:700;line-height:34px;letter-spacing:-.01em}
+  .cs{font-size:20px;line-height:27px;color:var(--ink2);margin-top:2px}
+  body.phone-only .callout, body.phone-only .boardzone, body.phone-only #lines{display:none}
+
+  /* ---------- board ---------- */
+  .board{position:absolute;left:1370px;top:246px;width:400px;height:536px;background:#fff;
+    border:4px solid var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+  .btop{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .btop b{font-size:33px}
+  .btop span{font-size:20px;color:var(--muted)}
+  .bblock{height:210px;flex:none;background:var(--crit);color:#fff;display:flex;flex-direction:column;
+    align-items:center;justify-content:center}
+  .bbig{display:flex;align-items:center;gap:18px;font-size:82px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+  .bsq{width:46px;height:46px;background:#fff;border-radius:7px}
+  .bword{font-size:30px;font-weight:700;margin-top:6px}
+  .btiles{flex:1;display:flex}
+  .tile{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .tile + .tile{border-left:2px solid var(--line)}
+  .tile b{font-size:31px;line-height:38px}
+  .tile span{font-size:20px;color:var(--ink2)}
+  .bscale{height:60px;flex:none;border-top:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:34px}
+  .note{position:absolute;left:1290px;top:806px;width:570px;font-size:19px;line-height:26px;color:var(--ink2)}
+  .note b{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ================= PHONE ================= -->
+<div class="phone" id="phone">
+  <div class="screen">
+    <div class="status">
+      <span>6:02</span>
+      <svg width="74" height="18" viewBox="0 0 74 18">
+        <g fill="#0b0b0b"><rect x="0" y="11" width="4" height="6" rx="1"/><rect x="6" y="8" width="4" height="9" rx="1"/><rect x="12" y="5" width="4" height="12" rx="1"/><rect x="18" y="2" width="4" height="15" rx="1"/></g>
+        <rect x="40" y="3" width="28" height="13" rx="3.5" fill="none" stroke="#0b0b0b" stroke-width="1.6"/>
+        <rect x="42.5" y="5.5" width="19" height="8" rx="1.5" fill="#0b0b0b"/><rect x="69.5" y="7" width="2.5" height="5" rx="1" fill="#0b0b0b"/>
+      </svg>
+    </div>
+    <div class="chathead">
+      <div class="avatar">
+        <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="5.5" fill="#fff"/><path d="M14 2v4M14 22v4M2 14h4M22 14h4M5.5 5.5l2.8 2.8M19.7 19.7l2.8 2.8M5.5 22.5l2.8-2.8M19.7 8.3l2.8-2.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+      <div><div class="cname">SiteHeat</div><div class="csub">काम की जगह का गर्मी अलर्ट</div></div>
+    </div>
+
+    <div class="chat">
+      <div class="pill">नमूना संदेश · Sample message, example values</div>
+
+      <div class="bubble card">
+        <div class="h1">कल (बुधवार) की गर्मी का प्लान</div>
+        <div class="en">Heat plan for tomorrow (Wednesday)</div>
+
+        <div class="site" data-pin="1">
+          <svg width="18" height="22" viewBox="0 0 18 22"><path d="M9 21S1.5 13.6 1.5 8.5a7.5 7.5 0 0 1 15 0C16.5 13.6 9 21 9 21z" fill="#d9480f"/><circle cx="9" cy="8.5" r="2.8" fill="#fff"/></svg>
+          <span>रसोई · चूल्हा लाइन</span><span class="en">Kitchen, stove line</span>
+        </div>
+
+        <div class="peak">
+          <div class="ico">!</div>
+          <div>
+            <div class="t">दिन में 11 से 2 बजे · तेज़ गर्मी</div>
+            <div class="en" style="font-size:16px">High heat, 11 AM–2 PM · WBGT 32 °C or more</div>
+          </div>
+        </div>
+
+        <div class="hours">
+          <svg id="hbars" data-pin="2" width="432" height="112" viewBox="0 0 432 112"></svg>
+          <div class="legend">
+            <span><svg width="14" height="14"><circle cx="7" cy="7" r="7" fill="#0ca30c"/></svg>ठीक</span>
+            <span><svg width="16" height="14"><path d="M8 0l8 14H0z" fill="#fab219"/></svg>सावधान</span>
+            <span><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="#d03b3b"/></svg>तेज़ गर्मी</span>
+          </div>
+          <div class="en">Normal · Caution · High heat</div>
+        </div>
+
+        <div class="plan" data-pin="3">
+          <div class="step">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><path d="M11 5.5V11l3.8 2.4" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="hi">तैयारी का भारी काम सुबह 11 से पहले</div><div class="en">Heavy prep work before 11 AM</div></div>
+          </div>
+          <div class="step">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="5" y="4" width="4.4" height="14" rx="1.6" fill="#0b0b0b"/><rect x="12.6" y="4" width="4.4" height="14" rx="1.6" fill="#0b0b0b"/></svg></div>
+            <div><div class="hi">11 से 2 बजे – हर घंटे 10 मिनट आराम</div><div class="en">11 AM to 2 PM: 10 minutes of rest every hour</div></div>
+          </div>
+          <div class="step">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2.5S4.5 10 4.5 14a6.5 6.5 0 0 0 13 0C17.5 10 11 2.5 11 2.5z" fill="#1f6fd0"/></svg></div>
+            <div><div class="hi">पीने का ठंडा पानी पास ही रखें</div><div class="en">Keep cool drinking water within reach</div></div>
+          </div>
+        </div>
+        <div class="time">6:02 PM</div>
+      </div>
+
+      <div class="bubble voice" data-pin="4">
+        <div class="vrow">
+          <div class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="#fff"/></svg></div>
+          <svg id="wave" width="230" height="34" viewBox="0 0 230 34"></svg>
+          <div class="dur">0:18</div>
+        </div>
+        <div class="vlabel">कामगारों के लिए वॉइस मैसेज <span class="en">· Voice note for workers</span></div>
+      </div>
+    </div>
+
+    <div class="replies" data-pin="5">
+      <div class="btn"><b>✓ ठीक है, करेंगे</b><small>OK, will do</small></div>
+      <div class="btn"><b>नहीं हो पाएगा</b><small>Not possible</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CALLOUTS ================= -->
+<div class="callout" data-for="1"><div class="num">1</div><div><div class="ct">This workplace, not the district</div><div class="cs">A named site. Its pattern will be learned from a logger placed there for a few weeks.</div></div></div>
+<div class="callout" data-for="2"><div class="num">2</div><div><div class="ct">Hour by hour for tomorrow</div><div class="cs">So the shift can be re-planned the evening before. In this example the hot spell is the lunch rush. The label on the tallest bar reads “hottest”.</div></div></div>
+<div class="callout" data-for="3"><div class="num">3</div><div><div class="ct">A plan, not only a number</div><div class="cs">Sent to whoever sets the shift, in the language they choose. Hindi is shown as an example.</div></div></div>
+<div class="callout" data-for="4"><div class="num">4</div><div><div class="ct">A voice note for workers</div><div class="cs">Played aloud at the start of the shift, for those who do not read text messages.</div></div></div>
+<div class="callout" data-for="5"><div class="num">5</div><div><div class="ct">One-tap reply</div><div class="cs">Can the plan be followed? Asked again after the shift. One signal the pilot will track.</div></div></div>
+<svg id="lines" class="abs" style="left:0;top:0;pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+
+<div class="boardzone">
+  <!-- heading for the phone -->
+  <div class="abs" style="left:690px;top:64px;width:540px">
+    <div class="bh">Message to whoever sets the shift</div>
+    <div class="bs">Sent the evening before, for tomorrow.</div>
+  </div>
+
+  <!-- ================= BOARD AT THE WORKPLACE ================= -->
+  <div class="abs" style="left:1290px;top:64px;width:570px">
+    <div class="bh">Board at the workplace, on the day</div>
+    <div class="bs">Colour, pictures and few words, set each morning by whoever sets the shift. It reads: “Today, 11 to 2: high heat. Rest 10&nbsp;minutes every hour. Drink water often.”</div>
+  </div>
+  <svg class="abs" style="left:1370px;top:196px" width="400" height="56" viewBox="0 0 400 56">
+    <path d="M70 54L200 10 330 54" fill="none" stroke="#52514e" stroke-width="2.5"/>
+    <circle cx="200" cy="10" r="6" fill="#52514e"/>
+  </svg>
+  <div class="board">
+    <div class="btop"><b>आज दिन में</b><span>Today, daytime</span></div>
+    <div class="bblock">
+      <div class="bbig"><div class="bsq"></div><span>11 से 2</span></div>
+      <div class="bword">तेज़ गर्मी</div>
+    </div>
+    <div class="btiles">
+      <div class="tile">
+        <!-- a person sitting down to rest -->
+        <svg width="66" height="66" viewBox="0 0 72 72" fill="none" stroke="#0b0b0b" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 16V62M14 46H40V62" stroke="#52514e" stroke-width="3.5"/>
+          <circle cx="28" cy="11" r="7.5" fill="#0b0b0b" stroke="none"/>
+          <path d="M26 24L24 40H48V60H57" stroke-width="6.5"/>
+          <path d="M27 27L40 35" stroke-width="5"/>
+        </svg>
+        <b>10 मिनट</b><span>हर घंटे आराम</span>
+      </div>
+      <div class="tile">
+        <svg width="62" height="62" viewBox="0 0 62 62"><path d="M15 8h32l-5 46H20z" fill="#fff" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/><path d="M18.3 26h25.4L41 50H21z" fill="#1f6fd0"/></svg>
+        <b>पानी</b><span>बार-बार पिएँ</span>
+      </div>
+    </div>
+    <div class="bscale">
+      <svg width="26" height="26"><circle cx="13" cy="13" r="10" fill="#0ca30c"/></svg>
+      <svg width="28" height="26"><path d="M14 2l12 22H2z" fill="#fab219"/></svg>
+      <svg width="40" height="40"><rect x="5" y="5" width="30" height="30" rx="4" fill="#d03b3b"/><rect x="1.5" y="1.5" width="37" height="37" rx="7" fill="none" stroke="#0b0b0b" stroke-width="2.5"/></svg>
+    </div>
+  </div>
+  <div class="note"><b>Design mockup of a planned system.</b> The site, hours, values and levels are examples, not measurements. The rest rule is borrowed, as an example only, from Singapore's Ministry of Manpower rule for outdoor work (at least 10 minutes of rest every hour for heavy work at WBGT 32 °C and above). It is not an Indian rule and was not written for kitchens. <b>Open risk:</b> for daily-wage and piece-rate workers, rest can mean lost pay. The pilot will record whether it&nbsp;does.</div>
+</div>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+// Example WBGT for each hour from 6 AM to 9 PM (16 values). Examples only, not measurements.
+// In this example the hot spell is the lunch-cooking rush, 11 AM to 2 PM.
+const FIRST_HOUR = 6;
+const WBGT = [24.5, 25.4, 26.6, 28.4, 30.2, 32.0, 32.4, 32.1, 30.9, 30.0, 29.6, 29.4, 30.2, 31.2, 31.4, 30.3];
+// Example levels: below CAUTION = normal, from REST = high heat (rest breaks).
+// REST = 32 is borrowed, as an example only, from Singapore's rule for outdoor work quoted in the note.
+// CAUTION is an example value with no source.
+const CAUTION = 28, REST = 32;
+/* ===================================================== */
+
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, n, at, txt){ const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+
+// ---- hour bars ----
+(function(){
+  const svg = document.getElementById("hbars");
+  const COL = v => v >= REST ? "#d03b3b" : v >= CAUTION ? "#fab219" : "#0ca30c";
+  const X0 = 2, W = 22, GAP = 5, YB = 88, HMAX = 66, LO = 22, HI = 33;
+  let peak = 0;
+  WBGT.forEach((v, i) => { if (v > WBGT[peak]) peak = i; });
+  WBGT.forEach((v, i) => {
+    const x = X0 + i * (W + GAP), hh = Math.max(8, (v - LO) / (HI - LO) * HMAX), y = YB - hh;
+    el(svg, "path", {d: `M${x} ${YB}V${y + 4}q0-4 4-4h${W - 8}q4 0 4 4V${YB}Z`, fill: COL(v)});
+    // the top level also carries its shape, so it never depends on colour alone
+    if (v >= REST) el(svg, "rect", {x: x + W / 2 - 4.5, y: y + 8, width: 9, height: 9, rx: 1.5, fill: "#fff"});
+  });
+  el(svg, "line", {x1: X0, y1: YB + 1, x2: X0 + WBGT.length * (W + GAP) - GAP, y2: YB + 1, stroke: "#c9ccd1", "stroke-width": 2});
+  // one direct label, on the hottest hour ("hottest")
+  const px = X0 + peak * (W + GAP) + W / 2, ph = (WBGT[peak] - LO) / (HI - LO) * HMAX;
+  el(svg, "text", {x: px, y: YB - ph - 7, "font-size": 16, "font-weight": 700, fill: "#0b0b0b", "text-anchor": "middle"}, "सबसे गर्म");
+  // hour labels
+  const lab = h => { const t = FIRST_HOUR + h; if (t === 6) return "सुबह 6"; if (t === 18) return "शाम 6"; return String(t > 12 ? t - 12 : t); };
+  [0, 3, 6, 9, 12, 15].forEach(h => { if (h < WBGT.length)
+    el(svg, "text", {x: X0 + h * (W + GAP) + (h === 0 ? 0 : W / 2), y: 108, "font-size": 16, fill: "#6b6964", "text-anchor": h === 0 ? "start" : "middle"}, lab(h)); });
+})();
+
+// ---- voice waveform (decoration) ----
+(function(){
+  const svg = document.getElementById("wave");
+  const hs = [6,10,16,22,14,8,18,26,20,12,7,15,24,28,18,10,14,22,16,9,6,12,20,26,17,11,8,14,19,12,7,5,9,13,8,5];
+  hs.forEach((h, i) => el(svg, "rect", {x: 2 + i * 6.3, y: 17 - h / 2, width: 3.4, height: h, rx: 1.7, fill: i < 13 ? "#d9480f" : "#b9bdc3"}));
+})();
+
+// ---- phone-only mode, callout placement and leader lines ----
+(function(){
+  if (location.hash === "#phone") { document.body.classList.add("phone-only"); document.documentElement.style.width = "620px"; return; }
+  const svg = document.getElementById("lines");
+  let prevBottom = 150;
+  document.querySelectorAll(".callout").forEach(c => {
+    const target = document.querySelector('[data-pin="' + c.dataset.for + '"]').getBoundingClientRect();
+    const cy = target.top + target.height / 2;
+    const h = c.getBoundingClientRect().height;
+    let top = Math.max(cy - 20, prevBottom + 20);
+    top = Math.min(top, 1050 - h);               // keep the last note inside the canvas
+    c.style.top = top + "px";
+    prevBottom = top + h;
+    const by = top + 20;                         // centre of the number badge
+    const x0 = 579, xm = 646;                    // dots sit in one column, just inside the screen edge
+    el(svg, "path", {d: `M${x0} ${cy}H${xm}V${by}H684`, fill: "none", stroke: "#52514e", "stroke-width": 2});
+    el(svg, "circle", {cx: x0, cy: cy, r: 4.5, fill: "#0b0b0b", stroke: "#fff", "stroke-width": 2});
+  });
+})();
+</script>
+</body>
+</html>

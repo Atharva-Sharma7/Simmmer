@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System diagram</title>
+<!--
+  System diagram for slide 9. Fixed canvas 1920 x 1080.
+  Edit the text in the HTML below, then run mockups/render.ps1 to make the PNG again.
+  Curves, bars and dots are sketches. They are not data. Nothing shown here is built yet.
+-->
+<style>
+  :root{
+    --ink:#0b0b0b; --ink2:#52514e; --muted:#6b6964; --line:#d6d8dc; --band:#f1f2f4;
+    --area:#1f6fd0; --site:#d9480f;
+    --good:#0ca30c; --warn:#fab219; --crit:#d03b3b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;background:#fff;overflow:hidden;
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink)}
+  .abs{position:absolute}
+  .band{left:60px;top:40px;width:1800px;height:150px;background:var(--band);border-radius:18px}
+  .level{font-size:19px;font-weight:700;letter-spacing:.09em;color:var(--ink2)}
+  .level span{font-weight:400;letter-spacing:0;color:var(--muted);margin-left:10px;font-size:20px}
+  .level span b{color:var(--ink);font-weight:700}
+  .chip{height:68px;background:#fff;border:2px solid var(--line);border-radius:12px;
+    display:flex;align-items:center;gap:14px;padding:0 22px;font-size:22px;color:var(--ink);white-space:nowrap}
+  .chip small{font-size:20px;color:var(--muted)}
+  .chip.input{border-color:var(--area);border-width:3px}
+  .panel{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 28px}
+  .head{display:flex;align-items:center;gap:14px;height:46px}
+  .badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;
+    font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .title{font-size:29px;font-weight:700;letter-spacing:-.01em}
+  .body{font-size:22px;line-height:30px;color:var(--ink2)}
+  .illo{display:block;margin:10px 0 10px}
+  .row{display:flex;gap:26px;align-items:flex-start}
+  .note{font-size:20px;color:var(--ink2)}
+  .note b{color:var(--ink);font-weight:700}
+  .alabel{font-size:19px;color:var(--ink2);font-style:italic}
+  svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+  #logger *{vector-effect:non-scaling-stroke}
+</style>
+</head>
+<body>
+
+<!-- ============ AREA LEVEL (exists today) ============ -->
+<div class="abs band"></div>
+<div class="abs level" style="left:88px;top:58px">AREA LEVEL <span>exists today</span></div>
+
+<div class="abs chip" style="left:88px;top:102px;width:512px">
+  <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3 28 26H2Z" fill="none" stroke="#52514e" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 12v7" stroke="#52514e" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="22.5" r="1.6" fill="#52514e"/></svg>
+  <div>District heat-wave warnings <small>· IMD</small></div>
+</div>
+<div class="abs chip input" style="left:690px;top:102px;width:540px">
+  <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="12" cy="12" r="5" fill="none" stroke="#1f6fd0" stroke-width="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M19 5l-2 2M5 19l2-2" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="round"/><path d="M13 26h11a4 4 0 0 0 0-8 6 6 0 0 0-10 2 3 3 0 0 0-1 6z" fill="#fff" stroke="#1f6fd0" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  <div>Public weather forecast <small>· free, 1–5 days ahead</small></div>
+</div>
+<div class="abs chip" style="left:1320px;top:102px;width:512px">
+  <svg width="30" height="30" viewBox="0 0 30 30"><rect x="3" y="5" width="24" height="20" rx="3" fill="none" stroke="#52514e" stroke-width="2.5"/><path d="M3 12h24M11 12v13M19 12v13" stroke="#52514e" stroke-width="2"/></svg>
+  <div>District heat forecasts for workers <small>· SHRAM</small></div>
+</div>
+
+<!-- ============ WORKPLACE LEVEL (this project) ============ -->
+<div class="abs level" style="left:60px;top:214px">WORKPLACE LEVEL <span>what this project adds · <b>planned, not built yet</b></span></div>
+
+<!-- 1 Measure -->
+<div class="abs panel" style="left:60px;top:262px;width:540px;height:430px">
+  <div class="head"><div class="badge">1</div><div class="title">Measure at the workplace</div></div>
+  <svg class="illo" width="484" height="160" viewBox="0 0 484 160">
+    <!-- floor -->
+    <line x1="8" y1="150" x2="476" y2="150" stroke="#6b6964" stroke-width="2"/>
+    <!-- tin roof and posts -->
+    <path d="M30 150V32M454 150V32" stroke="#52514e" stroke-width="3"/>
+    <path id="roof" d="" fill="none" stroke="#52514e" stroke-width="3" stroke-linejoin="round"/>
+    <!-- stove -->
+    <rect x="72" y="114" width="92" height="36" rx="4" fill="#52514e"/>
+    <rect x="64" y="106" width="108" height="9" rx="3" fill="#0b0b0b"/>
+    <path d="M118 104c-17-15-5-25 0-40 7 15 19 23 0 40z" fill="#ec835a"/>
+    <path d="M118 104c-8-8-3-13 0-20 4 7 9 12 0 20z" fill="#fab219"/>
+    <!-- heat rising -->
+    <g fill="none" stroke="#ec835a" stroke-width="2.5" stroke-linecap="round">
+      <path d="M84 96q-7-8 0-16t0-16"/><path d="M152 96q-7-8 0-16t0-16"/>
+    </g>
+    <!-- worker -->
+    <circle cx="232" cy="78" r="12" fill="#52514e"/>
+    <path d="M232 92v34M232 102l-30 8M232 102l18 16M232 126l-12 24M232 126l12 24" fill="none" stroke="#52514e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="232" y="58" font-size="18" fill="#52514e" text-anchor="middle">worker</text>
+    <!-- logger on a stand, drawn smaller than the worker -->
+    <g id="logger" transform="translate(356 150) scale(.7) translate(-356 -150)">
+      <path d="M356 150V122M340 150h32" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"/>
+      <rect x="336" y="96" width="40" height="27" rx="5" fill="#fff" stroke="#0b0b0b" stroke-width="2.5"/>
+      <circle cx="347" cy="109" r="3" fill="#0ca30c"/>
+      <path d="M356 96v-6" stroke="#0b0b0b" stroke-width="3"/>
+      <circle cx="356" cy="72" r="18" fill="#0b0b0b"/>
+      <path d="M376 110h10" stroke="#0b0b0b" stroke-width="2.5"/>
+      <g fill="#fff" stroke="#0b0b0b" stroke-width="2.2">
+        <rect x="386" y="92" width="28" height="7" rx="3.5"/><rect x="386" y="103" width="28" height="7" rx="3.5"/><rect x="386" y="114" width="28" height="7" rx="3.5"/>
+      </g>
+    </g>
+    <text x="356" y="74" font-size="18" fill="#52514e" text-anchor="middle">logger</text>
+  </svg>
+  <div class="body">A low-cost logger reads air temperature, humidity and black-globe temperature all shift. Together they give an estimate of WBGT (wet&#8209;bulb globe temperature), a standard measure of heat stress at work.</div>
+</div>
+
+<!-- 2 Learn -->
+<div class="abs panel" style="left:690px;top:262px;width:540px;height:430px">
+  <div class="head"><div class="badge">2</div><div class="title">Learn how this site differs</div></div>
+  <svg class="illo" id="gapchart" width="484" height="160" viewBox="0 0 484 160"></svg>
+  <div class="body">A model compares the area forecast with the logger readings, hour by hour, and learns the gap for this site. In this sketch a kitchen runs hottest at the lunch and dinner rush.</div>
+</div>
+
+<!-- 3 Forecast and plan -->
+<div class="abs panel" style="left:1320px;top:262px;width:540px;height:430px">
+  <div class="head"><div class="badge">3</div><div class="title">Forecast the site, send a plan</div></div>
+  <svg class="illo" id="bars" width="484" height="160" viewBox="0 0 484 160"></svg>
+  <div class="body">Area forecast plus site gap gives a site forecast for the next 1 to 5 days. Whoever sets the shift (supervisor, contractor or owner) gets a work and rest plan. Workers get a colour board at the site and a voice note.</div>
+</div>
+
+<!-- 5 Move the logger on -->
+<div class="abs panel" style="left:60px;top:752px;width:540px;height:248px">
+  <div class="head"><div class="badge">5</div><div class="title">Move the logger on</div></div>
+  <div class="row" style="margin-top:12px;gap:22px">
+    <svg width="112" height="128" viewBox="0 0 132 150" style="flex:none;margin-top:6px">
+      <!-- three sites -->
+      <g fill="none" stroke="#52514e" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M4 142V112l16-13 16 13v30z"/>
+        <path d="M48 142V112l16-13 16 13v30z"/>
+        <path d="M92 142V112l16-13 16 13v30z" stroke-dasharray="5 4"/>
+      </g>
+      <path d="M12 128l6 6 10-12" fill="none" stroke="#0ca30c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- logger was here (dashed) -->
+      <circle cx="20" cy="56" r="11" fill="none" stroke="#52514e" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <rect x="10" y="70" width="20" height="14" rx="3" fill="none" stroke="#52514e" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <!-- logger now -->
+      <circle cx="64" cy="56" r="11" fill="#0b0b0b"/>
+      <rect x="54" y="70" width="20" height="14" rx="3" fill="#fff" stroke="#0b0b0b" stroke-width="2.2"/>
+      <path d="M22 36q21-26 40-2" fill="none" stroke="#52514e" stroke-width="2.5" marker-end="url(#ah)"/>
+    </svg>
+    <div class="body">After a few weeks the logger moves on and the daily check at that site stops. The learned gap is meant to keep the forecast going. The pilot will test this.</div>
+  </div>
+</div>
+
+<!-- 4 Check every day -->
+<div class="abs panel" style="left:690px;top:752px;width:1170px;height:248px">
+  <div class="row" style="gap:34px;align-items:center">
+    <div style="flex:1">
+      <div class="head"><div class="badge">4</div><div class="title">Check it every day</div></div>
+      <div class="body" style="margin-top:12px">While the logger is at a site, the next day it shows what really happened. Forecast and measurement go on a public scoreboard that workers, employers and the city's heat officer can read. A one-tap reply records whether the plan was used. The pilot will also record whether rest costs workers pay.</div>
+    </div>
+    <svg width="340" height="196" viewBox="0 0 340 196" style="flex:none">
+      <rect x="1.5" y="1.5" width="337" height="193" rx="12" fill="#fff" stroke="#d6d8dc" stroke-width="2"/>
+      <text x="18" y="32" font-size="18" font-weight="700" fill="#0b0b0b">Scoreboard</text>
+      <text x="322" y="32" font-size="17" font-style="italic" fill="#52514e" text-anchor="end">sketch, not data</text>
+      <g font-size="18" fill="#52514e">
+        <text x="18" y="70">Site 1</text><text x="18" y="106">Site 2</text><text x="18" y="142">Site 3</text>
+      </g>
+      <g stroke="#e3e5e8" stroke-width="2"><path d="M92 64h228M92 100h228M92 136h228"/></g>
+      <g fill="#fff" stroke="#0b0b0b" stroke-width="3"><circle cx="212" cy="64" r="7"/><circle cx="158" cy="100" r="7"/><circle cx="262" cy="136" r="7"/></g>
+      <g fill="#d9480f" stroke="#fff" stroke-width="2"><circle cx="232" cy="64" r="8"/><circle cx="196" cy="100" r="8"/><circle cx="246" cy="136" r="8"/></g>
+      <circle cx="26" cy="172" r="6" fill="#fff" stroke="#0b0b0b" stroke-width="3"/>
+      <text x="40" y="178" font-size="18" fill="#52514e">site forecast</text>
+      <circle cx="178" cy="172" r="7" fill="#d9480f"/>
+      <text x="192" y="178" font-size="18" fill="#52514e">measured</text>
+    </svg>
+  </div>
+</div>
+
+<div class="abs note" style="left:60px;top:1016px"><b>Planned system, not built yet.</b> To be built and tested for Phase 2. Curves, bars and dots are <b>sketches, not data</b>.</div>
+
+<!-- ============ ARROWS ============ -->
+<svg class="abs" style="left:0;top:0;pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#52514e"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#1f6fd0"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#52514e" stroke-width="3.5">
+    <path d="M608 477H680" marker-end="url(#ah)"/>
+    <path d="M1238 477H1310" marker-end="url(#ah)"/>
+    <path d="M330 700V744" marker-end="url(#ah)" stroke-dasharray="9 6"/>
+    <path d="M1590 700V744" marker-end="url(#ah)"/>
+    <path d="M960 744V700" marker-end="url(#ah)"/>
+  </g>
+  <!-- the public forecast feeds step 2 (to learn the gap) and step 3 (to forecast the site) -->
+  <g fill="none" stroke="#1f6fd0" stroke-width="3.5">
+    <path d="M960 176V254" marker-end="url(#ahb)"/>
+    <path d="M960 222H1590V254" marker-end="url(#ahb)"/>
+  </g>
+  <circle cx="960" cy="222" r="5.5" fill="#1f6fd0"/>
+</svg>
+<div class="abs alabel" style="left:350px;top:708px">after a few weeks</div>
+<div class="abs alabel" style="left:1610px;top:708px">the next day</div>
+<div class="abs alabel" style="left:980px;top:708px">the model keeps learning</div>
+
+<script>
+// --- tin roof (corrugated line) ---
+(function(){
+  let d = "M18 36";
+  for (let i = 0; i < 37; i++) d += (i % 2 ? " l12 8" : " l12 -8");
+  document.getElementById("roof").setAttribute("d", d);
+})();
+
+// --- panel 2: area forecast vs measured at the site (sketch, not data) ---
+(function(){
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("gapchart");
+  const X0 = 20, X1 = 464, YB = 132, H = 112;
+  const g = (t, c, w) => Math.exp(-Math.pow((t - c) / w, 2));
+  const area = t => 0.22 + 0.26 * g(t, 0.55, 0.28);
+  const site = t => area(t) + 0.10 + 0.30 * g(t, 0.40, 0.10) + 0.26 * g(t, 0.80, 0.085);
+  const px = t => X0 + t * (X1 - X0), py = v => YB - v * H;
+  const N = 120, a = [], s = [];
+  for (let i = 0; i <= N; i++){ const t = i / N; a.push([px(t), py(area(t))]); s.push([px(t), py(site(t))]); }
+  const line = p => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
+  const el = (n, at, txt) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+  el("path", {d: line(s) + " " + a.slice().reverse().map(q => "L" + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ") + "Z", fill: "#d9480f", "fill-opacity": "0.13"});
+  el("line", {x1: X0, y1: YB + 4, x2: X1, y2: YB + 4, stroke: "#c9ccd1", "stroke-width": 2});
+  el("path", {d: line(a), fill: "none", stroke: "#1f6fd0", "stroke-width": 3, "stroke-dasharray": "9 6", "stroke-linecap": "round"});
+  el("path", {d: line(s), fill: "none", stroke: "#d9480f", "stroke-width": 3.5, "stroke-linejoin": "round"});
+  // gap marker at the lunch peak
+  const tg = 0.40, gx = px(tg), y1 = py(site(tg)) + 7, y2 = py(area(tg)) - 7;
+  el("path", {d: `M${gx} ${y1}V${y2}M${gx-5} ${y1+7}L${gx} ${y1}L${gx+5} ${y1+7}M${gx-5} ${y2-7}L${gx} ${y2}L${gx+5} ${y2-7}`, fill: "none", stroke: "#0b0b0b", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round"});
+  el("text", {x: gx + 12, y: (y1 + y2) / 2 + 6, "font-size": 18, "font-weight": 700, fill: "#0b0b0b"}, "gap");
+  // direct labels (ink, with a colour key in front)
+  el("line", {x1: 20, y1: 16, x2: 46, y2: 16, stroke: "#d9480f", "stroke-width": 3.5});
+  el("text", {x: 54, y: 22, "font-size": 18, fill: "#52514e"}, "measured at the site");
+  el("line", {x1: 244, y1: 16, x2: 270, y2: 16, stroke: "#1f6fd0", "stroke-width": 3, "stroke-dasharray": "9 6"});
+  el("text", {x: 278, y: 22, "font-size": 18, fill: "#52514e"}, "area forecast");
+  el("text", {x: 464, y: 22, "font-size": 17, "font-style": "italic", fill: "#52514e", "text-anchor": "end"}, "sketch");
+  [["morning", X0, "start"], ["afternoon", (X0 + X1) / 2, "middle"], ["night", X1, "end"]].forEach(l =>
+    el("text", {x: l[1], y: 156, "font-size": 18, fill: "#6b6964", "text-anchor": l[2]}, l[0]));
+})();
+
+// --- panel 3: tomorrow hour by hour (sketch, not data) ---
+(function(){
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("bars");
+  const el = (n, at, txt) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+  const COL = {1: "#0ca30c", 2: "#fab219", 3: "#d03b3b"};
+  // level and relative height for each hour, 6 AM to 9 PM.
+  // Same example day as the alert mockup: one "high heat" spell at the lunch rush, 11 AM to 2 PM.
+  const hrs = [[1,.23],[1,.31],[1,.42],[2,.58],[2,.75],[3,.91],[3,.95],[3,.92],[2,.81],[2,.73],[2,.69],[2,.67],[2,.75],[2,.84],[2,.85],[2,.75]];
+  const X0 = 16, W = 19, GAP = 4, YB = 104, HMAX = 88;
+  hrs.forEach((h, i) => {
+    const x = X0 + i * (W + GAP), hh = h[1] * HMAX, y = YB - hh;
+    el("path", {d: `M${x} ${YB}V${y + 4}q0-4 4-4h${W - 8}q4 0 4 4V${YB}Z`, fill: COL[h[0]]});
+    // the top level also carries its shape, so it never depends on colour alone
+    if (h[0] === 3) el("rect", {x: x + W / 2 - 4, y: y + 8, width: 8, height: 8, rx: 1.5, fill: "#fff"});
+  });
+  el("line", {x1: X0 - 4, y1: YB + 1, x2: X0 + 16 * (W + GAP), y2: YB + 1, stroke: "#c9ccd1", "stroke-width": 2});
+  el("text", {x: X0 - 2, y: 22, "font-size": 17, "font-style": "italic", fill: "#52514e"}, "example day");
+  [["6 AM", 0], ["noon", 6], ["6 PM", 12]].forEach(l =>
+    el("text", {x: X0 + l[1] * (W + GAP) + W / 2, y: 125, "font-size": 18, fill: "#6b6964", "text-anchor": "middle"}, l[0]));
+  // legend: shape + label, never colour alone
+  el("circle", {cx: 24, cy: 146, r: 7, fill: COL[1]});
+  el("text", {x: 38, y: 152, "font-size": 18, fill: "#52514e"}, "normal");
+  el("path", {d: "M126 153l8-14 8 14z", fill: COL[2]});
+  el("text", {x: 150, y: 152, "font-size": 18, fill: "#52514e"}, "caution");
+  el("rect", {x: 240, y: 139, width: 14, height: 14, rx: 2, fill: COL[3]});
+  el("text", {x: 262, y: 152, "font-size": 18, fill: "#52514e"}, "high heat");
+  // phone
+  el("rect", {x: 404, y: 10, width: 66, height: 116, rx: 11, fill: "#fff", stroke: "#0b0b0b", "stroke-width": 2.5});
+  el("rect", {x: 414, y: 26, width: 46, height: 30, rx: 5, fill: COL[3]});
+  el("rect", {x: 425, y: 35, width: 12, height: 12, rx: 2, fill: "#fff"});
+  el("path", {d: "M414 68h46M414 80h46M414 92h30", stroke: "#6b6964", "stroke-width": 3, "stroke-linecap": "round", fill: "none"});
+  el("circle", {cx: 437, cy: 112, r: 4, fill: "none", stroke: "#6b6964", "stroke-width": 2});
+})();
+</script>
+</body>
+</html>

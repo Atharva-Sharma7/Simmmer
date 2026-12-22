@@ -1,0 +1,284 @@
+﻿WRITING SHEET - the team's own words for the Phase 1 proposal
+Answer each item in plain words, any language, rough is fine. Keep the item code so the words go
+to the right box. Facts and numbers are already on the pages: use them, do not invent new ones.
+Only write what is true for your team (interviews you did, sites you visited, partners who agreed).
+
+[project_title]  page 1   [already filled]
+    Project title. "SiteHeat" is only a working name: keep it or choose your own.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - SiteHeat (working name: keep it or choose your own)
+    >
+
+[tagline]  page 1   [already filled]
+    One line under the title: what it does, and for whom.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - [what it does] for [whom], e.g. [site-level heat plan] for [kitchen / bakery / workshop] workers in [your city]
+    >
+
+[team_block]  page 1   [already filled]
+    Team name, university, and members (name, year, discipline).
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - [Team name] · [University]
+      - [Member: name, year, discipline] · [Member] · [Member] · [Member]
+    >
+
+[exec_summary]  page 2   [already filled]
+    Five or six sentences: the problem in one sentence and whom it hurts; what you will build; what the proof of concept on pages 13–14 shows; what you will have tested by February; why it matters beyond your city. Use the numbers on the right.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Problem: [who] in [your city] work in heat above safe limits; in 18 measured Indian workplaces 82% of workers were above the limit in the hot season and 42% in the cooler season (right)
+      - Gap: heat warnings and worker forecasts stop at the district; none of the Indian tools we reviewed measures heat at the workplace (p.5)
+      - Solution: low-cost logger at the site + corrected public forecast → site forecast 1–5 days ahead → work-rest plan to whoever sets the shift (p.6)
+      - Proof so far: [one line from the proof of concept, p.13–14] + [what your interviews showed]
+      - By February: [n] sites, [n] workers, every forecast checked against the logger (p.10)
+      - Beyond your city: [why it can spread]
+    >
+
+[problem]  page 3   [already filled]
+    Four or five sentences. Who, where, what happens to them, and why it keeps happening. Ask yourselves: who measures the heat at your site today? Who sets the hours? What happens to pay when work stops? Name your city and site type.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Who and where: [site type] workers in [your city]; [what you saw at the site]
+      - What heat does: above-limit WBGT is common, even outside heatwaves (right; and p.5: 9 in 10 exposures happen outside a heatwave)
+      - Root causes: no measurement at the workplace · warnings set for districts and outdoor sun · schedules set by employers · rest can cost pay
+      - What your interviews showed: [1–2 findings]
+    >
+
+[persona]  page 4   [already filled]
+    A real person you interviewed (change the name): age, job, site, hours, how they are paid, and the exact pain point in their own words. Who decides their schedule?
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Name (changed): [ ] · age [ ] · job [ ] · site [ ]
+      - Hours and pay: [shift times] · [daily wage / piece rate / salary]
+      - Who sets the schedule: [ ]
+      - Pain point in their words: “[quote]”
+    >
+
+[journey_1]  page 4   [already filled]
+    Before the shift: what happens and where the heat builds; one decision that could change, and who makes it
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - What happens: [ ]
+      - Heat: [where it builds]
+      - Could change: [decision] · by [who]
+    >
+
+[journey_2]  page 4   [already filled]
+    Morning: what happens and where the heat builds; one decision that could change, and who makes it
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - What happens: [ ]
+      - Heat: [where it builds]
+      - Could change: [decision] · by [who]
+    >
+
+[journey_3]  page 4   [already filled]
+    Hottest hours: what happens and where the heat builds; one decision that could change, and who makes it
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - What happens: [ ]
+      - Heat: [where it builds]
+      - Could change: [decision] · by [who]
+    >
+
+[journey_4]  page 4   [already filled]
+    Afternoon: what happens and where the heat builds; one decision that could change, and who makes it
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - What happens: [ ]
+      - Heat: [where it builds]
+      - Could change: [decision] · by [who]
+    >
+
+[journey_5]  page 4   [already filled]
+    Evening / end: what happens and where the heat builds; one decision that could change, and who makes it
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - What happens: [ ]
+      - Heat: [where it builds]
+      - Could change: [decision] · by [who]
+    >
+
+[market]  page 4   [already filled]
+    Your own estimate for your area: how many kitchens, eateries, workshops or sites, and roughly how many workers. Say how you counted.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Sites in [your area]: [number] [kitchens / eateries / workshops] · counted by [how]
+      - Workers per site: about [n] → about [total]
+      - Wider segment: see left (CEEW, ILO)
+    >
+
+[interviews]  page 5   [already filled]
+    How many people you spoke to (workers, supervisors, owners), where and when; two or three insights in their words. Only what you actually did.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Spoke to: [n] workers · [n] supervisors · [n] owners · where: [ ] · when: [dates]
+      - Insight 1: “[quote]”
+      - Insight 2: [ ]
+      - What surprised us: [ ]
+    >
+
+[overview]  page 6   [already filled]
+    Three or four sentences: what the solution is, how it works step by step, and how it makes the people you interviewed more resilient to heat. Point to the numbered steps in the diagram.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - What it is: a low-cost logger at the workplace + the free public forecast, corrected for that site (steps 1–3)
+      - How it works: measure → learn the site's gap → forecast 1–5 days → plan to whoever sets the shift; colour board and voice note for workers
+      - Resilience gain: [a decision your users can make that they cannot make today]
+      - Kept honest: checked every day, then the logger moves on (steps 4–5)
+    >
+
+[innovation]  page 7   [already filled]
+    How your idea differs from the tools on page 5, in your words, without claiming to be first. Which disciplines it draws on (for example instrumentation, forecasting and machine learning, occupational health, labour economics, communication design, labour law) and how.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Not district or ward level like IMD, SHRAM, CEEW: measures at the workplace itself (p.5)
+      - Covers indoor and winter-hot sites: kitchens, bakeries, laundries, workshops
+      - A logger for weeks, not forever: our first test is on p.14
+      - Every forecast checked against the site logger, on a public scoreboard
+      - The plan goes to whoever sets the shift, with voice and pictures for workers
+      - Draws on: instrumentation · forecasting and machine learning · occupational health · labour economics · communication design · labour law → [how, in your words]
+    >
+
+[resources]  page 10   [already filled]
+    Who on the team does what; which sites or employers have agreed; what you will borrow (for example a reference WBGT meter); which experts or departments you will ask.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Team roles: [name – logger build] · [name – forecast model] · [name – interviews and partners]
+      - Sites agreed so far: [ ]
+      - To borrow: reference WBGT meter from [lab / department]
+      - Advisers to ask: [occupational health / meteorology / labour]
+    >
+
+[steps]  page 10   [already filled]
+    Confirm or change the suggested plan above, and add how a supervisor first gets the plan (setup, language, phone or board).
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Timeline above: [confirm or change]
+      - First contact: [visit owner / supervisor], agree data use with workers, place the logger
+      - Setup: language [ ] · phone or board · who receives the plan
+      - First week: [trial run], then daily plans
+    >
+
+[risk_1]  page 11   [already filled]
+    Winter test window (Dec–Feb): your plan for this risk
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Option: most loggers at sites that are hot now (kitchens, bakeries, laundries, forges)
+      - Option: replay the 2024–26 hot seasons at stations (p.13–14)
+      - [your choice]
+    >
+
+[risk_2]  page 11   [already filled]
+    Cheap sensors read low (the unsafe direction): your plan for this risk
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Option: 50 mm metal globe, not a table-tennis ball
+      - Option: one week side by side with a reference meter; publish the error
+      - [your choice]
+    >
+
+[risk_3]  page 11   [already filled]
+    Supervisors may not act on the plan: your plan for this risk
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Option: test the message with supervisors first
+      - Option: one-tap reply plus site visits to see if the plan is used
+      - [your choice]
+    >
+
+[risk_4]  page 11   [already filled]
+    Rest can become unpaid time: your plan for this risk
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Option: record pay on high-heat days
+      - Option: move heavy tasks to cooler hours rather than cut hours
+      - [your choice]
+    >
+
+[risk_5]  page 11   [already filled]
+    Site data used against workers: your plan for this risk
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Option: workers agree data use before placement; site level only, no names
+      - Option: workers see the same data
+      - [your choice]
+    >
+
+[risk_6]  page 11   [already filled]
+    Limits made for other populations: your plan for this risk
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Option: show thresholds as screening values, with their source
+      - Option: ask an occupational-health adviser
+      - [your choice]
+    >
+
+[tested_stakeholders]  page 12   [already filled]
+    Whom you showed the idea or the mockups to (workers, supervisors, an owner, an official), what they said, and what you changed because of it. Only what you actually did.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Shown to: [who] · [how many] · [when]
+      - What they said: “[quote]”
+      - What we changed because of it: [ ]
+    >
+
+[other_costs]  page 12   [already filled]
+    Other costs: travel to sites, reference-meter loan, phone messages, printing boards. Who pays?
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Travel to sites ₹[ ] · reference-meter loan ₹[ ] · messages ₹[ ] · printing boards ₹[ ] · who pays: [ ]
+    >
+
+[impact_change]  page 15   [already filled]
+    Who benefits (workers, supervisors, owners, the city) and the specific change your solution creates.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Workers at [site type]: [what changes on a hot day]
+      - Supervisors and owners: [the decision they can now make]
+      - City heat officer: [site data they gain]
+    >
+
+[success]  page 15   [already filled]
+    One or two measurable statements for February 2027 and for the next hot season.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - By Feb 2027: [n] sites with daily site forecasts checked against loggers; plan used on [x]% of high-heat days
+      - Next hot season: [ ]
+    >
+
+[target_1]  page 15   [already filled]
+    Sites and workers getting site-specific heat information (none today, as far as we found): your target
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      [n] sites, [n] workers (timeline: about 15 sites)
+    >
+
+[target_2]  page 15   [already filled]
+    Forecast error at our sites against the public forecast: your target
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      [error at your sites vs the public forecast]
+    >
+
+[target_3]  page 15   [already filled]
+    Share of high-heat days on which the shift plan changed: your target
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      [x]% of high-heat days
+    >
+
+[target_4]  page 15   [already filled]
+    Rest breaks and water seen on high-heat days: your target
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      [ ]
+    >
+
+[target_5]  page 15   [already filled]
+    Workers' reported symptoms and pay on high-heat days: your target
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      [ ]
+    >
+
+[harm_more]  page 15   [already filled]
+    What you will do about each of these, and any other benefit or harm you heard in interviews (for example fewer sick days, or work moved to cooler hours).
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Lost pay: [what you will do]
+      - False safety: [what you will do]
+      - Data misuse: [what you will do]
+      - Heard in interviews: [ ]
+    >
+
+[scaling]  page 16   [already filled]
+    1. Pathways: other cities, climates, site types (kitchens, bakeries, laundries, workshops, construction) and groups.
+2. Cost with scale: what happens to cost per site when one logger serves several sites in turn (use the page 12 parts cost and the page 14 result).
+3. Funding, now and later.
+4. Policy and regulation.
+5. Long-term social and ecological benefits.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - Pathways: more site types (kitchens → bakeries, laundries, workshops, construction) and more cities in high-risk districts (right: 417 of 734)
+      - Cost with scale: one logger serves several sites in turn → cost per site = [logger cost, p.12] ÷ [sites per season, p.14]
+      - Funding now → later: [university / grant] → [employers meeting the 2026 rules?] → [disaster mitigation funds?] (possibilities to test, right)
+      - Policy: the 2026 rules require work-rest cycles but set no number (right) → [your angle]
+      - Long-term benefits: [in your words]
+    >
+
+[ai_use]  page 19   [already filled]
+    Check and complete: we used Claude (Anthropic) to compare themes and ideas, research and fact-check sources, build and run the proof-of-concept code (significant AI assistance, reviewed by us), draw the diagrams, mockups and charts, check part prices, and edit and translate our own text. The problem, idea, plan and impact text is ours.
+    Outline (rewrite in your own words, fill the [ ] from your own work):
+      - We used Claude (Anthropic) to compare themes and ideas; research and fact-check sources; build and run the proof-of-concept code on public data (significant AI assistance, reviewed by us); draw the diagrams, mockups and charts; check part prices; lay out this deck; and draft bullet outlines for each section, which we rewrote in our own words.
+      - The problem, idea, plan, impact and scaling text is our own. [Confirm both lines are true before submitting.]
+    >

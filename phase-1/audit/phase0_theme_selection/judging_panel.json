@@ -1,0 +1,607 @@
+{
+  "summary": "Four lens-diverse judges score the best verified project per track against the official criteria; Energy verification is re-run",
+  "agentCount": 5,
+  "logs": [
+    "4/4 judges returned; energy verification returned"
+  ],
+  "result": {
+    "judges": [
+      {
+        "key": "regional-juror",
+        "lens": "South Asia regional-final juror (mixed faculty / industry / climate panel, Mumbai), applying the five official criteria with execution and real-world impact weighted up, and estimating the Phase 1 paper screen separately. H1 is judged WITH the H1+ logger upgrade; without it I would score its innovation 4, provable accuracy 5 and finals odds low. No web lookups were made; statements about winter indoor heat levels and late-February Mumbai heat spikes are from general knowledge and should be checked.",
+        "scores": [
+          {
+            "candidate": "E1",
+            "problemDefinition": 6,
+            "innovation": 4,
+            "feasibilityExecution": 5,
+            "impactScalability": 5,
+            "storytelling": 5,
+            "provableAccuracy": 4,
+            "phase1Odds": "low",
+            "finalsOdds": "low",
+            "strongestPoint": "A real, concrete user (clinic, shop, coaching centre) and a concrete decision (how much backup to buy), with minute-level Indian voltage data that is open.",
+            "biggestRisk": "Ground truth stops in 2019 and the programme is dead, so any accuracy claim is about a grid that no longer exists. It is a software entry in a category whose deck never mentions data or AI and whose podium was all hardware; a Mumbai juror will also ask whether outages are still the binding problem."
+          },
+          {
+            "candidate": "W1",
+            "problemDefinition": 7,
+            "innovation": 6,
+            "feasibilityExecution": 6,
+            "impactScalability": 6,
+            "storytelling": 7,
+            "provableAccuracy": 6,
+            "phase1Odds": "medium",
+            "finalsOdds": "medium",
+            "strongestPoint": "Official observed labels, a clean 'weeks of supply left' message every Indian city juror understands (Chennai 2019, Bengaluru 2024, Mumbai's annual lake-stock watch), and forecasts that can be scored live every week through the drawdown season with no incumbent found.",
+            "biggestRisk": "Dry-season drawdown is smooth, so a persistence-plus-climatology baseline may leave the ML almost nothing to add; the hard, valuable part (monsoon refill timing) cannot be tested live before February. Users are officials who are slow to reach, the live bulletin feed is unconfirmed, and 'weeks of supply' needs release and demand data the team does not have."
+          },
+          {
+            "candidate": "F1",
+            "problemDefinition": 6,
+            "innovation": 4,
+            "feasibilityExecution": 7,
+            "impactScalability": 6,
+            "storytelling": 6,
+            "provableAccuracy": 6,
+            "phase1Odds": "medium",
+            "finalsOdds": "low",
+            "strongestPoint": "The best label in any track with new truth every day, so a public forecast-versus-actual scoreboard and real sessions with onion and tomato growers near Nashik are possible inside the window.",
+            "biggestRisk": "A juror reading the Food deck can rule it out of scope as market information rather than adaptation. The space is crowded (university forecasts, a government mechanism, many LSTM papers), skill over a last-price baseline is unproven, the price history download is unverified, and 'hold' is weak advice for tomato and late-kharif onion that cannot be stored."
+          },
+          {
+            "candidate": "H1",
+            "problemDefinition": 8,
+            "innovation": 6,
+            "feasibilityExecution": 6,
+            "impactScalability": 7,
+            "storytelling": 8,
+            "provableAccuracy": 5.5,
+            "phase1Odds": "high",
+            "finalsOdds": "medium",
+            "strongestPoint": "With the loggers it answers the Heat deck's own first example problem (occupational heat goes unmeasured; data is only at district level) with a physical device plus a model plus self-made site-level ground truth, the same sensors-plus-AI-plus-own-validation shape as last season's Adaptation winner. The calendar helps: first hot days arrive around the March regional final and peak heat by the May finale.",
+            "biggestRisk": "The test window is winter, so outdoor readings contain no dangerous heat and the model's behaviour at 42-45 C is extrapolated. Health or productivity outcomes cannot be validated, a 700-district labour heat dashboard already exists, and many teams will pick the same deck example; a generic version of this idea reached the global final last season and did not place."
+          }
+        ],
+        "ranking": [
+          "H1",
+          "W1",
+          "F1",
+          "E1"
+        ],
+        "pick": "H1 with the H1+ logger upgrade, narrowed to site-level heat stress at worksites that are hot even in winter",
+        "pickRationale": "On the official criteria H1+ is the only candidate that scores above average on problem definition, impact and storytelling at once, and the loggers lift it from a copy of an existing district dashboard to something a juror has not seen: measured heat at the place the worker stands. The problem statement is pre-validated by the organisers' own deck, which helps most in Phase 1 where understanding and innovation dominate. At the regional final a physical device on the table, worker testimony in the local language and a site-level error number against the team's own measurements will read as execution, which is where the emphasis moves. Its weak point is honest accuracy in a winter window (I score it 5.5, below W1 and F1), so the pick only holds if the team chooses sites with real heat load in December-February and never claims health outcomes. W1 is a sound second: cleaner labels but a thinner ML contribution and harder users. F1 has the best data but carries a real out-of-scope risk and low originality. E1 is in the wrong category for a software team.",
+        "sharpen": [
+          "Turn winter from a gap into a design choice: place most loggers where heat load exists now, such as commercial kitchens, bakeries, laundries, small foundries, brick kilns and tin-roof workshops or rooms, plus three or four outdoor construction or delivery sites in one named city. State plainly that outdoor extremes are validated by replay of past hot seasons, not live.",
+          "Start building loggers in the first week of December and aim for about 15 sites over 6 weeks (600+ site-days) by 22 February. Run two loggers beside a borrowed reference instrument for a week and publish the sensor error, so the ground truth itself is defensible.",
+          "Fix one headline number and report it against baselines: site-level heat-stress error for (a) the raw free forecast, (b) the station-corrected forecast, (c) the team's site model, tested on sites and weeks the model never saw. Add hit rate and false-alarm rate at the work/rest thresholds from a replay of the 2024-2026 hot seasons at stations. Show the baseline even where the margin is small.",
+          "Put the incumbents on one slide and position the product as the last-mile layer they lack: they give a district index, this gives a measured, site-specific number. Use the existing district forecast as the baseline to beat rather than ignoring it.",
+          "Do real user testing and report what changed: 20-30 workers, a few supervisors or contractors and one municipal or ward heat contact. Test alert wording in Marathi or Hindi, the channel (voice or messaging), and whether rest advice is usable when pay is per piece. Aim the advice at the employer as well, to answer the deck's equity and maladaptation warnings, and secure one letter of intent from a contractor, a workers' collective or a civic body.",
+          "Tell the calendar story explicitly: build and calibrate in winter, first hot days by the March regional final in Mumbai, full heat-season data by the May finale. Keep the loggers running after 22 February so each phase shows new evidence.",
+          "For the Phase 1 deck due 24 November: write the problem statement in the deck's own terms (human-centred, place-specific, bounded, measurable), show the logger and the alert in the mockup, give a cost per site, and avoid the phrase 'AI platform', which is what last season's non-placing heat finalist was.",
+          "Show the scaling path: a kit cost in the low thousands of rupees, a model that uses site descriptors (roof type, ventilation, heat source) so it can estimate unsensed sites, and the site dataset released openly as a public good."
+        ],
+        "runnerUpCase": "W1 is the strongest alternative because its labels are official observations rather than home-built sensors, its test season is the real season (drawdown runs December to June, so every weekly forecast is scored live), no forecasting incumbent was found, and 'weeks of water left' is a story a Mumbai panel already follows each summer. It would score higher than H1+ on provable accuracy and could match it on feasibility. I would switch my pick to W1 if three things were shown within the first two weeks of December: (1) the weekly bulletin archive from 2017 is parsed and the live feed is confirmed to still publish; (2) in a hindcast the model beats persistence plus climatological drawdown by a clear margin, roughly 15-20% lower error at 4-8 weeks, on reservoirs it was not tuned on; (3) a named municipal engineer or a federation of tanker-dependent housing societies agrees to use the forecast. I would also switch if the H1+ logger build slips past early January or the team cannot find sites with meaningful heat load in winter, because H1 without its own ground truth is a weaker copy of an existing dashboard.",
+        "wildcard": "none. The best improvement I can see is not a fifth idea but the narrowing of H1+ to indoor and process-heat worksites described in the first sharpen item (unverified: the assumption that such sites reach hazardous heat-stress levels in December-February should be checked with a first week of readings)."
+      },
+      {
+        "key": "ml-data-lead",
+        "lens": "Senior ML engineer (forecasting and remote sensing). For each candidate I asked whether the pipeline can work in 11 weeks, what the honest baseline is, what accuracy claim survives a hostile technical question, and how likely the model is to fail against the naive baseline. H1 is scored WITH the H1+ logger upgrade; without it, innovation drops to about 3.5 and provableAccuracy to about 5. Note that Phase 1 is due 24 Nov 2026, the day after this assessment.",
+        "scores": [
+          {
+            "candidate": "E1",
+            "problemDefinition": 5,
+            "innovation": 3,
+            "feasibilityExecution": 5,
+            "impactScalability": 4,
+            "storytelling": 5,
+            "provableAccuracy": 4,
+            "phase1Odds": "low",
+            "finalsOdds": "low",
+            "strongestPoint": "Minute-wise voltage is a real, dense, physically measured label, and the Dataverse download is the most certain pipeline of the four.",
+            "biggestRisk": "The forecast is not load-bearing. Backup sizing needs the outage-duration distribution, which is climatology, so a juror can ask why ML is needed at all. The labels end in 2019 and the grid has changed since. Winter loggers will record few outages. I put the chance of failing to beat an hour-of-week climatology plus persistence baseline at about 40%. It is also a software-only entry in a category the organisers' deck and last year's podium treat as hardware."
+          },
+          {
+            "candidate": "W1",
+            "problemDefinition": 6,
+            "innovation": 5,
+            "feasibilityExecution": 5,
+            "impactScalability": 6,
+            "storytelling": 6,
+            "provableAccuracy": 5.5,
+            "phase1Odds": "medium",
+            "finalsOdds": "low",
+            "strongestPoint": "Official observed labels for up to 161 reservoirs, low leakage risk, a clean walk-forward test, and a weekly live score during the drawdown season with no forecasting incumbent found.",
+            "biggestRisk": "The test window is the easy regime. Dry-season drawdown is smooth, so persistence plus climatological drawdown is very strong; I put the chance of no meaningful margin over it in Dec-Feb at about 55%. The valuable forecast (monsoon refill) cannot be tested live. My search showed the newest bulletin PDFs dated May 2025 and the open-data daily reservoir resource reporting no API, so the live feed is still unconfirmed. PDF parsing across eight years of format changes costs 1-2 weeks. Only about 10 autocorrelated live points per reservoir. Users are officials who will not be reached in 11 weeks."
+          },
+          {
+            "candidate": "F1",
+            "problemDefinition": 7,
+            "innovation": 4,
+            "feasibilityExecution": 7,
+            "impactScalability": 7,
+            "storytelling": 8,
+            "provableAccuracy": 6.5,
+            "phase1Odds": "medium",
+            "finalsOdds": "medium",
+            "strongestPoint": "Best label of any track, and the only candidate where the test window is in season: new truth arrives every day, real growers are making real sell decisions, and a public forecast-versus-actual scoreboard is exactly the 'evidence of testing, iteration and learning' the jury asks for.",
+            "biggestRisk": "Last price is a brutal baseline. Most published LSTM-on-Agmarknet results are persistence in disguise (random splits, one-step-ahead R-squared). I put the chance of failing to beat last price at about 65% for 1-week point forecasts and about 40% for a 2-4 week crash/spike event warning. The climate-shock features will probably add little over arrivals and lagged price in an ablation, which undercuts the adaptation framing the Food scope rule requires. Bulk history is still unverified: my lookups found leads (a university Agmarknet raw-file portal, the open-data 'variety-wise daily prices' resource, a 2019-2025 mirror, a 2020-2025 Maharashtra onion dataset) but direct fetches returned 404 and 403. Effective live sample is about 10 independent weeks times 3 crops. 'Hold' is weak advice in Dec-Feb because kharif onion and tomato do not store."
+          },
+          {
+            "candidate": "H1",
+            "problemDefinition": 8,
+            "innovation": 6,
+            "feasibilityExecution": 7,
+            "impactScalability": 7,
+            "storytelling": 8,
+            "provableAccuracy": 7,
+            "phase1Odds": "high",
+            "finalsOdds": "high",
+            "strongestPoint": "Lowest model risk of the four. Statistical correction of a global forecast against stations is a technique that reliably works: about 10% chance of failing to beat the raw forecast, about 35% against the honest baseline of a running-mean bias correction. With H1+ the team owns site-level ground truth that no incumbent has, and the Heat deck names that gap as its first example problem (occupational exposure unmeasured, data only at city or district level). Hardware plus ML also matches the pattern that placed last season.",
+            "biggestRisk": "The dangerous regime is out of season. Hot-season skill can only be shown retrospectively on about three seasons, with few tail days above 40 C, and corrected forecasts tend to under-predict extremes. Station truth gives temperature and humidity, not globe temperature, so WBGT is only validated at the team's own loggers. A site model trained on winter readings is extrapolating when applied to May. Incumbents are heavy (a 700-district labour heat index with forecasts, the weather service's five-day warnings, published bias correction at 179 stations). Without H1+ this is a me-too platform like last season's South Asia heat finalist that reached the final and did not place."
+          }
+        ],
+        "ranking": [
+          "H1",
+          "F1",
+          "W1",
+          "E1"
+        ],
+        "pick": "H1 with the H1+ logger upgrade (site-level heat-stress forecast validated on the team's own worksite sensors)",
+        "pickRationale": "H1+ is the only candidate where I expect the model to beat its baseline with high probability, where the accuracy number has concrete, defensible baselines, and where the team owns ground truth nobody else has.\n\n- **Pipeline:** the archived-forecast API, ERA5-Land and NOAA station files are all open and scriptable, so the retrospective pipeline is a 2-week job. Building 10-20 loggers is within this team's skills in 2-3 weeks. The air-quality-station dashboard is the one fragile source and should not be a dependency.\n- **Honest baselines:** raw forecast, a 30-day running-mean bias correction, and persistence. The claim that survives a hostile question is a pair of numbers:\n  - Forecast layer: trained on 2024-25 and tested untouched on the 2026 hot season, the error of next-day peak heat index at Indian stations, reported separately for days above 40 C.\n  - Site layer: at the team's own sites, the error of predicted peak WBGT against the measured globe value, compared with the district figure everyone else publishes.\n- **Why a juror rewards it:** the Heat deck itself says occupational exposure is unmeasured and heat data stops at district level, and tells teams their campus is a heat laboratory. H1+ measures that gap and closes it, so this is a response to the organisers' stated problem, not a new-theme bonus.\n- **Against F1:** F1 has better labels and in-season users, but roughly a 40-65% chance its headline number is \"about the same as last price\", plus a scope-rule risk and an unverified data route. For a team that wants provable accuracy, a single-digit improvement over naive is a weak thing to stand on at a regional final.\n- **Against W1 and E1:** W1 is tested in its easiest regime with unreachable users. E1's ML is not needed by its own product and it sits in a hardware-won category.\n\nThe winter problem is real. It is mitigated by choosing sites that are hot now (kitchens, bakeries, laundries, forging shops, tin-roof workshops) and by the retrospective hot-season test.",
+        "sharpen": [
+          "For the Phase 1 deck due 24 Nov, lead with the measurement gap, not the app: the forecast is for the airport, the worker is in a kitchen or under a tin roof. State one bounded, place-specific problem (named worker group, named city, named decision: when to schedule rest and heavy tasks) and show a logger mockup or a first breadboard reading in the video.",
+          "Choose logger sites that are hot in December-February so live scoring is in a non-trivial regime: the campus mess kitchen, bakeries, laundries, small foundry or forging units, tin-roof workshops, plus 3-4 outdoor construction or vending sites for contrast. Do not rely on outdoor winter readings alone.",
+          "Fix the evaluation before building. Train on 2024-25 and test on March-June 2026 at NOAA Indian stations, with a station-held-out test as well and no random splits. Report error on daily peak heat index, plus hit rate and false-alarm ratio for threshold exceedance, against three baselines: raw forecast, 30-day running bias correction, persistence. Report the days above 40 C separately and say plainly if skill shrinks there.",
+          "Make the scalable ML claim a 'virtual sensor' test: calibrate a site with 3-4 weeks of logger data, then predict the next 3-4 weeks from the weather forecast alone with the logger withheld, and score it. That shows a logger is needed for weeks, not forever, which is the scale story.",
+          "Only claim WBGT where a globe temperature is measured (the team's own loggers). At stations, validate temperature, humidity and heat index. Co-locate all loggers for a week against a reference sensor and publish the sensor error, so the measured site-versus-district gap is credibly larger than instrument noise.",
+          "Make the measured gap the headline against incumbents: 'at our N sites the real peak WBGT was X C above the district index on Y% of days'. Position the product as the site layer on top of the existing district dashboards, not a competitor to them.",
+          "Claim exposure-forecast accuracy and observed behaviour change, never health outcomes. Run user testing with two real employers (for example a canteen contractor and a construction contractor) and one municipal heat-plan officer, using a replay of May 2026 heat days plus live alerts at the indoor sites, and record what supervisors actually changed.",
+          "Get one letter of intent (contractor, workers' union or city heat-action cell) before the regional final. Every placed team last season had validation plus a named adopter.",
+          "Treat the air-quality-station temperature and humidity data as a bonus with heavy quality control, not a core source. NOAA stations plus the team's own loggers are enough for both accuracy claims."
+        ],
+        "runnerUpCase": "F1 is the strongest honest alternative because it is the only candidate where everything is in season. Truth arrives daily, growers and producer organisations are making real sell decisions during the build, and an 11-week public scoreboard is better evidence of testing than any replay. The story (crops dumped on the road after a price crash, a spike after unseasonal rain) is vivid and India-specific. Software with real validation won the Adaptation category last year.\n\nThe framing I would use is an event warning, not a price forecast: \"a fall of more than 20% within three weeks at this mandi\", scored by hit rate, false alarms and Brier skill against a seasonal-naive and last-price baseline. The advice should be \"which mandi and which week\", not \"hold\", since kharif onion and tomato do not store.\n\nEvidence that would flip my pick to F1, all obtainable within 48 hours from an Indian connection:\n1. A working bulk pull of at least 5 years of daily modal price and arrivals for the three crops across at least 30 mandis. The leads I found (university raw-file portal, the open-data variety-wise resource, a 2019-2025 mirror) could not be opened from here.\n2. A quick walk-forward backtest showing at least 10% lower scaled error than last price at 2-3 weeks, or crash-event Brier skill above 0.1.\n3. An ablation where rain and heat-shock features add measurable skill, so the climate-resilience framing is backed by evidence and not just wording.\n4. One producer organisation or mandi trader group willing to test.\n\nIf items 1-3 hold, F1's provable accuracy exceeds H1+ and I would enter it. If the backtest shows parity with last price, F1 should be dropped.",
+        "wildcard": "none. The only idea I would add is already inside the pick: pointing H1+ at indoor and semi-indoor worksites that are hot year-round, so that live validation happens in a meaningful heat regime during winter. That is unverified as to site access and how hot those sites actually run in December-February."
+      },
+      {
+        "key": "adaptation-practitioner",
+        "lens": "Climate-adaptation practitioner and early-stage impact investor (Indian municipal bodies, farmer organisations, NGOs). I asked five things of each candidate: is there a named user with a decision they control, will they adopt, what partner letter is realistic by February and by May, does it reach the most vulnerable, and how does it scale against incumbents. H1 is scored WITH the H1+ logger upgrade; plain H1 would score about 3 on innovation and 4 on provable accuracy and rank third. I made four quick lookups (search summaries only, primary pages not opened): (a) CWC weekly reservoir bulletins appear as dated PDFs on rsms.cwc.gov.in through 2026 (e.g. 16 Apr 2026, 166 reservoirs; one report says 178 by Oct 2026), so W1's live feed looks real; (b) the CEDA Ashoka Agmarknet portal advertises free raw mandi-level downloads from 2000 for non-commercial use, but its citation reads 2000-2023 and its README returned 404 to me, so F1's history route is likely but its end date is unverified; (c) an IMD-Greenpeace pilot (June 2025) already sends simplified heat alerts to Delhi street vendors, and SEWA / Mahila Housing Trust run parametric heat-insurance pilots, so city-level worker alerts are taken and site-level measurement is the open gap.",
+        "scores": [
+          {
+            "candidate": "E1",
+            "problemDefinition": 5,
+            "innovation": 4,
+            "feasibilityExecution": 4,
+            "impactScalability": 4,
+            "storytelling": 5,
+            "provableAccuracy": 4,
+            "phase1Odds": "low",
+            "finalsOdds": "low",
+            "strongestPoint": "A small clinic or shop sizing a backup is a real buyer with a real purchase decision, and a plug-in voltage logger is a cheap physical artefact.",
+            "biggestRisk": "Ground truth stops in 2019 and the programme is dead; a software-only entry in a category the organisers' deck defines as generation, storage and grid hardware and whose winners were all hardware. Smart-meter rollout and DISCOM apps make the scaling story weak, and the honest claim is only a modest skill score over climatology."
+          },
+          {
+            "candidate": "W1",
+            "problemDefinition": 7,
+            "innovation": 6,
+            "feasibilityExecution": 6,
+            "impactScalability": 5,
+            "storytelling": 7,
+            "provableAccuracy": 7,
+            "phase1Odds": "medium",
+            "finalsOdds": "low",
+            "strongestPoint": "Official observed ground truth that keeps arriving weekly in the test window (feed looks live through 2026), no forecasting incumbent found, and a 'weeks of supply left' countdown that any juror understands. A housing-society federation letter is achievable by February.",
+            "biggestRisk": "The decision-maker problem. Municipal engineers already hold their own levels and rule curves, cuts are political, and a student forecast will not move them by February; without an official partner it is a dashboard. Dry-season drawdown is smooth, so the ML margin over persistence may be near zero, and the question users actually care about (will we reach the monsoon) is not testable in the window. Reach to the poorest (tanker-dependent settlements) is indirect."
+          },
+          {
+            "candidate": "F1",
+            "problemDefinition": 6,
+            "innovation": 4,
+            "feasibilityExecution": 7,
+            "impactScalability": 6,
+            "storytelling": 7,
+            "provableAccuracy": 7,
+            "phase1Odds": "medium",
+            "finalsOdds": "low",
+            "strongestPoint": "Best label in any track with new truth every day, so a public forecast-versus-actual scoreboard is possible; farmer producer organisations are the most reachable partner of any candidate, and the potato cold-store decision (February) and late-kharif onion sales fall inside the test window.",
+            "biggestRisk": "Mandi price prediction is the most familiar Indian agri-ML project a regional juror will see, and several incumbents exist. The Food deck's scope rule can read it as market information without adaptation. No evidence yet of skill over a last-price baseline, and onion prices are moved by export bans and stock limits no model sees. Equity gap: the poorest growers have no storage and owe the trader, so 'hold' is not a choice they have; a wrong 'hold' call does real harm."
+          },
+          {
+            "candidate": "H1",
+            "problemDefinition": 9,
+            "innovation": 7,
+            "feasibilityExecution": 6,
+            "impactScalability": 7,
+            "storytelling": 8,
+            "provableAccuracy": 6,
+            "phase1Odds": "high",
+            "finalsOdds": "medium",
+            "strongestPoint": "Scored as H1+. It answers the Heat deck's first example problem almost word for word (occupational heat is unmeasured; data stops at city or district level) and the 'your campus is a living heat laboratory' prompt, so a juror has a stated reason to reward it. Own loggers create ground truth nobody else has, add a physical artefact, and make the partner letter easy (campus estate office, a site contractor, a mess kitchen, one worker organisation). The Indian heat season (April-May) falls between the regional final and the 20-21 May global final, so a live deployment in real heat is possible exactly when the criteria shift to execution and impact.",
+            "biggestRisk": "Winter test window: outdoor readings in December-February carry no dangerous heat, so the site-level accuracy is proven on mild conditions and the summer claim rests on a station backtest. Heat-plus-AI will be the most crowded entry type this year, and last season's generic South Asian heat platform reached the final but did not place. Workers do not control their own work-rest, and rest costs piece-rate workers income, so alerts aimed at workers alone are the maladaptation the deck warns about. Without H1+ this is a re-skin of an existing district dashboard."
+          }
+        ],
+        "ranking": [
+          "H1",
+          "F1",
+          "W1",
+          "E1"
+        ],
+        "pick": "H1 with the H1+ upgrade, narrowed to site-level heat at workplaces that are hot in winter too (kitchens, bakeries, ironing and laundry units, foundries, brick kilns, tin-roof workshops) plus one outdoor construction site",
+        "pickRationale": "On my five questions H1+ is the only candidate that scores well on all of them.\n\n- **User and decision:** the person who sets shifts (site safety officer, contractor, kitchen or kiln manager, union steward) decides start times, rotation and breaks every day. That decision is theirs, unlike a municipal supply cut or a smallholder's sell-or-hold.\n- **Partner:** by February a letter from the campus estate office, one contractor, a mess kitchen and one worker organisation is realistic. By May a municipal heat cell or a heat-insurance NGO is plausible, because heat action plans reactivate in March.\n- **Most vulnerable:** informal and contract workers are the population the deck names. F1's 'hold' advice mostly helps growers with storage and credit; W1 reaches the poor only indirectly.\n- **Incumbents:** the district dashboard, the weather-service warnings and the Delhi alert pilot all stop at city or district level. Site-level measured heat is the gap, and it complements them.\n- **Scaling:** a logger sits at a site for two to three weeks, the model learns that site's offset from the public forecast, then the logger moves on. Cost per new site is a loan of a roughly Rs 1,000-1,500 device.\n- **Jury fit:** it matches the deck's first example problem and its seven-point problem-statement test, which matters most in Phase 1 and to any AI screening aid. Last season's A&R placers all had validated field data plus a partner letter; H1+ can show both.\n\nThe honest weakness is accuracy in winter. I accept it because indoor process heat exists year-round, three archived hot seasons allow a real station backtest, and April-May gives live proof before Hangzhou. Plain H1 without loggers I would not enter.",
+        "sharpen": [
+          "Phase 1 is due 24 Nov: write the problem statement against the deck's own seven words (human-centred, place-specific, evidence-informed, causal, bounded, equity-aware, measurable). Name one city, two or three site types and the shift-setter as the user, and state the measurement gap as the root cause. Do not pitch a 'heat platform'.",
+          "Choose sites that are hot in December-February so the test window is not dead: commercial or mess kitchens, bakeries, ironing units, a foundry or brick kiln, tin-roof workshops, plus one outdoor construction site for the summer story. Check in the first week that at least some sites read above the work-rest thresholds; if none do, the pick weakens.",
+          "Report two accuracy numbers and label each plainly. (1) A hot-season backtest of the forecast correction against station observations over the archived 2024-2026 summers, versus the raw forecast. (2) Site-level error of the 'virtual sensor' against the team's own loggers, held out by day and by site, versus the nearest-station value. Say openly that (2) was measured in mild months.",
+          "Validate the home-built loggers against one reference heat-stress instrument borrowed from a campus lab or occupational-health department before deploying, and publish the offset. Without this a juror can dismiss all the ground truth.",
+          "Aim the alert at whoever controls the schedule and attach a cheap action (earlier start, rotation, water and shade breaks). Record in user testing whether piece-rate workers lose income from rest, and show what was changed in response; that is the 'iteration and learning' evidence and the answer to the maladaptation question.",
+          "Secure letters early: campus estate office, one contractor, one kitchen operator and one worker organisation by mid-January. Ask them to commit to an April-May pilot so the global-final deck can show real-heat results.",
+          "Position against incumbents in one slide: district and city tools tell you the weather; this tells you the heat at this worksite. Offer the site data back to the city heat cell and to heat-insurance pilots, where site-level readings could reduce payout mismatch (an idea to test with them, not a claim).",
+          "Keep the scaling claim to what is shown: number of sites calibrated, days of logger data per site needed to reach a stated error, device cost. State the roaming-logger model as the route to other cities."
+        ],
+        "runnerUpCase": "F1 is the strongest alternative, and on pure 'ML with provable accuracy' it beats my pick. It has the only label that is official, daily and still arriving in the test window, so a public scoreboard can run for ten weeks with no hardware and no winter caveat. Farmer producer organisations answer students within days, and the February potato cold-store decision and late-kharif onion sales are live decisions the team could observe. Framed around unseasonal rain and heat shocks in producing districts, it fits the Food deck's 'early warning' and 'pricing' levers.\n\nI rank it second because the idea is very familiar to Indian jurors, the scope rule is a real disqualification risk, skill over a last-price baseline is unproven, and the growers who most need help cannot hold stock.\n\nWhat would flip my pick:\n- A two-week backtest on the downloadable history showing a clear, stable gain over last-price and seasonal baselines at 2-4 weeks (roughly 10-15% lower error, or crash warnings well above base rate with usable lead time) in held-out years.\n- An FPO stating in writing which sale or storage decision it would change, and confirmation that the price history is downloadable up to 2026.\n- On the other side: the team cannot find winter sites with meaningful heat readings, or cannot validate its loggers against a reference instrument by early January.\n\nW1 would move up only if a municipal water department or a large housing-society federation agreed to use the forecast, and the model beat persistence-plus-climatology by a visible margin.",
+        "wildcard": "none. I considered a storage-spoilage predictor for onion and potato (sensors plus ML, Food deck 'post-harvest loss'), but onion stores are empty and potato cold stores only fill from February, so it is untestable in the window. The winter-proof reframing of H1+ toward indoor process heat is a sharpening of the pick, not a separate idea."
+      },
+      {
+        "key": "contrarian-strategist",
+        "lens": "Competition strategist: what the other ~800 teams will submit, which category fits a software-plus-ML team, and what separates a finalist from a screened-out entry. Scores are as a regional-final juror would give them. H1 is scored WITH the H1+ logger upgrade; plain H1 would score about innovation 4, storytelling 6, finals odds low. Three web lookups were used; everything else is the supplied evidence plus general knowledge.",
+        "scores": [
+          {
+            "candidate": "H1",
+            "problemDefinition": 8,
+            "innovation": 6,
+            "feasibilityExecution": 6,
+            "impactScalability": 7,
+            "storytelling": 8,
+            "provableAccuracy": 6,
+            "phase1Odds": "high",
+            "finalsOdds": "high",
+            "strongestPoint": "Scored with H1+. It answers the Heat deck's first example problem (worker heat exposure is unmeasured; data stops at city or district level) with the same pattern last season's winners used: own sensors, an ML model and a validated number. The deck itself calls the campus a living heat laboratory.",
+            "biggestRisk": "The test window is winter, so site loggers see no dangerous outdoor heat unless they go into year-round hot workplaces. Without the loggers it collapses into the generic AI heat platform that reached the final last season and did not place, against a 700-district incumbent dashboard. Heat will also attract many Indian alert-app and cool-roof entries."
+          },
+          {
+            "candidate": "F1",
+            "problemDefinition": 7,
+            "innovation": 4,
+            "feasibilityExecution": 7,
+            "impactScalability": 7,
+            "storytelling": 8,
+            "provableAccuracy": 7,
+            "phase1Odds": "medium",
+            "finalsOdds": "medium",
+            "strongestPoint": "Best label in any track, with new truth every day in the test window, so a public forecast-versus-actual scoreboard and live testing with a farmer producer organisation are possible. A lookup found a likely bulk route: the CEDA Agri Market Data raw files, 2000-2023 (download steps not confirmed).",
+            "biggestRisk": "Mandi price prediction with LSTM on Agmarknet is one of the most common Indian student ML projects, and skill over a last-price baseline is unproven. The Food deck rules market-information tools out of scope. Sell-or-hold is weak in this window: tomato cannot be held and December-February onion is the poorly storable kharif crop, which an agriculture-literate juror will raise."
+          },
+          {
+            "candidate": "W1",
+            "problemDefinition": 6,
+            "innovation": 5,
+            "feasibilityExecution": 6,
+            "impactScalability": 5,
+            "storytelling": 5,
+            "provableAccuracy": 6,
+            "phase1Odds": "medium",
+            "finalsOdds": "low",
+            "strongestPoint": "Uncrowded: no forecasting incumbent was found, and official weekly observed truth allows live scoring during drawdown. Water entries from Indian colleges will mostly be purifiers and IoT quality sensors, so it would not look like the rest.",
+            "biggestRisk": "Dry-season drawdown is smooth, so persistence plus climatology may leave the ML almost no margin. Users are officials who cannot be reached for user testing in 11 weeks, the live bulletin feed is unconfirmed, and there is no human story."
+          },
+          {
+            "candidate": "E1",
+            "problemDefinition": 6,
+            "innovation": 4,
+            "feasibilityExecution": 5,
+            "impactScalability": 5,
+            "storytelling": 5,
+            "provableAccuracy": 4,
+            "phase1Odds": "low",
+            "finalsOdds": "low",
+            "strongestPoint": "A concrete user decision (how much backup a clinic or shop should buy) and a large minute-level voltage dataset. Plug-in loggers would add a physical element.",
+            "biggestRisk": "Entering Energy with software is a mistake, not an opening: the Energy deck never mentions data or AI, all three winners were hardware, and the only pure-software Energy finalist did not place. Ground truth ends in 2019 and supply has changed since, the honest claim is a modest skill score, and the numbers are not yet skeptic-checked."
+          }
+        ],
+        "ranking": [
+          "H1",
+          "F1",
+          "W1",
+          "E1"
+        ],
+        "pick": "H1 with the H1+ upgrade (Heat resilience): site-level heat-stress forecast for named worksites, calibrated on the team's own low-cost globe-temperature loggers plus station data, with local-language work/rest alerts.",
+        "pickRationale": "I pick H1+ on winning odds, not on label quality; F1 has the better label and the audit numbers favour it.\n\n- **Category fit:** Of last season's 6 software finalists, 5 were in Adaptation & Resilience, and the Energy deck never mentions software. The Heat deck welcomes software and its first example problem is the gap H1+ fills.\n- **Winner pattern:** Last season's winners each had their own ground truth or lab validation, a real number, and a named adopter (280+ traps, six years of field data, letters of intent). H1+ is the only candidate where the team creates ground truth nobody else has. F1 and W1 reuse public labels that every other team can also download.\n- **Crowding:** Heat will draw many alert apps, cool-roof schemes and wearables. Almost none will arrive with 10-20 working loggers at real sites and a held-out error number. Mandi-price prediction will look familiar to Indian jurors.\n- **New theme:** I give this only modest weight. A new focus area needs finalists, South Asia is its natural home, and a South Asia heat platform reached the final last season with less than this.\n- **Winter is partly solvable:** A study of 18 Indian workplaces found 42% of workers above recommended WBGT even in the cooler season, November to January (https://pmc.ncbi.nlm.nih.gov/articles/PMC4730480). A Tamil Nadu kitchen study reported over 65% above the limit, season not stated. Mumbai reached 38.7 C with a heatwave alert on 25 February 2025 (https://businesstoday.in/india/story/imd-issues-heat-warning-for-mumbai-as-temperatures-cross-37degc-due-to-rare-february-heatwave-466011-2025-02-26). So hot indoor workplaces give real exposure in the test window.\n\nThe accuracy claim is weaker than F1's. It would be two numbers: a station-level backtest over the 2024-2026 hot seasons, and a site-level error against the team's loggers. Neither validates health outcomes, and the team must say so. Phase 1 is due 24 November, so the deck must be written around this framing immediately.",
+        "sharpen": [
+          "Write the Phase 1 problem statement as bounded and place-specific, not as a platform: named sites (campus mess kitchen, a campus construction site, one tin-roof workshop or laundry), named users (workers, the contractor or mess operator, one municipal heat officer), and one measurable outcome. Avoid the phrase 'AI heat platform'.",
+          "Fix the winter problem in the design: put most loggers in year-round hot workplaces (commercial kitchens, bakeries, laundries, forges, brick kilns, which fire November to June) and keep a few outdoors on the west coast to catch late-February spikes.",
+          "Pre-register two accuracy numbers with baselines and freeze the test sets before modelling: (a) station-level backtest on the 2024-2026 hot seasons, reporting MAE and hit and false-alarm rates for heat-stress threshold crossings against the raw forecast and persistence; (b) leave-one-site-out error of predicted site WBGT against the loggers. Publish both on a live scoreboard.",
+          "Calibrate the loggers against a reference instrument (a borrowed lab WBGT meter, or co-location beside an official station) and report sensor error. A juror will ask, and it turns cheap hardware into credible ground truth.",
+          "Give one slide to incumbents: district dashboards and five-day warnings stop at district or city level; this product adds the site-minus-station offset. Show one measured example of a forecast temperature beside the reading inside a tin-roof room.",
+          "Run real user testing in December-February: 15-20 workers and 2-3 supervisors, alerts by voice or WhatsApp in the local language, and record whether break and water behaviour changes. Get one letter of intent from a contractor, mess operator or heat officer.",
+          "Address maladaptation and equity directly: rest advice costs piece-rate workers wages, so design the alert for the supervisor's schedule as well as the worker, and say this in the deck.",
+          "Confirm the data routes in week one: the archived-forecast API, the count of usable Indian airport stations, and the air-quality station download. If the air-quality route fails, fall back to airport stations plus the loggers.",
+          "Open the logger design and state cost per site (target under about Rs 1,000) so the scalability argument is concrete."
+        ],
+        "runnerUpCase": "F1 is the honest runner-up, and on label quality alone it wins.\n\n- **Ground truth:** It has the only label that is official, daily, market-level and refreshed throughout the test window. A lookup found a probable bulk history: the CEDA Agri Market Data raw files, 2000-2023 (https://agmarknet.ceda.ashoka.edu.in/README.html). Download steps and commodity coverage are not confirmed, and 2024-2026 would still need scraping.\n- **Story and users:** Onion and tomato price crashes are a vivid story for jurors in Mumbai, and Lasalgaon, the main onion market, is a few hours away. A farmer producer organisation can test weekly advisories live, and the forecast-versus-actual scoreboard is exactly the testing evidence criterion 3 asks for.\n\nEvidence that would flip my pick to F1:\n1. In the first week the team downloads at least 8 years of daily history, and a walk-forward backtest beats the last-price baseline by a clear margin (about 10% or more on MAE, or usable precision on crash and spike warnings).\n2. A farmer producer organisation agrees to weekly testing.\n3. The product is reframed from sell-or-hold to climate-shock early warning (rain and heat in producing districts driving the forecast), so it clears the Food scope rule.\n4. On the heat side, either the data routes fail (fewer than about 30 usable Indian stations, or the forecast archive is unreachable) or the team cannot get loggers into hot workplaces by mid-December.\n\nIf conditions 1 to 3 hold and either part of condition 4 occurs, enter F1.",
+        "wildcard": "none. The only idea I would add is the year-round hot-workplace framing (kitchens, laundries, forges, kilns), and that is a variant of H1+ already included in the sharpen list, not a fifth candidate. It is unverified beyond the two studies cited."
+      }
+    ],
+    "energyVerification": {
+      "datasetChecks": [
+        {
+          "name": "Prayas ESMI minute-wise voltage data (Harvard Dataverse, doi:10.7910/DVN/CLLZZM)",
+          "status": "partly-correct",
+          "finding": "Record opens through the Dataverse API. 14 files, none restricted, CC0 1.0 with a request for non-commercial/academic use and acknowledgement; free download without payment. The 12 voltage files sum to about 2.19 GB and the largest is 241 MB, as stated. Description says Nov 2014 to Dec 2018 and files run to Dec 2019, as stated; target (0 V = outage, missing = unknown, +/- 4 V) is confirmed. Two corrections: (1) the location count the dossier left blank is 'about 400 locations in India' per watchyourpower.org, and one third-party study reports 370 usable locations and 227,157 observation-days; (2) the dossier's 'discontinued, archive only, nobody offers this view' is not what the portal says today - it says ESMI ran at scale mainly 2015-2018, kept collecting at some locations until 2023, and the portal is maintained as a proof of concept with minute data still downloadable. Data on Dataverse still ends 2019, and density is highest 2015-2018."
+        },
+        {
+          "name": "Prayas eMARC processed household load data (doi:10.7910/DVN/YJ5SP1)",
+          "status": "confirmed",
+          "finding": "Opens; 3 unrestricted files: load blocks CSV 368.0 MB, daily consumption 8.58 MB, household-deployment info 14.3 KB. CC0 1.0, same non-commercial request. Maharashtra and Uttar Pradesh, Jan 2018 to Jun 2020, 15-minute blocks and daily kWh - all as stated. Household count is still not stated anywhere on the record; a 14 KB deployment file implies a small panel (low hundreds of rows at most), which is my inference, not a confirmed figure."
+        },
+        {
+          "name": "Prayas eMARC household survey (doi:10.7910/DVN/HUMNAQ)",
+          "status": "partly-correct",
+          "finding": "Exists and is open (CC0), but it is a single 11.5 KB file described as 'summary data' from surveys done in 2018-19 at installation. It is too small to be a feature-rich household survey; the dossier lists it as a dataset for Candidate 3 without saying this. Household count not stated."
+        },
+        {
+          "name": "Electricity Demand, Solar and Wind Generation Data of India at 1-hour interval (Mendeley y58jknpgs8)",
+          "status": "partly-correct",
+          "finding": "The dossier could not see files; they are there: 29 xlsx files, 748 MB in total, version 2 published 15 Sep 2025, CC BY 4.0, free download. Monthly files cover Sep 2021 to Dec 2023 plus one combined file 'January 2024- June 2025.xlsx', so the June 2025 end date in the title holds by file list. Warning signs not in the dossier: monthly files are about 1.5 MB each until Sep 2022 and about 48 MB each from Oct 2022 to Dec 2023, while the 18-month 2024-25 file is only 0.66 MB, so format or resolution changes across the set and cleaning effort is unknown; the 1-hour claim was not checked inside the files. National aggregate only, no state split, and no data after June 2025, so it cannot feed a live day-ahead product."
+        },
+        {
+          "name": "Robbie Andrew India electricity mirror",
+          "status": "confirmed",
+          "finding": "Opens; CSV with JSON metadata. Grid-India daily series from 31 Mar 2013 (25 days missing), CEA daily from 1 Apr 2018 (78 missing), renewable breakdown from 1 Jul 2019 (21 missing), state-level demand included, last update shown 23 Nov 2026. Daily only, no hourly. No licence statement, only a suggested citation. It also carries IMD daily temperature and rainfall grids, which the dossier did not mention."
+        },
+        {
+          "name": "NASA POWER",
+          "status": "partly-correct",
+          "finding": "Hourly API page opens; hourly data from 2001-01-01 to near real time, no key or registration mentioned, max 15 parameters per request. Grid resolutions were not restated on the page I read. Important omission in the dossier: POWER is a historical product with no forecasts, so it cannot supply the weather inputs for a day-ahead forecast in production; training on reanalysis and serving on forecast weather will overstate backtest accuracy unless archived forecasts are used."
+        },
+        {
+          "name": "India Climate and Energy Dashboard (ICED, NITI Aayog)",
+          "status": "partly-correct",
+          "finding": "Opens; per-chart Download XLS / JPEG, no API or CSV mentioned, years not stated. The hourly load profile visible from the landing page is national-level only ('India's Hourly Load Profile'); I could not confirm the dossier's implied DISCOM-level hourly load curves. Useful for context, not as a training set."
+        },
+        {
+          "name": "Building Data Genome Project 2",
+          "status": "confirmed",
+          "finding": "3,053 meters, 1,636 buildings, 19 sites in North America and Europe, 2016-2017 hourly, about 53.6 million readings, GEPIII subset 2,380 meters / 1,449 buildings - all as stated. No Indian or Asian buildings. Licence file exists but type not shown on the README."
+        },
+        {
+          "name": "Kaggle Solar Power Generation Data (anikannal)",
+          "status": "unreachable",
+          "finding": "Kaggle page not reached in this pass either. Three independent secondary write-ups agree on two Indian plants, 34 days, 15-minute inverter and weather-sensor files (Plant_1/Plant_2 Generation and Sensor CSVs). Treat as real but only one month long; free Kaggle account needed. Not used by any candidate."
+        },
+        {
+          "name": "Kelmarsh wind farm SCADA (Zenodo 5841834)",
+          "status": "partly-correct",
+          "finding": "Page opens for me: six Senvion MM92 turbines, UK, 2016 to mid-2021, 10-minute SCADA and events, CC-BY-4.0, open. Total size on this record is 1.6 GB, not the 2.4 GB the dossier quoted from a search summary; a newer version exists. No India relevance."
+        },
+        {
+          "name": "InfraredSolarModules (Raptor Maps)",
+          "status": "confirmed",
+          "finding": "20,000 images of 24 x 40 pixels, 12 classes with the counts the dossier lists (they sum to about 20,006), MIT licence, single zip in the repo. Geography and dates not stated. Not used by any candidate."
+        },
+        {
+          "name": "Grid-India daily PSP reports (official site)",
+          "status": "unreachable",
+          "finding": "Not re-opened directly. A search shows the same site has a demand-forecast section with annual forecast-error files (2023-24 and 2024-25) at grid-india.in/demand-forecast/forecast-error-annual, and that the site was rebuilt in May 2025, so old POSOCO links may break. Contents of the PSP page itself remain unverified; use the Robbie Andrew mirror."
+        },
+        {
+          "name": "CEEW household smart-meter data (Mathura, Bareilly)",
+          "status": "confirmed",
+          "finding": "Dossier's negative finding holds: the study (about 93-100 urban smart meters, summer 2019) is real, but I found no dataset page, download link or data licence. Treat as not available."
+        },
+        {
+          "name": "Not re-opened in this pass: SKIPP'D, BatteryLife, Caltech ACN-Data, Global Solar Atlas, Google Open Buildings, NSRDB",
+          "status": "unreachable",
+          "finding": "Budget went to the datasets the three candidates depend on. None of these six is used by a candidate. Their dossier entries stay unconfirmed by me; four of them (Solar Atlas, Open Buildings, NSRDB, and the Kaggle set above) were never opened by the researcher either."
+        }
+      ],
+      "candidateChecks": [
+        {
+          "title": "Grid Pulse: day-ahead demand and clean-hours forecast for flexible loads",
+          "verdict": "buildable-with-risk",
+          "groundTruthAvailable": "Yes for the model, no for the user outcome. National hourly demand, solar and wind exist from Sep 2021 to Jun 2025 (Mendeley, 748 MB, CC BY 4.0) and daily state-level demand from 2013 to this week (Robbie Andrew mirror). There is no open hourly data after June 2025 and no state or city hourly series that is free: the Delhi hourly load set on IEEE DataPort (2018 to Mar 2025) needs a paid subscription, and the Hugging Face SLDC scrapes cover only Apr-Aug 2024 and are unofficial. There is no ground truth at all for whether a campus or housing society saved money or emissions.",
+          "incumbentOverlap": "High on the forecast, low on the consumer layer. Grid-India already produces a day-ahead all-India demand forecast (a 2026 CIGRE paper by its staff describes an ANN model at 5-minute blocks) and publishes forecast-error files on its website, so the team's model can be compared with, and will probably lose to, the official one. CSEP/Brookings carbontracker.in shows the national generation mix in near real time since 2018. Electricity Maps lists Indian regional zones and sells clean-hours scheduling signals. I did not find an Indian consumer tool that turns a forecast into a pump or heater timetable.",
+          "fatalFlaw": "The signal does not connect to the user. A national aggregate says nothing about a society's feeder or bill, and Indian time-of-day tariffs are fixed clock windows, so 'run it in solar hours' is a static rule that needs no ML (the tariff point is from background knowledge, not checked in this pass). Second, the open hourly data stops in June 2025 and NASA POWER has no forecasts, so the product cannot actually issue tomorrow's forecast without the team building its own live scrape and a forecast-weather feed. Accuracy is easy to prove, value is not."
+        },
+        {
+          "title": "Bijli Bharosa: neighbourhood supply-reliability forecast and backup sizing",
+          "verdict": "buildable-with-risk",
+          "groundTruthAvailable": "Yes, historical only. ESMI gives minute-level voltage with 0 V as outage for about 400 locations (portal figure; one study used 370 locations and 227,157 observation-days), 2.19 GB, CC0, Nov 2014 to Dec 2019, densest 2015-2018, with about 160 locations in Uttar Pradesh and about 70 in Maharashtra. Locations were chosen by Prayas and are not a representative sample. There is no open current outage ground truth: the National Feeder Monitoring System (launched July 2024, about 2.5 lakh 11 kV feeders, 87 DISCOMs) is not a public download, and only some DISCOMs publish any outage data.",
+          "incumbentOverlap": "Low for prediction, moderate for information. Urja Mitra (Ministry of Power) pushes notices of scheduled and ongoing outages but does not forecast them and its coverage is reported as patchy. watchyourpower.org is still online as a proof of concept, so the dossier's 'nobody currently offers this view' is overstated. Prior research on ESMI is detection and attribution, not forecasting: night-lights outage detection (a TU Delft thesis reports only 39% precision on the outage class) and a 2024 preprint linking daily outage minutes to climate extremes. I found no published outage-forecast benchmark on ESMI and no consumer product doing reliability forecasting with backup sizing.",
+          "fatalFlaw": "Not fatal, but two things can sink the accuracy claim. (1) Staleness: the labels are 7 to 12 years old and supply hours in the monitored states have changed, so any accuracy number is a historical backtest, not proof for 2027. (2) The fresh-validation plan is too weak to prove anything: a handful of loggers for 4-6 weeks in December to February, the season with the fewest cuts, will record too few outage events for a meaningful score. Hour-level timing of unannounced cuts is likely close to climatology; the defensible ML target is next-week or next-month outage hours and duration distribution per location, tested on held-out locations and years. The backup-sizing step is arithmetic, not ML, and must not be presented as model accuracy."
+        },
+        {
+          "title": "Ghar Urja Coach: household load forecast and bill-slab alert",
+          "verdict": "buildable",
+          "groundTruthAvailable": "Partly. eMARC has real 15-minute and daily household load for Maharashtra and Uttar Pradesh, Jan 2018 to Jun 2020 (368 MB, CC0), but the number of homes is not stated and the deployment file is only 14 KB, so the panel is small; the companion 'survey' is an 11.5 KB summary file, not rich household features. The last months overlap the 2020 lockdown. Fresh ground truth would be actual bills from 20-30 recruited households, which gives at most two billing cycles each between December and February, all in the low-consumption winter season.",
+          "incumbentOverlap": "High. Tata Power-DDL's consumer app already sends alerts when a household approaches or crosses a consumption slab and projects the monthly bill from entered daily units. Zenatix released a 'Bill Predict' app in 2015 that predicted bills from manually entered meter readings, which is this idea almost exactly. Smart-meter prepaid apps show daily use and balance; a CEEW survey found only about half of smart-meter users know these apps exist, which is an adoption gap, not a technology gap. Bidgely's role in India was not confirmed in this pass.",
+          "fatalFlaw": "No technical blocker, but the ML has little room to show value: a month-end bill from month-to-date readings is close to a run-rate extrapolation, so the naive baseline will be hard to beat by a margin a jury notices, and the dossier's own estimate is tens of percent error at day level. Appliance-contribution estimates are not possible from manual meter readings. Lowest novelty of the three and a weak fit to Impact and Scalability."
+        }
+      ],
+      "missedDatasets": [
+        {
+          "name": "Grid-India demand forecast and forecast-error files",
+          "url": "https://grid-india.in/demand-forecast/forecast-error-annual",
+          "why": "The official day-ahead forecaster publishes its own error figures (annual files for 2023-24 and 2024-25 seen in search). This is the real benchmark Candidate 1 must be compared with; the dossier treated official forecasts as an unverified lead and offered no external anchor."
+        },
+        {
+          "name": "Verschuur and Balakrishnan 2024 preprint: ESMI outage minutes versus climate extremes",
+          "url": "https://egusphere.copernicus.org/preprints/2024/egusphere-2024-3176/egusphere-2024-3176.pdf",
+          "why": "Closest prior work to Candidate 2. Gives the usable scale of ESMI (370 locations, 227,157 observation-days, daily outage minutes) and a published method for weather-to-outage relationships. The dossier said no literature search was done for this task."
+        },
+        {
+          "name": "Mann et al., night-lights outage detection with ESMI (Remote Sensing 2016) and VIIRS Black Marble",
+          "url": "https://www.mdpi.com/2072-4292/8/9/711",
+          "why": "Shows ESMI used as ground truth with satellite night lights, and that single-outage detection is hard (limited skill; a later thesis reports 39% outage precision). It is both a reality check on achievable accuracy and a possible second input for areas with no monitor."
+        },
+        {
+          "name": "Open-Meteo forecast and historical-forecast API",
+          "url": "https://open-meteo.com/",
+          "why": "NASA POWER has no forecasts, so any day-ahead product needs a free forecast-weather source, and an honest backtest needs archived forecasts rather than reanalysis. Named from background knowledge; terms and coverage were not opened in this pass."
+        },
+        {
+          "name": "CSEP (formerly Brookings India) Electricity and Carbon Tracker",
+          "url": "https://carbontracker.in/",
+          "why": "Near-real-time national generation by source from 2018 onward. A possible live feed for Candidate 1 after the Mendeley data ends in June 2025, and also an incumbent for the 'how clean is the grid now' view. Download options not verified."
+        },
+        {
+          "name": "Delhi multi-year hourly load and weather dataset (IEEE DataPort) and the Delhi SLDC portal behind it",
+          "url": "https://ieee-dataport.org/documents/multi-year-hourly-electricity-demand-and-weather-dataset-probabilistic-load-forecasting",
+          "why": "60,593 hourly rows for Delhi, 1 Jan 2018 to 25 Mar 2025, with weather: exactly the city-level hourly series Candidate 1 lacks. The page says an IEEE DataPort subscription is required, so it is NOT free; the practical route is collecting from delhisldc.org directly, whose reuse terms need checking."
+        },
+        {
+          "name": "Hugging Face Delhi-SLDC and Karnataka-SLDC scrapes",
+          "url": "https://huggingface.co/datasets/happyman11/Karnataka-SLDC",
+          "why": "State-level grid telemetry at about 15-minute spacing with weather, April to August 2024. Short, unofficial, gated behind sharing contact details and of unconfirmed provenance, but the only free sub-national intraday Indian load data that turned up."
+        },
+        {
+          "name": "I-BLEND (IIIT-Delhi campus buildings)",
+          "url": "https://www.nature.com/articles/sdata201915",
+          "why": "52 months of 1-minute electrical data from seven commercial and residential buildings on an Indian academic campus, published open access in Scientific Data. A much better match to the 'campus estate office' user in Candidate 1 than national demand, and the dossier dropped it only because one link redirected to a login."
+        },
+        {
+          "name": "IIT Bombay residential building smart-meter dataset",
+          "url": "https://figshare.com/s/a4aedbe2ae2aadc5618b",
+          "why": "60 apartments in one high-rise, Dec 2016 to Jun 2018, shared at 1-hour granularity, CC BY 4.0 per the search summary. More recent-style Indian household load for Candidate 3; the figshare link is a private-share link, so availability must be confirmed."
+        },
+        {
+          "name": "Electricity Maps historical datasets (Indian regional zones)",
+          "url": "https://portal.electricitymaps.com/datasets",
+          "why": "Hourly carbon intensity and renewable share for Indian regional zones, 2021-2024. Sources conflict on whether free CSV downloads are still open to general users or only to approved academic users, so treat as an incumbent first and a dataset only if access is confirmed."
+        }
+      ],
+      "revisedScores": {
+        "dataRichness": 6,
+        "labelQuality": 5,
+        "achievableAccuracy": 5,
+        "prototypeFeasibility": 6,
+        "novelty": 4
+      },
+      "bestCandidate": "Bijli Bharosa: neighbourhood supply-reliability forecast and backup sizing - on condition that the accuracy claim is reframed as a historical backtest of weekly or monthly outage hours and duration distributions on held-out ESMI locations and years, not hour-level outage timing and not validation from a few winter loggers.",
+      "summary": "The dossier is more honest than most: every dataset its three candidates rely on exists, is free to download today, and the stated sizes and periods for ESMI (2.19 GB, 2014-2019), eMARC (368 MB, 2018 to mid-2020), BDG2 and the Robbie Andrew mirror checked out on the source pages. I found three factual corrections: watchyourpower.org is not a dead archive (it says collection continued at some sites until 2023 and the portal runs as a proof of concept with about 400 locations), the Kelmarsh record is 1.6 GB rather than 2.4 GB, and the Mendeley hourly set does have files (29 spreadsheets, 748 MB, ending June 2025) but with file sizes that jump thirtyfold mid-series, so its cleanliness is unproven. The weak point is not openness but currency: nothing hourly is open after June 2025, nothing event-level after 2019, the free Indian household panel is small, and the one good city-level hourly set (Delhi) sits behind a paid IEEE DataPort subscription. Grid Pulse is the easiest to prove accurate and the hardest to justify, because Grid-India already publishes day-ahead forecasts with error reports and a national aggregate does not map to any user's tariff or feeder. Ghar Urja Coach is buildable but largely duplicates slab alerts and bill projection already in the Tata Power-DDL app and an older Zenatix app, and a run-rate baseline will be hard to beat. Bijli Bharosa is the strongest because it has the only Indian event-level labels, no forecasting incumbent or published benchmark that I could find, and the best fit to the theme, but its accuracy can only be shown as a backtest on old data, and the planned winter logger trial will see too few outages to validate anything. I lowered data richness and achievable accuracy by one point each and raised novelty by one. Limits of this check: about 30 tool calls; six listed datasets not used by any candidate were not re-opened, no data files were opened, and the points about fixed time-of-day tariff windows and Open-Meteo come from background knowledge rather than pages read in this pass."
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Judge"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "verify:energy",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a3251ce06ac5deb18",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795456456712,
+      "queuedAt": 1795456456284,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Bijli Bharosa: neighbourhood supply-reliability forecast an…",
+      "promptPreview": "YOUR JOB - adversarially verify a research dossier for the Sustainable Energy track of a student competition.\n\nContext: a small team of university students in India wants a machine-learning-centred, end-to-end product whose accuracy can be proven on real open data, built and user-tested between December 2026 and 22 February 2027 with laptops, free cloud GPUs and no budget for paid data. A research…",
+      "promptFramed": true,
+      "lastProgressAt": 1795456725378,
+      "tokens": 108022,
+      "toolCalls": 32,
+      "durationMs": 268665,
+      "resultPreview": "{\"datasetChecks\":[{\"name\":\"Prayas ESMI minute-wise voltage data (Harvard Dataverse, doi:10.7910/DVN/CLLZZM)\",\"status\":\"partly-correct\",\"finding\":\"Record opens through the Dataverse API. 14 files, none restricted, CC0 1.0 with a request for non-commercial/academic use and acknowledgement; free download without payment. The 12 voltage files sum to about 2.19 GB and the largest is 241 MB, as stated. …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "judge:regional-juror",
+      "phaseIndex": 1,
+      "phaseTitle": "Judge",
+      "agentId": "a990375d44761ed2a",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795456456712,
+      "queuedAt": 1795456456286,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "South Asia regional-final juror (mixed faculty / industry /…",
+      "promptPreview": "YOUR ROLE\nYou are a juror at the South Asia regional final (a mixed panel of faculty, industry and climate-sector people sitting in Mumbai), applying the five official criteria exactly as written, with the stated shift of emphasis toward execution and real-world impact after Phase 1. Also estimate how each candidate would fare in the Phase 1 paper screen, where problem understanding and innovation…",
+      "promptFramed": true,
+      "lastProgressAt": 1795456567852,
+      "tokens": 59993,
+      "toolCalls": 1,
+      "durationMs": 111138,
+      "resultPreview": "{\"lens\":\"South Asia regional-final juror (mixed faculty / industry / climate panel, Mumbai), applying the five official criteria with execution and real-world impact weighted up, and estimating the Phase 1 paper screen separately. H1 is judged WITH the H1+ logger upgrade; without it I would score its innovation 4, provable accuracy 5 and finals odds low. No web lookups were made; statements about …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "judge:ml-data-lead",
+      "phaseIndex": 1,
+      "phaseTitle": "Judge",
+      "agentId": "a0fb5e0529b5df7bb",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795456456712,
+      "queuedAt": 1795456456286,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Senior ML engineer (forecasting and remote sensing). For ea…",
+      "promptPreview": "YOUR ROLE\nYou are a senior machine-learning engineer who has shipped forecasting and remote-sensing products. Your question: for each candidate, will the data pipeline actually work in 11 weeks, what is the honest baseline, what accuracy claim survives a hostile technical question, and how likely is it that the model fails to beat the naive baseline? Penalise leakage-prone or unverifiable claims.\n…",
+      "promptFramed": true,
+      "lastProgressAt": 1795456623744,
+      "tokens": 67331,
+      "toolCalls": 6,
+      "durationMs": 164624,
+      "resultPreview": "{\"lens\":\"Senior ML engineer (forecasting and remote sensing). For each candidate I asked whether the pipeline can work in 11 weeks, what the honest baseline is, what accuracy claim survives a hostile technical question, and how likely the model is to fail against the naive baseline. H1 is scored WITH the H1+ logger upgrade; without it, innovation drops to about 3.5 and provableAccuracy to about 5.…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "judge:adaptation-practitioner",
+      "phaseIndex": 1,
+      "phaseTitle": "Judge",
+      "agentId": "aca342331dc7f67ca",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795456456712,
+      "queuedAt": 1795456456286,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Climate-adaptation practitioner and early-stage impact inve…",
+      "promptPreview": "YOUR ROLE\nYou are a climate-adaptation practitioner and early-stage impact investor who has worked with Indian municipal bodies, farmer organisations and NGOs. Your question: is there a real user with a real decision, will they adopt it, what partner or letter of intent could a student team realistically secure by February and by May, does it reach the most vulnerable, and what does scaling look l…",
+      "promptFramed": true,
+      "lastProgressAt": 1795456639735,
+      "tokens": 71552,
+      "toolCalls": 7,
+      "durationMs": 180612,
+      "resultPreview": "{\"lens\":\"Climate-adaptation practitioner and early-stage impact investor (Indian municipal bodies, farmer organisations, NGOs). I asked five things of each candidate: is there a named user with a decision they control, will they adopt, what partner letter is realistic by February and by May, does it reach the most vulnerable, and how does it scale against incumbents. H1 is scored WITH the H1+ logg…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "judge:contrarian-strategist",
+      "phaseIndex": 1,
+      "phaseTitle": "Judge",
+      "agentId": "a2ee569614c606876",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1795456456712,
+      "queuedAt": 1795456456286,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Competition strategist: what the other ~800 teams will subm…",
+      "promptPreview": "YOUR ROLE\nYou are a competition strategist. About 800 teams enter; roughly 5% reach the global final and 3 win per theme. Think about what the other teams will submit this year (which tracks and ideas will be crowded, especially from Indian engineering colleges), where this team's entry would stand out, whether entering the Energy category with a software product is a mistake or an opening, and wh…",
+      "promptFramed": true,
+      "lastProgressAt": 1795456592191,
+      "tokens": 72907,
+      "toolCalls": 5,
+      "durationMs": 133067,
+      "resultPreview": "{\"lens\":\"Competition strategist: what the other ~800 teams will submit, which category fits a software-plus-ML team, and what separates a finalist from a screened-out entry. Scores are as a regional-final juror would give them. H1 is scored WITH the H1+ logger upgrade; plain H1 would score about innovation 4, storytelling 6, finals odds low. Three web lookups were used; everything else is the supp…"
+    }
+  ],
+  "totalTokens": 379805,
+  "totalToolCalls": 51
+}

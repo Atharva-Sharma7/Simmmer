@@ -1,0 +1,234 @@
+{
+ "project_title": {
+  "kind": "shape",
+  "slide": 1,
+  "shape": "TEAM_project_title",
+  "prompt": "Project title. \"SiteHeat\" is only a working name: keep it or choose your own."
+ },
+ "tagline": {
+  "kind": "shape",
+  "slide": 1,
+  "shape": "TEAM_tagline",
+  "prompt": "One line under the title: what it does, and for whom."
+ },
+ "team_block": {
+  "kind": "shape",
+  "slide": 1,
+  "shape": "TEAM_team_block",
+  "prompt": "Team name, university, and members (name, year, discipline)."
+ },
+ "exec_summary": {
+  "kind": "shape",
+  "slide": 2,
+  "shape": "TEAM_exec_summary",
+  "prompt": "Five or six sentences: the problem in one sentence and whom it hurts; what you will build; what the proof of concept on pages 13–14 shows; what you will have tested by February; why it matters beyond your city. Use the numbers on the right."
+ },
+ "problem": {
+  "kind": "shape",
+  "slide": 3,
+  "shape": "TEAM_problem",
+  "prompt": "Four or five sentences. Who, where, what happens to them, and why it keeps happening. Ask yourselves: who measures the heat at your site today? Who sets the hours? What happens to pay when work stops? Name your city and site type."
+ },
+ "persona": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_persona",
+  "prompt": "A real person you interviewed (change the name): age, job, site, hours, how they are paid, and the exact pain point in their own words. Who decides their schedule?"
+ },
+ "journey_1": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_journey_1",
+  "prompt": "Before the shift: what happens and where the heat builds; one decision that could change, and who makes it"
+ },
+ "journey_2": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_journey_2",
+  "prompt": "Morning: what happens and where the heat builds; one decision that could change, and who makes it"
+ },
+ "journey_3": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_journey_3",
+  "prompt": "Hottest hours: what happens and where the heat builds; one decision that could change, and who makes it"
+ },
+ "journey_4": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_journey_4",
+  "prompt": "Afternoon: what happens and where the heat builds; one decision that could change, and who makes it"
+ },
+ "journey_5": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_journey_5",
+  "prompt": "Evening / end: what happens and where the heat builds; one decision that could change, and who makes it"
+ },
+ "market": {
+  "kind": "shape",
+  "slide": 4,
+  "shape": "TEAM_market",
+  "prompt": "Your own estimate for your area: how many kitchens, eateries, workshops or sites, and roughly how many workers. Say how you counted."
+ },
+ "interviews": {
+  "kind": "shape",
+  "slide": 5,
+  "shape": "TEAM_interviews",
+  "prompt": "How many people you spoke to (workers, supervisors, owners), where and when; two or three insights in their words. Only what you actually did."
+ },
+ "overview": {
+  "kind": "shape",
+  "slide": 6,
+  "shape": "TEAM_overview",
+  "prompt": "Three or four sentences: what the solution is, how it works step by step, and how it makes the people you interviewed more resilient to heat. Point to the numbered steps in the diagram."
+ },
+ "innovation": {
+  "kind": "shape",
+  "slide": 7,
+  "shape": "TEAM_innovation",
+  "prompt": "How your idea differs from the tools on page 5, in your words, without claiming to be first. Which disciplines it draws on (for example instrumentation, forecasting and machine learning, occupational health, labour economics, communication design, labour law) and how."
+ },
+ "resources": {
+  "kind": "shape",
+  "slide": 10,
+  "shape": "TEAM_resources",
+  "prompt": "Who on the team does what; which sites or employers have agreed; what you will borrow (for example a reference WBGT meter); which experts or departments you will ask."
+ },
+ "steps": {
+  "kind": "shape",
+  "slide": 10,
+  "shape": "TEAM_steps",
+  "prompt": "Confirm or change the suggested plan above, and add how a supervisor first gets the plan (setup, language, phone or board)."
+ },
+ "risk_1": {
+  "kind": "cell",
+  "slide": 11,
+  "shape": "TABLE_risks",
+  "r": 1,
+  "c": 2,
+  "prompt": "your plan for this risk"
+ },
+ "risk_2": {
+  "kind": "cell",
+  "slide": 11,
+  "shape": "TABLE_risks",
+  "r": 2,
+  "c": 2,
+  "prompt": "your plan for this risk"
+ },
+ "risk_3": {
+  "kind": "cell",
+  "slide": 11,
+  "shape": "TABLE_risks",
+  "r": 3,
+  "c": 2,
+  "prompt": "your plan for this risk"
+ },
+ "risk_4": {
+  "kind": "cell",
+  "slide": 11,
+  "shape": "TABLE_risks",
+  "r": 4,
+  "c": 2,
+  "prompt": "your plan for this risk"
+ },
+ "risk_5": {
+  "kind": "cell",
+  "slide": 11,
+  "shape": "TABLE_risks",
+  "r": 5,
+  "c": 2,
+  "prompt": "your plan for this risk"
+ },
+ "risk_6": {
+  "kind": "cell",
+  "slide": 11,
+  "shape": "TABLE_risks",
+  "r": 6,
+  "c": 2,
+  "prompt": "your plan for this risk"
+ },
+ "tested_stakeholders": {
+  "kind": "shape",
+  "slide": 12,
+  "shape": "TEAM_tested_stakeholders",
+  "prompt": "Whom you showed the idea or the mockups to (workers, supervisors, an owner, an official), what they said, and what you changed because of it. Only what you actually did."
+ },
+ "other_costs": {
+  "kind": "shape",
+  "slide": 12,
+  "shape": "TEAM_other_costs",
+  "prompt": "Other costs: travel to sites, reference-meter loan, phone messages, printing boards. Who pays?"
+ },
+ "impact_change": {
+  "kind": "shape",
+  "slide": 15,
+  "shape": "TEAM_impact_change",
+  "prompt": "Who benefits (workers, supervisors, owners, the city) and the specific change your solution creates."
+ },
+ "success": {
+  "kind": "shape",
+  "slide": 15,
+  "shape": "TEAM_success",
+  "prompt": "One or two measurable statements for February 2027 and for the next hot season."
+ },
+ "target_1": {
+  "kind": "cell",
+  "slide": 15,
+  "shape": "TABLE_impact",
+  "r": 1,
+  "c": 2,
+  "prompt": "your target"
+ },
+ "target_2": {
+  "kind": "cell",
+  "slide": 15,
+  "shape": "TABLE_impact",
+  "r": 2,
+  "c": 2,
+  "prompt": "your target"
+ },
+ "target_3": {
+  "kind": "cell",
+  "slide": 15,
+  "shape": "TABLE_impact",
+  "r": 3,
+  "c": 2,
+  "prompt": "your target"
+ },
+ "target_4": {
+  "kind": "cell",
+  "slide": 15,
+  "shape": "TABLE_impact",
+  "r": 4,
+  "c": 2,
+  "prompt": "your target"
+ },
+ "target_5": {
+  "kind": "cell",
+  "slide": 15,
+  "shape": "TABLE_impact",
+  "r": 5,
+  "c": 2,
+  "prompt": "your target"
+ },
+ "harm_more": {
+  "kind": "shape",
+  "slide": 15,
+  "shape": "TEAM_harm_more",
+  "prompt": "What you will do about each of these, and any other benefit or harm you heard in interviews (for example fewer sick days, or work moved to cooler hours)."
+ },
+ "scaling": {
+  "kind": "shape",
+  "slide": 16,
+  "shape": "TEAM_scaling",
+  "prompt": "1. Pathways: other cities, climates, site types (kitchens, bakeries, laundries, workshops, construction) and groups.\n2. Cost with scale: what happens to cost per site when one logger serves several sites in turn (use the page 12 parts cost and the page 14 result).\n3. Funding, now and later.\n4. Policy and regulation.\n5. Long-term social and ecological benefits."
+ },
+ "ai_use": {
+  "kind": "shape",
+  "slide": 19,
+  "shape": "TEAM_ai_use",
+  "prompt": "Check and complete: we used Claude (Anthropic) to compare themes and ideas, research and fact-check sources, build and run the proof-of-concept code (significant AI assistance, reviewed by us), draw the diagrams, mockups and charts, check part prices, and edit and translate our own text. The problem, idea, plan and impact text is ours."
+ }
+}
