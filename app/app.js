@@ -148,7 +148,7 @@ const n12 = h => (h + 11) % 12 + 1;
 const whenText = (hs, l) => hs.map(([a, b]) => W[l].when(l === 'en' ? clock(a) : `${W[l].part(a)} ${n12(a)}`, l === 'en' ? clock(b) : `${W[l].part(b)} ${n12(b)}`));
 function boardHtml(p, date, l, example) {
   const w = W[l], hs = hot(p), [r1, r2] = w.rest(p.rest);
-  return `<div class="d"><span>${w.day}</span><span>${fmt(date, { day: 'numeric', month: 'long' }, w.date)}</span></div><div class="h l${p.level}"><strong><i class="shape s${p.level}"></i>${hs.length ? hs.map(([a, b]) => `<span class="hr">${n12(a)} – ${n12(b)}</span>`).join('') : w.lv[0]}</strong>${hs.length ? `<span>${w.lv[p.level]}</span>` : ''}</div><div class="pics"><div>${ICON.rest}<b>${r1}</b><small>${r2}</small></div><div>${ICON.water}<b>${w.water[0]}</b><small>${w.water[1]}</small></div></div>${example ? '<p lang="en" class="ex">Example, made-up kitchen</p>' : ''}`;
+  return `<div class="d"><span>${w.day}</span><span>${fmt(date, { day: 'numeric', month: 'long' }, w.date)}</span></div><div class="h l${p.level}"><strong><i class="shape s${p.level}"></i>${hs.length ? hs.map(([a, b]) => `<span class="hr">${n12(a)} – ${n12(b)}</span>`).join('') : w.lv[0]}</strong>${hs.length ? `<span>${w.lv[p.level]}</span>` : ''}</div><div class="pics"><div>${ICON.rest}<b>${r1}</b><small>${r2}</small></div><div>${ICON.water}<b>${w.water[0]}</b><small>${w.water[1]}</small></div></div>${example ? `<p lang="en" class="ex">${example === true ? 'Example, made-up kitchen' : example}</p>` : ''}`;
 }
 function drawBoard() {
   $('say').disabled = $('print').disabled = !cur?.learned;
@@ -276,6 +276,6 @@ $('t-copy').addEventListener('click', () => copy([['date', ...F].join(','), ...t
 for (const id of ['ctl', 'tform']) $(id).addEventListener('submit', e => e.preventDefault());
 window.speechSynthesis?.getVoices();
 drawPlan(); drawEvidence(); drawTests(); 
-window.SimmmerHome({ H, $, esc, model, boardHtml, planFor: H.shiftPlan, ST, showCity, clock, span, list, kitchen: () => fit(17, 38, 0.3) });
+window.SimmmerHome({ H, $, esc, model, boardHtml, ST, showCity, clock, span, list, kitchen: () => fit(17, 38, 0.3) });
 window.addEventListener('hashchange', route); route();
 }
