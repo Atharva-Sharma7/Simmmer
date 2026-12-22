@@ -31,7 +31,7 @@
 .path__next:hover{background:#fff}.path__next i{font-style:normal}.path__now small{white-space:nowrap}
 .path a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .path__next svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
-@media(max-width:860px){.path__in{gap:14px;flex-wrap:nowrap}.path ol{position:absolute;inset:0 0 auto;gap:2px}.path li a{height:5px;font-size:0!important;gap:0}.path li a::before{border-radius:0}.path__now{display:block;flex:1;min-width:0;padding-top:4px}.path__now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:16px}.path__now small{font-size:12px;color:#ffffffb8}.path__next i{display:none}.path__next{white-space:nowrap;margin-top:5px;min-height:42px;padding:0 16px}}
+@media(max-width:1120px){.path__in{gap:14px;flex-wrap:nowrap}.path ol{position:absolute;inset:0 0 auto;gap:2px}.path li a{height:5px;font-size:0!important;gap:0}.path li a::before{border-radius:0}.path__now{display:block;flex:1;min-width:0;padding-top:4px}.path__now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:16px}.path__now small{font-size:12px;color:#ffffffb8}.path__next i{display:none}.path__next{white-space:nowrap;margin-top:5px;min-height:42px;padding:0 16px}}
 @media print{.path{display:none}}
 body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}`;
   document.head.append(css);

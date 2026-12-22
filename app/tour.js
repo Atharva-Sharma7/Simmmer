@@ -41,7 +41,7 @@
   // Things that are hidden at first: what to press to reach them.
   const VIA = { move: '#example, #toPlan, #locate', send: '#example, #toPlan, #locate', voice: '#board [data-src=demo]', ill: '[data-tab="w"]', year3d: '#steps li:last-child button' };
   // Where to point, when it is not the first match; and what the bubble should sit under, so it does not cover a heading.
-  const POINT = { hour: '#hour', season: 'button[data-season=monsoon]', may: '[data-day=may]', stove: '[data-room=kitchen]', learn: '[data-days="28"]', plates: '#plates button:last-child', net: '#net button:last-child', wall: '[data-hl=hi]', room: '#places button:nth-child(2)' }, UNDER = new Set(['season', 'turn', 'may', 'stove', 'learn', 'city', 'copy', 'station', 'run', 'room', 'glow', 'demo', 'kitchen', 'move', 'send', 'voice']);
+  const POINT = { hour: '#hour', season: 'button[data-season]:not([data-season=summer], [aria-pressed=true])', may: '[data-day=may]', stove: '[data-room=kitchen]', learn: '[data-days="28"]', plates: '#plates button:last-child', net: '#net button:last-child', wall: '[data-hl=hi]', room: '#places button:nth-child(2)' }, UNDER = new Set(['season', 'turn', 'may', 'stove', 'learn', 'city', 'copy', 'station', 'run', 'room', 'glow', 'demo', 'kitchen', 'move', 'send', 'voice']);
   const LAST = new Set(['reply', 'ill']);   // old messages keep their buttons, so point at the newest
   const GROUPS = [['The story on Home', ''], ['The logger', 'logger.html'], ['Simulator lab', 'lab.html'], ['Picture story', 'story.html'], ['Phone and WhatsApp', 'phone.html whatsapp.html']];
 
@@ -50,6 +50,7 @@
   const known = new Set(THINGS.map(t => t.id));
   let done = new Set(doneBox.get([]).filter(x => known.has(x))), off = offBox.get(false), want = wantBox.get(null); const skip = new Set(skipBox.get([]));
   if (/[?&]tour=off/.test(location.search)) offBox.set(off = true); if (/[?&]tour=on/.test(location.search)) offBox.set(off = false);
+  if (/[?&]tour=(on|off)$/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]tour=\w+$/, '') + location.hash);   // or the next link to ./#... would load the page again
   const file = location.pathname.split('/').pop().replace(/^index\.html$/, ''), page = file && !/\./.test(file) ? file + '.html' : file, mine = THINGS.filter(t => t.page === page);
   const link = t => (t.page || './') + t.hash, esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -61,7 +62,7 @@
 .tourtip div{display:flex;gap:18px;margin-top:2px}.tourtip button{all:unset;cursor:pointer;color:#ffffffc7;font-size:14px;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.tourtip button:hover{color:#fff}.tourtip button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tourring{position:fixed;z-index:57;pointer-events:none;border:3px solid #ff7a2f;box-shadow:0 0 0 2px #fff;border-radius:14px;animation:tourring 1.5s ease-in-out infinite}@keyframes tourring{50%{transform:scale(1.03);opacity:.55}}
 .path__tour{flex:none;font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff80;background:none;color:#fff;cursor:pointer;white-space:nowrap}.path__tour:hover{background:#fff;color:#1b1216}.path__tour:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(max-width:1180px){.path__tour span{display:none}}@media(max-width:860px){.path__tour{margin-top:5px;min-height:42px;padding:0 11px}}
+@media(max-width:1180px){.path__tour span{display:none}}@media(max-width:1120px){.path__tour{margin-top:5px;min-height:42px;padding:0 11px}}
 .tourlist{position:fixed;inset:auto 16px calc(70px + env(safe-area-inset-bottom)) auto;margin:0;width:min(440px,calc(100vw - 32px));max-height:min(74vh,680px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#1b1216;border:0;border-radius:24px;padding:24px;box-shadow:0 20px 70px #1b121680;font:400 16px/1.4 "Host Grotesk","Host Grotesk Fallback",Arial,sans-serif;text-align:left}
 .tourlist h2,.tourleft h3{font:600 26px/1.15 "Host Grotesk","Host Grotesk Fallback",Arial,sans-serif;letter-spacing:-.02em;margin:0 0 6px}.tourlist h3{font:600 15px/1.3 "Host Grotesk","Host Grotesk Fallback",Arial,sans-serif;margin:18px 0 2px;letter-spacing:0}.tourlist p{margin:0;max-width:none}
 .tourbar{height:8px;border-radius:8px;background:#ece6df;margin:14px 0 4px;overflow:hidden}.tourbar i{display:block;height:100%;background:#177a45}
