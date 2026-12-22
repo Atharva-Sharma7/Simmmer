@@ -1,6 +1,6 @@
 {
 /* Fonts load last, so a slow connection never holds the page back. */
-const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wght@400..800&family=Anek+Gujarati:wght@400..800&display=swap'; document.head.append(fl);
+const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Anek+Devanagari:wght@400..800&family=Anek+Gujarati:wght@400..800&display=swap'; document.head.append(fl);
 const H = window.Heat, D = window.SIMMMER_DEMO, EV = window.SIMMMER_EVIDENCE, ST = window.SIMMMER_STATIONS, W = window.SIMMMER_WORDS;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -202,7 +202,7 @@ function drawEvidence() {
   <details><summary>All the numbers</summary>
   <p style="margin-top:18px">The Phase 1 deck said 18 to 22%, from 27 stations. The later run covers all 46 qualifying stations, so these numbers replace the older ones. The gain is clear of chance across stations on all 5 forecast days.</p>
   <div class="evg">
-  <div><h2>Average miss, 2 days ahead</h2>${bar('Public forecast', L.m0, 2.6, 'var(--blue)', deg)}${bar('Same as 2 days ago', L.p, 2.6, 'var(--soft)', deg)}${bar('Simple correction', L.m1, 2.6, '#c99a6b', deg)}${bar('Our model', L.m2, 2.6, 'var(--or)', deg)}<p class="note">Daily maximum heat index, °C. ${EV.days.toLocaleString('en-IN')} station days.</p></div>
+  <div><h2>Average miss, 2 days ahead</h2>${bar('Public forecast', L.m0, 2.6, 'var(--blue)', deg)}${bar('Same as 2 days ago', L.p, 2.6, 'var(--soft)', deg)}${bar('Simple correction', L.m1, 2.6, 'var(--tan)', deg)}${bar('Our model', L.m2, 2.6, 'var(--or)', deg)}<p class="note">Daily maximum heat index, °C. ${EV.days.toLocaleString('en-IN')} station days.</p></div>
   <div><h2>What a few weeks of a logger adds</h2>${bar('No logger', EV.inapp0.mae, 2.6, 'var(--blue)', deg)}${a.filter(x => [1, 3, 6].includes(x.K)).map(x => bar(x.K === 1 ? '1 week' : x.K + ' weeks', x.mae, 2.6, 'var(--or)', deg)).join('')}<p class="note">The method this app runs, with weather stations standing in for workplaces and a simulated logger. Average miss in °C, 2 days ahead. The gain is clear of chance from 4 weeks on, not at 1 to 3 weeks. We added this method after the test season had been seen.</p></div>
   <div><h2>Danger days caught, 2 days ahead</h2>${bar('Public forecast', d.m0[0], 1, 'var(--blue)', pc)}${bar('Our model', d.m2[0], 1, 'var(--or)', pc)}${bar('Public, from 13 April', EV.inapp0.hit, 1, 'var(--blue)', pc)}${bar('App after 6 weeks', a.at(-1).hit, 1, 'var(--or)', pc)}<p class="note">Heat index of 41 °C or more. False alarms: public ${pc(d.m0[1])}, our model ${pc(d.m2[1])}, app ${pc(a.at(-1).fa)}, against ${pc(EV.inapp0.fa)} for the public forecast in the same weeks. The last two rows cover 13 April to 30 June only.</p></div>
   <div><h2>Where it does not win</h2><p>One day ahead, “same as today” is closer: ${EV.lead[0].p} against ${EV.lead[0].m2} °C.</p><p>On days of 40 °C or more our model catches ${pc(EV.hot2.m2)}. The public forecast catches ${pc(EV.hot2.m0)}, because the correction smooths the daily peak.</p><p>Our model catches no more danger days than the public forecast. Its gain is fewer false alarms.</p><p>These are weather stations. No workplace, no logger and no health effect has been measured.</p></div></div>
@@ -230,10 +230,14 @@ const cell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; re
 /* ---------- wiring ---------- */
 const views = ['home', 'plan', 'board', 'replay', 'evidence', 'testing'];
 function route() {
-  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  const id = location.hash.slice(1), v = views.includes(id) ? id : 'home', part = v === 'home' && id !== 'home' && $('v-home').querySelector('#' + CSS.escape(id || 'home'));
   views.forEach(x => { $('v-' + x).hidden = x !== v; });
-  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (v === 'replay' ? 'evidence' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (v === 'board') drawBoard(); if (v === 'replay') drawReplay(); window.scrollTo(0, 0);
+  document.querySelectorAll('nav a').forEach(a => { if (v !== 'home' && a.hash === '#' + (v === 'replay' ? 'evidence' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'board') drawBoard(); if (v === 'replay') drawReplay();
+  if (part) part.scrollIntoView(); else window.scrollTo(0, 0);
+}
+function showCity(id) {
+  $('city').value = id; S.src = 'live'; day = 0; location.hash = '#plan'; $('city').dispatchEvent(new Event('change'));
 }
 for (const [id, a, b] of [['from', 0, 23], ['to', 1, 24]]) $(id).innerHTML = Array.from({ length: b - a + 1 }, (_, i) => `<option value="${a + i}">${clock(a + i)}</option>`).join('');
 for (const k of ['today', 'weeks', 'site', 'from', 'to', 'work', 'heavy', 'air', 'lat', 'lon', 'lang']) {
@@ -255,7 +259,6 @@ $('city').addEventListener('change', () => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-src]'); if (b) { S.src = b.dataset.src; day = 0; drawPlan(); if (!$('v-board').hidden) drawBoard(); }
-  const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); $(j.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(j.dataset.jump).focus({ preventScroll: true }); }
 });
 $('load').addEventListener('click', () => { const c = cities.find(x => x.lat === +$('lat').value && x.lon === +$('lon').value); $('city').value = c?.id || ''; window.scrollTo(0, 0); loadLive(); });
 $('say').addEventListener('click', speak);
@@ -272,6 +275,7 @@ $('tlist').addEventListener('click', e => { const i = e.target.dataset?.del; if 
 $('t-copy').addEventListener('click', () => copy([['date', ...F].join(','), ...tests.map(t => ['date', ...F].map(k => cell(t[k])).join(','))].join('\r\n'), $('t-msg'), 'Copied. Paste it into a spreadsheet.'));
 for (const id of ['ctl', 'tform']) $(id).addEventListener('submit', e => e.preventDefault());
 window.speechSynthesis?.getVoices();
-drawPlan(); drawEvidence(); drawTests(); window.addEventListener('hashchange', route); route();
-window.SimmmerHome({ H, W, $, esc, clock, model, boardHtml, planFor: H.shiftPlan, ST });
+drawPlan(); drawEvidence(); drawTests(); 
+window.SimmmerHome({ H, $, esc, model, boardHtml, planFor: H.shiftPlan, ST, showCity });
+window.addEventListener('hashchange', route); route();
 }

@@ -8,11 +8,11 @@ Entry by team SunriseCollector for the [Global Sustainability Challenge 2026–2
 
 ## Try it
 
-Open `app/index.html` in a browser. There is nothing to install. Everything except the live forecast works offline.
+Open `app/index.html` in a browser. There is nothing to install. Everything except the live forecast and the photos works offline.
 
 | Page | What it does |
 |---|---|
-| Home | The problem, how it works, what the black ball does, the proof on a map, cost and reach, and what is still to do. The kitchen drawing and its day are examples |
+| Home | What Simmmer does, who it is for, one example day, the black ball, the season plan, the 46 test places and questions with honest answers. The kitchen day is an example |
 | Story (button on Home) | The whole project in 14 short animated scenes, in words a child can follow. Reads itself aloud, and opens without internet after the first visit |
 | Try it | Hour-by-hour heat for five days, what to do, and a message to copy. Example kitchen, or a live forecast for 46 Indian cities |
 | Worker board | Picture board and voice note in English, Hindi or Gujarati |
@@ -24,6 +24,10 @@ Live site: https://simmmer-nu.vercel.app/
 
 To plan for a real site, choose **My city, live** on the Try it page. A sensor file can be added under **Change the workplace or shift**; its first line is `time,air_c,rh_pct,globe_c`.
 
+## Publishing
+
+Vercel publishes every update to `claude/project-thread-x9banq`. The project is on Vercel's free plan, which refuses an update to a private repository when its author has no access to the Vercel project. A normal merge on GitHub makes the person merging the author, so use **Rebase and merge** for pull requests. It keeps each commit's own author.
+
 ## What is in this repository
 
 | Folder | Contents |
@@ -33,6 +37,10 @@ To plan for a real site, choose **My city, live** on the Try it page. A sensor f
 | `tests/`, `research/` | Calculation tests, and scripts that recheck the accuracy numbers |
 | `docs/` | What Phase 2 still needs |
 | `phase-1/` | The team's original files: deck, evidence, parts list, mockups, forecast backtest |
+
+## Design
+
+The site is built on [Spare Hour](https://github.com/8bsite/nonprofit-website-template), a free template by 8B under the MIT License (`app/THEME-LICENSE.txt`). `app/theme.css` and `app/theme.js` come from the template; `app/style.css` and `app/home.js` are ours. The licence asks us to keep its copyright notice. The logo is redrawn from the Phase 1 deck. Photos load from Unsplash under its free licence, and `app/photos.html` names every photographer. They are stock photos, not places we measured.
 
 ## What is real and what is not
 
