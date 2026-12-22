@@ -4,12 +4,14 @@
 (function () {
   'use strict';
   const me = document.currentScript, given = me ? me.dataset : {};
-  const STEPS = [['The problem', 'top'], ['The cost', 'cost'], ['The idea', 'how'], ['Try it', 'try'], ['Proof', 'proof'], ['Business', 'business'], ["What's next", 'next']];
+  const STEPS = [['The need', 'top'], ['Case studies', 'cases'], ['The story', 'story'], ['Before and after', 'two'], ['Try it', 'try'], ['Proof', 'proof'], ["What's next", 'next']];
   // Every stop on Home, in order: step, section, what the Next button calls it. Some stops lead out to their own page first.
-  const STOPS = [[1, 'top', 'Start again'], [1, 'problem', 'Why it matters'], [2, 'cost', 'The cost'], [2, 'gap', 'The gap'], [3, 'how', 'The idea'], [3, 'flow', 'The flowchart'],
-    [4, 'try', 'Try it'], [4, 'voices', 'The message'], [5, 'proof', 'Proof'], [6, 'business', 'Business uses'], [6, 'cases', 'Case studies'], [6, 'benefits', 'Who gains'], [7, 'next', "What's next"], [7, 'faq', 'Fair questions'], [7, 'end', 'The end']];
-  const OUT = { voices: ['whatsapp.html', 'WhatsApp chat'] };
-  const VIEWS = { plan: [4, 'whatsapp.html', 'WhatsApp message'], board: [4, 'whatsapp.html', 'WhatsApp message'], evidence: [5, './#business', 'Business'], replay: [5, './#evidence', 'All the proof'], testing: [7, './#top', 'Start again'] };
+  const STOPS = [[1, 'top', 'Start again'], [1, 'problem', 'Why it matters'], [1, 'cost', 'What it costs'], [2, 'cases', 'Case studies'], [2, 'gap', 'The gap'],
+    [3, 'story', 'One business'], [3, 'logger', 'The logger'], [3, 'ball', 'The black ball'], [3, 'shield', 'The shield'], [3, 'box', 'The box'], [3, 'score', 'One score'], [3, 'learn', 'What it learns'], [3, 'whatsapp', 'The message'], [3, 'team', 'The team'], [3, 'flow', 'The flowchart'],
+    [4, 'two', 'Before and after'], [4, 'money', 'The money'], [4, 'business', 'Other businesses'], [4, 'benefits', 'Who gains'], [4, 'year', 'All year round'],
+    [5, 'try', 'Try it'], [6, 'proof', 'Proof'], [7, 'next', "What's next"], [7, 'faq', 'Fair questions'], [7, 'end', 'The end']];
+  const OUT = { score: ['logger.html', 'Watch it work'], try: ['whatsapp.html', 'WhatsApp chat'] };
+  const VIEWS = { plan: [5, 'whatsapp.html', 'WhatsApp chat'], board: [5, 'whatsapp.html', 'WhatsApp chat'], evidence: [6, './#next', "What's next"], replay: [6, './#evidence', 'All the proof'], testing: [7, './#top', 'Start again'] };
   const home = document.getElementById('v-home');
 
   const css = document.createElement('style');
@@ -47,7 +49,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}`;
     bar.querySelector('small').textContent = `Step ${step} of ${STEPS.length}`; bar.querySelector('b').textContent = STEPS[step - 1][0];
     next.href = href; next.firstChild.textContent = href.endsWith('#top') ? label : 'Next: ' + label;
   }
-  if (!home) { show(+given.step || 4, given.next || './#try', given.nextLabel || 'Try it'); return; }
+  if (!home) { show(+given.step || 5, given.next || './#try', given.nextLabel || 'Try it'); return; }
 
   function find() {
     const v = VIEWS[location.hash.slice(1)];

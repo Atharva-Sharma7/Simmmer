@@ -1,79 +1,90 @@
-/* First page: the 3D scene with its sample log, the cost estimate, the live city result, the worker board and the 46 places. */
-window.SimmmerHome = function ({ H, $, esc, model, boardHtml, planFor, ST, showCity, clock, span, list, kitchen }) {
+/* First page: the 3D logger with its sample log, the live city result and the 46 places. The story in the middle is in kiran.js. */
+window.SimmmerHome = function ({ H, $, esc, model, boardHtml, ST, showCity, clock, span, list, kitchen }) {
   /* one day in the example kitchen, from the same model the plan page uses */
   const day = model({ src: 'demo', today: 37, weeks: 3, air: 0.3 }).days[0];
-  /* board */
-  const board = l => { const p = planFor(day.hrs.filter(x => x.h >= 6 && x.h < 23), 3); $('hboard').lang = l; $('hboard').innerHTML = boardHtml(p, day.date, l, true); document.querySelectorAll('[data-hl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hl === l)); };
-  document.querySelectorAll('[data-hl]').forEach(b => b.addEventListener('click', () => board(b.dataset.hl))); board('hi');
-
   /* 46 places */
   const gain = s => Math.round(100 * (1 - s.cor / s.pub)), srt = [...ST].sort((a, b) => a.name.localeCompare(b.name)), hues = ['food', 'repairs', 'company'];
   let k = 0;
   $('cities').innerHTML = srt.map(s => { const on = s.cor < s.pub, c = gain(s); return `<li><button class="street${on ? ' street--' + hues[k++ % 3] : ' street--no'}" data-city="${s.id}" data-8b-motion="lit" data-8b-enter="86% toggle"><span class="m-text-2 street__name">${esc(s.name)}</span>${on && c >= 1 ? `<span class="m-text-4 street__hours">${c}%</span>` : ''}</button></li>`; }).join('');
   $('cities').addEventListener('click', e => { const b = e.target.closest('[data-city]'); if (b) showCity(b.dataset.city); });
 
-  /* 3D scene: four steps, chosen by how far the pinned part has scrolled */
-  const top = $('top'), steps = [...top.querySelectorAll('.scene__step')], still = $('modelStill'), pins = [...$('pins').children];
-  const POSE = [{ explode: 0, heat: .2, turn: -26, tilt: 8 }, { explode: 1, heat: .2, turn: -24, tilt: 9 }, { explode: 0, heat: 1, turn: -38, tilt: 4 }, { explode: 0, heat: .35, turn: -14, tilt: 8 }];
-  let step = -1, L = null;
-  function pose() {
-    if (L) L.set(POSE[step]); else { const s = step === 1 ? 'logger-open.webp' : 'logger.webp'; if (!still.src.endsWith(s)) still.src = s; }
-  }
-  function onScroll() {
-    const r = top.getBoundingClientRect(), n = Math.max(0, Math.min(3, Math.floor(-r.top / Math.max(1, r.height - innerHeight) * 4)));
-    if (n === step || r.bottom < 0) return;
-    step = n; steps.forEach((x, i) => x.classList.toggle('on', i === n)); top.dataset.at = n; if (n === 2) clockNow = Math.max(clockNow, 772); pose();
-  }
-  let clockNow = 625; addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-
-  // The model comes after the page is readable. No graphics chip: the still pictures stay.
+  /* The 3D logger. The model comes after the page is readable. No graphics chip or a very slow line: the still pictures stay. */
   const lite = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-  const start3d = () => { const t = document.createElement('script'); t.src = 'logger3d.js'; t.onload = () => {
-    const placePins = l => { if (step !== 1) return; pins.forEach(p => { const q = l.project(p.dataset.pin); if (q) { p.style.left = q.x + 'px'; p.style.top = q.y + 'px'; } }); };
-    L = window.Logger3D($('modelCanvas'), { sway: true, onDraw: placePins, force: /force3d/.test(location.search), onFail: () => { L = null; $('model').classList.remove('is3d'); pose(); } });
-    if (L) { pose(); $('model').classList.add('is3d'); }
-  }; document.body.append(t); };
-  if (!lite) { const go = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(start3d); if (document.readyState === 'complete') go(); else addEventListener('load', go); }
+  let script = null;
+  function start3d(canvas, box, opt, ready) {
+    if (lite) return;
+    const go = () => {
+      const L = window.Logger3D(canvas, { sway: true, force: /force3d/.test(location.search), ...opt, onFail: () => box.classList.remove('is3d') });
+      if (L) { ready(L); box.classList.add('is3d'); }
+    };
+    if (window.Logger3D) return go();
+    if (!script) { script = document.createElement('script'); script.src = 'logger3d.js'; document.body.append(script); }
+    script.addEventListener('load', go);
+  }
+  let hero = null; const top = $('top');
+  const soon = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => start3d($('modelCanvas'), $('model'), {}, l => { hero = l; tick(); }));
+  if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
 
-  /* sample log: made-up readings, run through the same heat formula as the rest of the site */
-  const wet = (ta, rh, tg) => H.wbgtIndoor(ta, H.dewPoint(ta, rh), H.standardGlobe(tg, ta, .3), .3);
-  const cool = { ta: 33.4, rh: 47, tg: 35.6 }, stove = { ta: 35.6, rh: 45, tg: 42.6 }, s = { ...cool }, rows = [];
+  /* Sample log: the example sewing floor from 9 AM to 3 PM, sped up. Made-up readings, real heat formula. */
+  const S = window.SIMMMER_SHOP, rows = []; let minute = 9 * 60;
   const jit = a => (Math.random() - .5) * a, hm = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`;
+  const mid = (a, m) => { const h = Math.floor(m / 60), f = m % 60 / 60; return a[h] * (1 - f) + a[h + 1] * f; };
   function tick() {
-    const aim = step === 2 ? stove : cool; for (const k in s) s[k] += (aim[k] - s[k]) * .34;
-    const ta = s.ta + jit(.2), rh = s.rh + jit(.8), tg = s.tg + jit(.3), w = wet(ta, rh, tg); clockNow++;
-    rows.unshift(`<tr><td>${hm(clockNow)}</td><td>${ta.toFixed(1)}</td><td>${Math.round(rh)}%</td><td>${tg.toFixed(1)}</td><td>${w.toFixed(1)}</td></tr>`); rows.length = Math.min(rows.length, 4);
+    const ta = mid(S.t, minute) + mid(S.site.ta, minute) + jit(.2), td = mid(S.td, minute) + mid(S.site.td, minute), tg = ta + mid(S.site.g, minute) + jit(.2), w = H.wbgtIndoor(ta, td, tg, .3);
+    rows.unshift(`<tr><td>${hm(minute)}</td><td>${ta.toFixed(1)}</td><td>${Math.round(H.relHumidity(ta, td))}%</td><td>${tg.toFixed(1)}</td><td>${w.toFixed(1)}</td></tr>`); rows.length = Math.min(rows.length, 4);
     $('logRows').innerHTML = rows.join(''); $('logNow').textContent = w.toFixed(1);
-    const b = H.momBand(w).level; $('logLevel').textContent = ['Normal', 'Caution', 'High heat'][b]; $('log').dataset.level = b;
-    $('logSay').textContent = clockNow % 5 ? 'Saved on the card' : 'Last 5 readings sent';
+    const b = H.momBand(w).level; $('logLevel').textContent = ['Normal', 'Caution', 'High heat'][b]; $('log').dataset.level = b; top.dataset.level = b;
+    if (hero) hero.set({ heat: Math.max(.1, Math.min(1, (w - 28) / 5)) });
+    minute = minute >= 15 * 60 ? 9 * 60 : minute + 20;
   }
-  for (let i = 0; i < 4; i++) tick();
   let near = true; new IntersectionObserver(e => { near = e.at(-1).isIntersecting; }).observe(top);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (near && !document.hidden) tick(); }, 1500);
-  else addEventListener('scroll', () => { if (near) { for (let i = 0; i < 9; i++) tick(); } }, { once: true, passive: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { minute = 12 * 60; for (let i = 0; i < 4; i++) tick(); }
+  else { for (let i = 0; i < 4; i++) tick(); setInterval(() => { if (near && !document.hidden) tick(); }, 1500); }
 
-  /* cost of heat: people x pay x hot days x 2% to 8% */
-  const C = { people: 50, pay: 600, days: 40 };
+  /* the story of one business */
   const money = v => v >= 1e7 ? `₹${(v / 1e7).toFixed(1)} crore` : v >= 1e5 ? `₹${(v / 1e5).toFixed(1)} lakh` : '₹' + (Math.round(v / 100) * 100).toLocaleString('en-IN');
-  function calc() {
-    $('cPeople').textContent = C.people; $('cPay').textContent = '₹' + C.pay.toLocaleString('en-IN'); $('cDays').textContent = C.days;
-    const all = C.people * C.pay * C.days; $('cOut').textContent = `${money(all * .02)} to ${money(all * .08)}`;
-  }
-  $('calc').addEventListener('input', e => { C[e.target.dataset.c] = +e.target.value; calc(); }); calc();
+  window.SimmmerStory({ H, $, clock, span, list, boardHtml, start3d, money });
 
   /* live result for one city, straight from the free forecast */
   $('cityGo').innerHTML = srt.map(s => `<option value="${s.id}"${s.name === 'Ahmedabad' ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
   let which = 'live', room = 'out', data = null, when = null, ask = 0; const none = H.learnSite([]);
+  /* the rest of the year: cold, rain, storms and fog, by season.js */
+  const Season = window.Season;
+  function tomorrow(j) {
+    const d = new Date(Date.now() + (j.utc_offset_seconds + 86400) * 1000).toISOString().slice(0, 10), hrs = Season.fromApi(j).filter(x => x.t.startsWith(d));
+    hrs.forEach(x => { x.w = x.ta == null || x.td == null ? null : H.wbgtIndoor(x.ta, Math.min(x.td, x.ta), x.ta, .3); });
+    return hrs;
+  }
+  const seasonOf = hrs => Season.check(hrs, { work: 'moderate' });
+  const KIND = { heat: 'l2', sticky: 'l2', cold: 'cold', rain: 'rain', thunder: 'rain', fog: 'fog' };
+  const when2 = a => a.spans.length === 1 && a.spans[0][1] - a.spans[0][0] === 24 ? 'all day' : list(a.spans.slice(0, 2).map(span)) + (a.spans.length > 2 ? ' and later' : '');
+  const SIX = ['Delhi', 'Amritsar', 'Ahmedabad', 'Kolkata', 'Mumbai', 'Chennai'].map(n => ST.find(s => s.name.startsWith(n))).filter(Boolean);
+  async function india() {
+    try {
+      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${SIX.map(s => s.lat).join()}&longitude=${SIX.map(s => s.lon).join()}&hourly=${Season.HOURLY}&forecast_days=4&timezone=auto`);
+      if (!r.ok) throw new Error('status ' + r.status);
+      const all = await r.json(); let busy = 0;
+      $('indiaRows').innerHTML = SIX.map((s, i) => {
+        const hrs = tomorrow(all[i]), c = seasonOf(hrs), t = hrs.map(x => x.ta).filter(v => v != null), top = c.alerts.slice(0, 2);
+        if (top.length) busy++;
+        const what = top.length ? top.map(a => `<b class="tagk ${KIND[a.kind]}">${Season.say(a).title}, ${when2(a)}</b> ${Season.say(a).text}`).join('<br>') : c.missing.length ? 'Some of the forecast is missing, so we cannot say.' : '<b class="tagk ok">No warning</b> A good day for heavy work outdoors.';
+        return `<li><span class="india__c">${esc(s.name)}</span><span class="india__t">${t.length ? `${Math.round(Math.min(...t))} to ${Math.round(Math.max(...t))} °C` : ''}</span><span class="india__w">${what}</span></li>`;
+      }).join('');
+      $('indiaSay').textContent = busy ? `${busy} of these ${SIX.length} cities need a different plan tomorrow.` : 'No warnings in these cities tomorrow.';
+    } catch { $('indiaSay').textContent = 'The forecast did not load. Check the internet connection and open the page again.'; }
+  }
+  new IntersectionObserver((e, o) => { if (e.at(-1).isIntersecting) { o.disconnect(); india(); } }, { rootMargin: '900px' }).observe($('india'));
+
   async function load() {
     const me = ++ask, c = ST.find(x => x.id === $('cityGo').value); $('liveAt').textContent = 'Loading the forecast'; $('live').classList.add('busy');
     try {
-      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&hourly=temperature_2m,dew_point_2m&forecast_days=2&timezone=auto`);
+      const r = await fetch(`https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&hourly=${Season.HOURLY}&forecast_days=4&timezone=auto`);
       if (!r.ok) throw new Error('status ' + r.status);
       const j = await r.json(); if (me !== ask) return;
-      const now = new Date(Date.now() + j.utc_offset_seconds * 1000).toISOString();
-      const hrs = j.hourly.time.map((t, i) => ({ t, h: +t.slice(11, 13), ta: j.hourly.temperature_2m[i], td: j.hourly.dew_point_2m[i] })).filter(x => x.ta != null && x.td != null);
-      data = { name: c.name, now: hrs.find(x => x.t.slice(0, 13) === now.slice(0, 13)), day: hrs.filter(x => x.t.slice(0, 10) > now.slice(0, 10) && x.h >= 6 && x.h < 23) }; when = new Date(); draw();
-    } catch { if (me === ask) { data = null; if (which === 'may') return; $('live').classList.remove('busy'); $('liveAt').textContent = 'No live forecast'; $('liveHead').textContent = 'The forecast did not load'; $('liveSay').textContent = 'Check the internet connection and pick the city again.'; $('liveBars').innerHTML = ''; } }
+      const now = new Date(Date.now() + j.utc_offset_seconds * 1000).toISOString(), next = tomorrow(j);
+      const hrs = Season.fromApi(j).filter(x => x.ta != null && x.td != null);
+      data = { name: c.name, now: hrs.find(x => x.t.slice(0, 13) === now.slice(0, 13)), day: next.filter(x => x.h >= 6 && x.h < 23 && x.ta != null && x.td != null), season: seasonOf(next) }; when = new Date(); draw();
+    } catch { if (me === ask) { data = null; if (which === 'may') return; $('live').classList.remove('busy'); $('liveAt').textContent = 'No live forecast'; $('liveHead').textContent = 'The forecast did not load'; $('liveSay').textContent = 'Check the internet connection and pick the city again.'; $('liveBars').innerHTML = ''; $('liveSea').hidden = true; } }
   }
   function draw() {
     if (which === 'may') return may();
@@ -83,12 +94,16 @@ window.SimmmerHome = function ({ H, $, esc, model, boardHtml, planFor, ST, showC
     const hrs = data.day.map(x => ({ h: x.h, w: H.siteWbgt(x.ta, x.td, x.h, site, .3), pub: H.wbgtIndoor(x.ta, Math.min(x.td, x.ta), x.ta, .3) })), p = H.shiftPlan(hrs, 3);
     $('liveAt').textContent = `Updated ${when.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}${data.now ? `. Air in ${data.name} this hour: ${Math.round(data.now.ta)} °C` : ''}`;
     tell(data.name + ' tomorrow', hrs, p);
+    const other = data.season.alerts.filter(a => a.isNew).slice(0, 2);   // heat already has its own headline
+    $('liveSea').hidden = false;
+    $('liveSea').innerHTML = other.length ? other.map(a => `<b class="tagk ${KIND[a.kind]}">${Season.say(a).title}, ${when2(a)}</b> ${Season.say(a).text}`).join(' ') + ` <small>${Season.TAG}</small>`
+      : data.season.missing.length ? 'Part of the forecast is missing, so rain, storms and cold are unknown.' : `<b class="tagk ok">Rain, storms, cold, fog</b> Nothing to plan around tomorrow. <small>${Season.TAG}</small>`;
     $('liveNote').textContent = room === 'kitchen' ? 'Real forecast plus the heat of our made-up example kitchen.' : 'Forecast from Open-Meteo, for outdoor shade.';
   }
   // A hot day from the example season: real Ahmedabad weather, made-up kitchen.
   function may() {
     const hrs = day.hrs.filter(x => x.h >= 6 && x.h < 23).map(x => ({ h: x.h, w: room === 'kitchen' ? x.w : x.pub, pub: x.pub }));
-    $('live').classList.remove('busy'); $('liveAt').textContent = 'Saved forecast for 9 May 2026'; tell('Ahmedabad, 9 May', hrs, H.shiftPlan(hrs, 3));
+    $('liveSea').hidden = true; $('live').classList.remove('busy'); $('liveAt').textContent = 'Saved forecast for 9 May 2026'; tell('Ahmedabad, 9 May', hrs, H.shiftPlan(hrs, 3));
     $('liveNote').textContent = room === 'kitchen' ? 'Real Ahmedabad weather plus the heat of our made-up example kitchen.' : 'Real Ahmedabad forecast, for outdoor shade.';
   }
   function tell(title, hrs, p) {
