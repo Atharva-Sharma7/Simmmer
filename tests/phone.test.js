@@ -62,6 +62,14 @@ test('movement: still, steady and strong, and too little data', () => {
   assert.equal(P.harder('heavy', 'light'), 'heavy'); assert.equal(P.harder('light', 'moderate'), 'moderate');
 });
 
+test('the hot day is the planner\'s real forecast for 9 May 2026, and it brings a warning', () => {
+  const w = {}; new Function('window', app('data/demo.js'))(w); const D = w.SIMMMER_DEMO, i = 38 * 24;
+  assert.ok(D.start.startsWith('2026-04-01')); assert.deepEqual(P.HOT.t, D.f[1][0].slice(i, i + 24)); assert.deepEqual(P.HOT.td, D.f[1][1].slice(i, i + 24));
+  const hours = P.HOT.t.map((t, h) => ({ h, t, td: P.HOT.td[h] })), n = hours[13], air = n.t + 6;
+  const f = P.forecastRoom([{ h: 13, air, rh: H.relHumidity(air, n.td + 3), ball: air + 6, t: n.t, td: n.td }], hours);
+  assert.equal(P.planFor(f.hours, 8, 20).level, 2);
+});
+
 test('Bluetooth bytes', () => {
   const v = (...b) => new DataView(Uint8Array.from(b).buffer);
   assert.equal(P.essTemp(v(0x7a, 0x0d)), 34.5); assert.equal(P.essTemp(v(0x0c, 0xfe)), -5); assert.equal(P.essTemp(v(0x00, 0x80)), null);

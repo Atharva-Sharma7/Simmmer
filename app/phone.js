@@ -8,6 +8,9 @@
   const NEAR = 3;                             // an hour counts as covered when a reading was taken within 3 hours of it
   const WARMER = 12, COOLER = -4;             // past these gaps we treat the room as heated or cooled (our own rule of thumb)
   const WORK = { light: 233, moderate: 349, heavy: 465 }, ORDER = ['light', 'moderate', 'heavy'];
+  // A real hot day for the made-up kitchen, so a visitor in winter can see a warning: Open-Meteo's forecast for
+  // Ahmedabad, 9 May 2026, one day ahead. Copied from data/demo.js, day 38; tests/phone.test.js compares them.
+  const HOT = { date: '2026-05-09', name: 'Ahmedabad', spot: '23.03,72.58', t: [31.6,30.7,29.9,29,28.4,27.5,27.1,28.1,30.5,33.1,35.9,38.3,40.6,42.3,43.3,43.6,43.3,42.9,41.6,39.2,37.2,36.1,34.8,33.1], td: [12.4,15.2,16.7,18.2,19.6,20,20.9,21.4,20.7,19.9,19.3,19.2,16.7,14.7,12,11.3,11,8.6,7.6,8.8,10.5,11,11.2,14.2] };
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 
   /* ---------- weather ---------- */
@@ -96,6 +99,7 @@
     const say = (id, text, bad) => { $(id).textContent = text; $(id).classList.toggle('bad', !!bad); };
 
     function go(n) {
+      if (n < 4 && S.kept) { Object.assign(S, S.kept); S.kept = null; }   // leave the hot day, back to today's weather
       document.body.classList.toggle('going', n > 1);
       document.querySelectorAll('[data-step-box]').forEach(b => { b.hidden = +b.dataset.stepBox !== n; });
       document.querySelectorAll('#dots li').forEach((d, i) => { d.classList.toggle('done', i + 1 < n); if (i + 1 === n) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
@@ -142,9 +146,16 @@
       useReading(r, false, $('roomForm').dataset.from || 'your thermometer');
     });
     $('roomForm').addEventListener('input', () => { delete $('roomForm').dataset.from; });
-    $('example').addEventListener('click', () => {
+    const stove = () => {
       const n = S.wx.now, air = n.t + 6;   // a made-up stove line: 6 degrees over the weather, damper air, a ball 6 degrees over the air
-      useReading({ air, rh: Math.round(H.relHumidity(air, Math.min(n.td + 3, air))), ball: air + 6 }, true, 'made-up example');
+      return { air, rh: Math.round(H.relHumidity(air, Math.min(n.td + 3, air))), ball: air + 6 };
+    };
+    $('example').addEventListener('click', () => useReading(stove(), true, 'made-up example'));
+    $('hotDay').addEventListener('click', () => {
+      S.kept = { wx: S.wx, name: S.name, spot: S.spot };
+      const hours = HOT.t.map((t, h) => ({ date: HOT.date, h, t, td: HOT.td[h] }));
+      Object.assign(S, { wx: { now: hours[13], date: HOT.date, hours, got: Date.now() }, name: HOT.name, spot: HOT.spot });
+      S.reading = { ...stove(), from: 'made-up example' }; finish();
     });
     $('bt').hidden = !navigator.bluetooth; $('btNo').hidden = !!navigator.bluetooth;
     $('bt').addEventListener('click', async () => {
@@ -192,15 +203,18 @@
         if (mg == null) return end('The screen went off, so the phone stopped measuring. Keep it on and try again.', true);
         const m = workOf(mg), was = S.work; S.work = harder(was, m); S.moved = m; press('work', S.work); remember();
         end(`Your movement was ${m}. ${S.work !== was ? `We changed the work to ${S.work}.` : m === was ? 'That matches your choice.' : `We kept your choice, ${was}, because a pocket cannot feel busy arms or heavy loads.`}`);
-      } finally { removeEventListener('devicemotion', hear); lock?.release?.(); }
+      } finally { removeEventListener('devicemotion', hear); lock?.release?.(); $('moveBar').hidden = true; $('move').disabled = false; }
     });
 
     /* ---------- 4. the plan ---------- */
     let cur = null;
     $('toPlan').addEventListener('click', async () => {
       $('toPlan').disabled = true;
+      if ($('move').disabled) { run++; say('moveMsg', ''); }   // moving on stops a measurement
       if (Date.now() - S.wx.got > 18e5) try { await weather(); } catch { /* the forecast from minutes ago still holds */ }
-      $('toPlan').disabled = false;
+      $('toPlan').disabled = false; finish();
+    });
+    function finish() {
       const n = S.wx.now, one = { ...S.reading, h: n.h, date: n.date, t: n.t, td: n.td, spot: S.spot, feel: S.feel };
       const kept = store.get('log', []); let log = kept.filter(r => r.spot === S.spot);
       S.back = S.example ? null : lookBack(store.get('plans', []), S.spot, n.date, n.h);
@@ -209,16 +223,18 @@
       cur = { one, log, room: forecastRoom(log, S.wx.hours) };
       if (!S.example) store.set('plans', [...store.get('plans', []).filter(p => !(p.spot === S.spot && p.date === S.wx.date)), { spot: S.spot, date: S.wx.date, w: Object.fromEntries(cur.room.hours.map(x => [x.h, +x.w.toFixed(2)])) }].slice(-20));
       draw(); go(4);
-    });
+    }
     const GONE = 'Deleted. Only your work level, work hours and units are still saved on this phone.';
     const li = (a, b) => `<li><b>${a}</b><span>${b}</span></li>`;
     function draw() {
       const { one, log, room } = cur, hrs = room.hours.filter(x => x.h >= S.from && x.h < S.to), p = planFor(room.hours, S.from, S.to), now = scoreNow(one), g = one.air - one.t;
       cur.p = p;
-      $('exTag').hidden = !S.example;
+      const may = !!S.kept, at = may ? `At ${clock(one.h)}` : 'Right now';
+      $('exTag').hidden = !S.example; $('exTag').textContent = may ? 'Example. The room is made up, the hot day is a real forecast from May 2026.' : 'Example. The room is made up, the weather is real.';
+      $('hotDay').hidden = !S.example || may || p.level === 2; $('dayLead').textContent = may ? 'A hot day in Ahmedabad,' : 'Tomorrow,';
       $('pair').innerHTML = `<div><small>Outside, from the forecast</small><b>${deg(one.t)}</b></div><div class="l${H.momBand(now).level}"><small>${S.example ? 'Example room' : 'Your room'}</small><b>${deg(one.air)}</b></div>`;
       $('gap').textContent = Math.abs(g) < 1 ? 'This room is about as warm as outside right now.' : g > 0 ? `This room is ${gapText(g).slice(1)} hotter than outside.${room.steady ? '' : ' A weather app would miss that.'}` : `This room is ${gapText(g).slice(1)} cooler than outside right now.`;
-      $('nowBand').textContent = ['Right now: under the caution level', 'Right now: caution', 'Right now: high heat'][H.momBand(now).level]; $('nowBand').className = 'band-tag l' + H.momBand(now).level;
+      $('nowBand').textContent = `${at}: ${['under the caution level', 'caution', 'high heat'][H.momBand(now).level]}`; $('nowBand').className = 'band-tag l' + H.momBand(now).level;
       $('back').hidden = S.back == null;
       if (S.back != null) { const a = S.back.toFixed(1), b = now.toFixed(1); $('back').textContent = `Yesterday this phone expected a heat score of ${a} here at this hour. Your reading gives ${b}, ${a === b ? 'the same' : `so it was ${Math.abs(a - b).toFixed(1)} too ${+a > +b ? 'high' : 'low'}`}.`; }
       $('when').textContent = new Date(S.wx.date + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -230,14 +246,14 @@
       $('steps').innerHTML = steps.map(s => li(...s)).join('');
       const vals = hrs.flatMap(x => [x.w, x.out]), lo = Math.floor(Math.min(...vals)) - 2, hi = Math.max(33.5, Math.ceil(Math.max(...vals)) + .5), y = v => (v - lo) / (hi - lo) * 100;
       $('bars').innerHTML = hrs.map(x => `<div class="${x.near ? '' : 'far'}"><i class="l${H.momBand(x.w).level}" style="height:${y(x.w)}%"></i><u style="bottom:${y(x.out)}%"></u><s>${(x.h + 11) % 12 + 1}${x.h < 12 ? 'a' : 'p'}</s></div>`).join('') + `<em style="bottom:calc(22px + (100% - 22px)*${y(31) / 100})"><span>Caution, 31</span></em>`;
-      $('bars').setAttribute('aria-label', 'Heat score tomorrow: ' + hrs.map(x => `${clock(x.h)} ${x.w.toFixed(1)}${x.near ? '' : ', a guess'}`).join('; '));
+      $('bars').setAttribute('aria-label', `Heat score ${may ? 'that day' : 'tomorrow'}: ` + hrs.map(x => `${clock(x.h)} ${x.w.toFixed(1)}${x.near ? '' : ', a guess'}`).join('; '));
       $('farNote').hidden = hrs.every(x => x.near);
       const lim = H.nioshLimit(WORK[S.work], true), over = p.hours.filter(x => x.w > lim).length;
       $('strict').textContent = `For ${S.work} work, a stricter US limit (NIOSH, ${lim.toFixed(1)}) ${over ? `asks for extra care in ${over} of these ${p.hours.length} hours.` : 'is not passed in any of these hours.'}`;
       $('real').innerHTML = [
         [S.example ? 'Made up' : 'Measured', `${S.example ? 'The example room.' : `Air temperature${one.rh == null ? '' : ', humidity'}${one.ball == null ? '' : ' and black ball'}, from ${esc(one.from)}.`}${S.moved ? ' Your movement, from this phone.' : ''}`],
-        ['Forecast', `Outdoor weather for ${esc(S.name === 'Your place' ? 'your place' : S.name)}, from Open-Meteo.`],
-        ['Worked out', room.steady ? 'Tomorrow, by keeping the room at your reading. It is so different from outside that it seems heated or cooled.' : `Tomorrow, by adding the gap between the room and the weather to tomorrow's forecast.`],
+        ['Forecast', `Outdoor weather for ${esc(S.name === 'Your place' ? 'your place' : S.name)}${may ? ' on 9 May 2026' : ''}, from Open-Meteo.`],
+        ['Worked out', room.steady ? 'Tomorrow, by keeping the room at your reading. It is so different from outside that it seems heated or cooled.' : may ? 'The plan, by adding the gap between the room and the weather to the forecast for that day.' : `Tomorrow, by adding the gap between the room and the weather to tomorrow's forecast.`],
         ['Not known', [one.rh == null && 'the room’s humidity (we used the outdoor air, so steam is missed)', one.ball == null && 'heat glowing from stoves, ovens or a tin roof, so the real heat may be higher', 'air movement (we assumed a light draught, 0.3 m/s)'].filter(Boolean).join('; ') + '.']
       ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
       $('logBox').hidden = S.example;
@@ -281,5 +297,5 @@
     setUnit(S.unit); press('work', S.work); press('feel', S.feel);
   }
 
-  return { readWeather, checkReading, forecastRoom, scoreNow, planFor, lookBack, movement, workOf, harder, essTemp, essHum, xiaomi, WORK, start };
+  return { readWeather, checkReading, forecastRoom, scoreNow, planFor, lookBack, movement, workOf, harder, essTemp, essHum, xiaomi, WORK, HOT, start };
 });
