@@ -23,6 +23,10 @@ Live site: https://simmmer-nu.vercel.app/
 
 To plan for a real site, choose **My city, live** on the Try it page. A sensor file can be added under **Change the workplace or shift**; its first line is `time,air_c,rh_pct,globe_c`.
 
+## Publishing
+
+Vercel publishes every update to `claude/project-thread-x9banq`. The project is on Vercel's free plan, which refuses an update to a private repository when its author has no access to the Vercel project. A normal merge on GitHub makes the person merging the author, so use **Rebase and merge** for pull requests. It keeps each commit's own author.
+
 ## What is in this repository
 
 | Folder | Contents |
